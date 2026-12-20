@@ -9,18 +9,17 @@
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19"
   },
   "completed_tasks": [
-    "E01"
+    "E01",
+    "E06"
   ],
   "running_tasks": [
-    "B 环境部署",
-    "C 数据核查"
+    "B 环境部署"
   ],
   "pending_tasks": [
     "E02",
     "E03",
     "E04",
     "E05",
-    "E06",
     "E07",
     "E08",
     "E09",
@@ -51,9 +50,11 @@
       "terminal": "term_bcda5016-640f-46d8-afec-d1506be74f75",
       "dispatchId": "ctx_824c74e916d8",
       "taskId": "task_fb04c9eaa577",
-      "status": "in_progress",
+      "status": "succeeded",
       "spec": "configs/C.md",
-      "log": "logs/workers/C.log"
+      "log": "logs/workers/C.log",
+      "report": "docs/dataset.md",
+      "result": "E06; E09 contact trace only"
     }
   ],
   "pause_reason": null,
@@ -61,10 +62,14 @@
   "resume_from": null,
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
-    "logs/workers/initial.txt"
+    "logs/workers/initial.txt",
+    "artifacts/phase0/dataset/download_manifest.json",
+    "artifacts/phase0/dataset/download_report.json",
+    "artifacts/phase0/dataset/e06_stats.json",
+    "artifacts/phase0/videos/e09_terrain_contacts.mp4"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "按 Orca 回执检查环境、授权和容量，完成后派联合测试与独立审查",
-  "updated_at": "2026-12-20T20:50:56.714180+08:00"
+  "next_action": "B 完成后复测 E07 和 G1 回放，派 E10；包内再分发待明确，数据保留本地",
+  "updated_at": "2026-12-20T21:05:02.053128+08:00"
 }
