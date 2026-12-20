@@ -26,3 +26,6 @@ E07 全量 CPU 检查通过，使用 MuJoCo 正向运动学。原生 PK 建链�
 E10 通过配对真实子集，原生 PK 建链已复测通过。D 使用 Cursor Opus 5.5 High 在 ctx_247dafaf4096 独立审查。
 
 按用户要求，Opus 后续使用 Medium。High 已退出，审查由 ctx_fe2adb9afee1 接续。
+
+## Phase 0 最终快照
+E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通过，审查结论见 artifacts/phase0/review/review.md。E11 留存两个系统缓存 XML，E12 仅模拟暂停。完整训练前需要全量动态压测、碰撞偏差评估及重算行为检查。最终入口 docs/phase0_report.md。状态 COMPLETED，等待用户安排，禁止自动训练。
