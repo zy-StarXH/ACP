@@ -17,19 +17,23 @@
     "E04",
     "E05",
     "E06",
+    "E07",
     "E08",
+    "E09",
     "E11",
     "E12"
   ],
   "running_tasks": [
     "B E10",
-    "C E07 E09"
+    "C E09 补充视角"
   ],
   "pending_tasks": [
     "独立审查",
     "中文报告"
   ],
-  "failed_tasks": [],
+  "failed_tasks": [
+    "原生 PK 建链 KeyError np.int32(3)，已交 B 处理"
+  ],
   "workers": [
     {
       "role": "B",
@@ -81,13 +85,27 @@
       "log": "logs/workers/C.log",
       "dispatchId": "ctx_89315f77df66",
       "taskId": "task_8d8d773a917f",
+      "status": "succeeded",
+      "task": "E07 E09",
+      "report": "docs/dataset.md",
+      "result": "E07 CPU + MuJoCo FK, E09 EGL, PK probe failed"
+    },
+    {
+      "role": "C",
+      "agent": "Cursor",
+      "model": "grok-4.7-high",
+      "permission": "Run Everything",
+      "terminal": "term_bcda5016-640f-46d8-afec-d1506be74f75",
+      "dispatchId": "ctx_d5e51c4f9828",
+      "taskId": "task_26b97062a76c",
+      "task": "E09 补充视角",
       "status": "in_progress",
-      "task": "E07 E09"
+      "log": "logs/workers/C.log"
     }
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": "检查 Orca ctx_be247228f12e 和 ctx_89315f77df66 及对应日志。不要重复派发或安装。",
+  "resume_from": "核对 ctx_be247228f12e 与 ctx_d5e51c4f9828，勿重复运行",
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -102,10 +120,17 @@
     "artifacts/phase0/renders/render_report.json",
     "artifacts/phase0/renders/g1_acp_front34_default.png",
     "artifacts/phase0/environment/storage.log",
-    "artifacts/phase0/environment/resume.log"
+    "artifacts/phase0/environment/resume.log",
+    "artifacts/phase0/dataset/e07_runtime.json",
+    "artifacts/phase0/dataset/e07_runtime_initial.json",
+    "artifacts/phase0/dataset/e09_g1_render.json",
+    "artifacts/phase0/videos/e09_g1_egl.mp4",
+    "artifacts/phase0/videos/e09_g1_keyframes.png",
+    "artifacts/phase0/dataset/e09_hand_foot_contacts.png",
+    "artifacts/phase0/dataset/e09_stats.png"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "核对真实加载器、回放和联合测试，再派 D",
-  "updated_at": "2026-12-20T22:08:46.139873+08:00"
+  "next_action": "复核 PK 修复、联合测试和补充视角后派 D",
+  "updated_at": "2026-12-20T22:21:42.484094+08:00"
 }

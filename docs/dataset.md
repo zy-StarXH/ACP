@@ -39,9 +39,11 @@ InstinctMJ `acp` 分支 README 指定的数据入口是 BotWorld 资产 [Unitree
 
 仓库入口是 `AcpTerrainMotion._read_retargetted_motion_file`：读取上述五个动作字段，再按 `sim_joint_names` 重排 `joint_pos`。`sim_joint_names` 来自 MJCF 关节体，在 `MotionReferenceManager` 里赋值。接触由 `AcpReferenceContacts` 读取 `<stem>.contacts.npz`，世界系位置，四元数约定为 wxyz。配置里的目标帧率是 50 Hz，`frame_interval_s=0.02`。
 
-863 条动作的 `joint_names` 都与随包 23 自由度 XML、以及 InstinctMJ `g1_29dof.xml` 里除 `floating_base_joint` 以外的铰链顺序相同。若运行时的仿真关节顺序与该 XML 一致，重排下标就是恒等排列。这一步没有执行。
+`scripts/data_e07_loader.py` 现在会构造 mjlab 的 `Entity(G1_CFG)`，再用真实的 `AcpTerrainMotion.enable_trajectories` 在 CPU 上加载全部 863 条。结果在 `artifacts/phase0/dataset/e07_runtime.json`。早先的文件契约记录仍留在 `artifacts/phase0/dataset/e07_loader.json`。
 
-`mjlab`、`mujoco`、`instinct_mj` 当前不可导入，项目前缀 `.conda/acp/bin/python` 还不存在。`scripts/data_e07_loader.py` 只核了对文件契约，没有构造 `AcpTerrainMotion`。结果在 `artifacts/phase0/dataset/e07_loader.json`。
+仿真关节名就是这 23 个铰链，顺序与每条 npz 的 `joint_names` 相同，重排是恒等排列。加载后的关节角、骨盆位置和四元数（允许整体变号）相对源文件的最大绝对误差约为 1.2e-4、5.7e-6 和 5.2e-4。`link_pos_w` 的形状是 `(T, 14, 3)`，14 个连杆按 `TRACKED_LINKS`。动作缓冲和接触位置都是有限值，863 条的 `terrain_id` 都能找到网格和 `geoms.yaml`。
+
+`motion_interpolate_bilinear` 在 50 Hz 到 50 Hz 时按 `ceil((N-1)/fps*fps)` 取样，所以 813 条缓冲长度是 `N-1`，另外 50 条因浮点取整仍是 `N`。接触侧车仍是原始 `N` 帧，身体顺序与 `CONTACT_BODIES` 一致，读取用的是 `contacts_sidecar_path`。`MotionReferenceManager._initialize_robot_kinematics` 会在 MuJoCo 4 的铰链类型上抛出 `KeyError: np.int32(3)`，因此这次前向运动学用的是同一套编译后 G1 上的 `mujoco.mj_kinematics`，没有改仓库代码。
 
 接触侧车里 702 条没有 `params`，加载器会跳过碰撞体和手腕一致性检查。另外 161 条有 `params`：`simplified_collision` 为 false 的 112 条、为 true 的 49 条；显式写出 `articulated_wrists=false` 的是那 49 条。v1 环境默认 `simplified_collision=True`，并且 `allow_label_collision_mismatch=True`，因此标成 false 的侧车会被接受并打印一次提示。
 
@@ -53,12 +55,30 @@ InstinctMJ `acp` 分支 README 指定的数据入口是 BotWorld 资产 [Unitree
 - `artifacts/phase0/videos/e09_preview.png`
 - `artifacts/phase0/dataset/e09_keyframes.json`（每 0.5 秒一条：骨盆位置和 `contact_flag` 为真的接触点、法向）
 
-画面是该窗口内的 STL、骨盆轨迹、每秒关键帧和当前接触点。没有用 MuJoCo 做前向运动学。
+画面是该窗口内的 STL、骨盆轨迹、每秒关键帧和当前接触点。
+
+同一条片段又用随包 `robot/g1_acp_23dof_simplified.xml` 和地形 `terrain_0716.geoms.yaml` 做了 MuJoCo EGL 回放。`scripts/data_e09_mujoco.py` 把参考 qpos 送进模型，并用蓝色、橙色、绿色、红色小球标出左右脚和左右手的接触点。视频 640×480、10 fps、13.4 秒：
+
+- `artifacts/phase0/videos/e09_g1_egl.mp4`
+- `artifacts/phase0/videos/e09_g1_preview.png`
+- `artifacts/phase0/videos/e09_g1_keyframes.png`
+- `artifacts/phase0/dataset/e09_hand_foot_contacts.png`
+- `artifacts/phase0/dataset/e09_stats.png`（时长直方图、各身体接触帧、28 个类别的条数）
 
 ## 仍待环境
 
-真实 `AcpTerrainMotion` 实例、仿真关节顺序和前向运动学要等项目环境可导入后再测。默认加载路径仍是配置里的 `MOTION_FOLDER`；换目录时用 `ACP_DATASET=<dir> python -m instinct_mj.scripts.acp.train_on_dataset`。本阶段没有训练。
+默认加载路径仍是配置里的 `MOTION_FOLDER`；换目录时用 `ACP_DATASET=<dir> python -m instinct_mj.scripts.acp.train_on_dataset`。pytorch kinematics 那条回调还不能在当前 MuJoCo 4 上建链。本阶段没有训练。
 
 ## 复核
 
 下载时本地生成 SHA-256 清单，供后续检测文件变化。另逐个比对本地 MD5 与远端对象 ETag，3426 项均一致，见 [比对记录](../artifacts/phase0/dataset/etag_check.json)。
+
+## 采样时刻复测
+
+运行 `python scripts/data_e07_loader.py`，读取 [加载结果](../artifacts/phase0/dataset/e07_runtime.json)。以加载后每帧的时间 i / 50 调用原始 AcpReferenceContacts.frame_index，399322 个保留时刻均返回 i。813 个缺失的末帧没有引起前面帧的整体偏移。单独的时刻检查不覆盖仿真随机起点与重置。
+
+运行 `python scripts/data_e09_mujoco.py`，按原始 666 帧姿态抽样，生成 [G1 匍匐参考回放](../artifacts/phase0/videos/e09_g1_egl.mp4)。横梁遮挡部分姿态，接触点来自标签。以下两图分别展示地形 716 的手脚接触以及全数据分布。
+
+![手脚接触](../artifacts/phase0/dataset/e09_hand_foot_contacts.png)
+
+![数据统计](../artifacts/phase0/dataset/e09_stats.png)

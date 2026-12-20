@@ -210,3 +210,5 @@ Conda prefix：`/root/gpufree-data/ACP/.conda/acp`（Python 3.11）
 运行 `bash scripts/check_storage.sh` 验证真实路径与设备。初始和本轮系统盘已用均显示 6.4 GiB。数据盘使用约 11 GiB。环境与 uv 缓存共享硬链接，按同一条 du 命令去重。Orca 自身会话和认证仍由客户端管理。
 
 新终端先运行 `source scripts/setup_project_env.sh`，再运行 `python scripts/check_resume.py`。用 `bash scripts/test_resume.sh` 验证正常复用、模拟用户暂停和已完成状态，真实状态文件保持不变。测试没有耗尽额度或触发外部 Bot。恢复前按 AGENTS.md 检查实际 Worker、进程和额度。
+
+E07 初次执行发现 /root/.cache/instinct_mj 下两份 G1 XML，合计 59761 字节，与项目内副本校验一致。已修复脚本进程级 HOME 并复测，不修改全局 HOME 或清理系统目录。
