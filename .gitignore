@@ -1,0 +1,15 @@
+/.cache/
+/.conda/
+/tmp/
+/datasets/
+/InstinctMJ/
+/mjlab/
+/third_party/
+/artifacts/
+/logs/
+/checkpoints/
+/experiments/
+/papers/
+__pycache__/
+.env
+*.pyc
