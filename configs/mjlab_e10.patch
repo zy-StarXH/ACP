@@ -1,0 +1,32 @@
+diff --git a/src/mjlab/actuator/actuator.py b/src/mjlab/actuator/actuator.py
+index e1bc7fa..f8be587 100644
+--- a/src/mjlab/actuator/actuator.py
++++ b/src/mjlab/actuator/actuator.py
+@@ -231,6 +231,11 @@ class Actuator(ABC, Generic[ActuatorCfgT]):
+     self._site_zeros: torch.Tensor | None = None
+     self._delay_buffer: DelayBuffer | None = None
+ 
++  @property
++  def delay_buffer(self) -> DelayBuffer | None:
++    """Backward-compatible accessor (InstinctMJ ACP shared-delay actuators)."""
++    return self._delay_buffer
++
+   @property
+   def has_delay(self) -> bool:
+     """Whether this actuator has delay configured."""
+diff --git a/src/mjlab/envs/manager_based_rl_env.py b/src/mjlab/envs/manager_based_rl_env.py
+index 065dcd8..1c8e507 100644
+--- a/src/mjlab/envs/manager_based_rl_env.py
++++ b/src/mjlab/envs/manager_based_rl_env.py
+@@ -195,7 +195,10 @@ class ManagerBasedRlEnv:
+     self._command_dt = torch.zeros(self.cfg.scene.num_envs, device=device)
+ 
+     # Initialize scene and simulation.
+-    self.scene = Scene(self.cfg.scene, device=device)
++    # Local compatibility patch (E10): restore the `_create_scene` hook that
++    # InstinctMJ subclasses override (cfgs with a custom scene class such as
++    # InstinctScene/hacked_generator terrain). Plain mjlab envs are unchanged.
++    self.scene = self._create_scene(device) if hasattr(self, "_create_scene") else Scene(self.cfg.scene, device=device)
+     self.sim = Simulation(
+       num_envs=self.scene.num_envs,
+       cfg=self.cfg.sim,

@@ -198,7 +198,7 @@ Conda prefix：`/root/gpufree-data/ACP/.conda/acp`（Python 3.11）
 
 ## 11. 已知限制 / 交接备注
 
-- 本阶段未训练、未运行 ACP 完整环境（其地形/运动参考依赖数据集与 coacd；联合测试另派）。E04/E08 使用 InstinctMJ 原始 ACP G1 模型与 mjlab 内置 G1 环境做真实 GPU 步进/渲染验证。
+- 基础环境检查后完成了 [E10 联合测试](integration.md)，未训练。E04/E08 使用 InstinctMJ 原始 ACP G1 模型与 mjlab 内置 G1 环境做真实 GPU 步进/渲染验证。
 - InstinctMJ 工作树含 5 个已记录补丁文件（已提交 8cb720f）；`configs/instinctmj_mjlab_compat.patch` 可 `git -C InstinctMJ apply` 复现。mjlab 保持 `447b0ed` 干净工作树。
 - 若后续出现公开 `stable/mjlab-v1.6.1` 分支，需重新核对 `RecomputeLevel`/`requires_model_fields` 与版本号，并撤销本兼容补丁后复测。
 - 主机 cuDNN 9.8 与锁定 torch 9.26 冲突需通过 `scripts/env_activate.sh`（或脚本内 `env_common.ensure_nvidia_lib_path()`）隔离；直接运行裸 Python 会触发 torch cuDNN 版本检查错误。
@@ -212,3 +212,5 @@ Conda prefix：`/root/gpufree-data/ACP/.conda/acp`（Python 3.11）
 新终端先运行 `source scripts/setup_project_env.sh`，再运行 `python scripts/check_resume.py`。用 `bash scripts/test_resume.sh` 验证正常复用、模拟用户暂停和已完成状态，真实状态文件保持不变。测试没有耗尽额度或触发外部 Bot。恢复前按 AGENTS.md 检查实际 Worker、进程和额度。
 
 E07 初次执行发现 /root/.cache/instinct_mj 下两份 G1 XML，合计 59761 字节，与项目内副本校验一致。已修复脚本进程级 HOME 并复测，不修改全局 HOME 或清理系统目录。
+
+E10 后固定 InstinctMJ d83202f 与 mjlab ffdc192，重建时 env_setup.sh 在基础版本上顺序应用 configs 中的兼容补丁。已用独立 Git 索引验证重放结果与当前源码一致。

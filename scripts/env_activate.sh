@@ -6,14 +6,13 @@ if [[ -z "${ACP_PREFIX:-}" || ! -x "$ACP_PREFIX/bin/python" ]]; then
   return 1 2>/dev/null || exit 1
 fi
 _sp="$ACP_PREFIX/lib/python3.11/site-packages"
-_libs=""
-for _name in cudnn nvshmem nccl cusparselt cu13; do
-  if [[ -d "$_sp/nvidia/$_name/lib" ]]; then
-    _libs="${_libs:+$_libs:}$_sp/nvidia/$_name/lib"
-  fi
+for _dir in "$_sp/nvidia/cudnn/lib" "$_sp/nvidia/nvshmem/lib" "$_sp/nvidia/nccl/lib" \
+            "$_sp/nvidia/cusparselt/lib" "$_sp/nvidia/cu13/lib" "$_sp/torch/lib"; do
+  [[ -d "$_dir" ]] || continue
+  case ":${LD_LIBRARY_PATH:-}:" in
+    *":$_dir:"*) ;;
+    *) export LD_LIBRARY_PATH="$_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;
+  esac
 done
-if [[ -n "$_libs" && ":${LD_LIBRARY_PATH:-}:" != *":$_libs:"* ]]; then
-  export LD_LIBRARY_PATH="$_libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-fi
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
-unset _sp _libs _name
+unset _sp _dir

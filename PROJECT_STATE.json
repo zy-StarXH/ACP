@@ -8,7 +8,9 @@
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
     "mjlab": "447b0edb93844cc6ea25ff1a0aab8dd8ee173730",
-    "InstinctMJ_compat": "8cb720fc382b45723f468c6dd7052546f9feef2a"
+    "InstinctMJ_compat": "8cb720fc382b45723f468c6dd7052546f9feef2a",
+    "InstinctMJ_e10": "d83202f6b627e98424614bd8488231b9611f898b",
+    "mjlab_e10": "ffdc192d23aea45b60a5193e6dd0dad89f280f95"
   },
   "completed_tasks": [
     "E01",
@@ -20,19 +22,18 @@
     "E07",
     "E08",
     "E09",
+    "E10",
     "E11",
     "E12"
   ],
   "running_tasks": [
-    "B E10"
+    "D 独立复测",
+    "A 复核和编写报告"
   ],
   "pending_tasks": [
-    "独立审查",
-    "中文报告"
+    "最终报告"
   ],
-  "failed_tasks": [
-    "原生 PK 枚举类型冲突，临时映射已能初始化，待持久修复"
-  ],
+  "failed_tasks": [],
   "workers": [
     {
       "role": "B",
@@ -72,8 +73,10 @@
       "log": "logs/workers/B.log",
       "dispatchId": "ctx_be247228f12e",
       "taskId": "task_78b72fe921d8",
-      "status": "in_progress",
-      "task": "E10"
+      "status": "succeeded",
+      "task": "E10",
+      "report": "docs/integration.md",
+      "result": "Track 18/18, Depth 23/23"
     },
     {
       "role": "C",
@@ -102,11 +105,23 @@
       "log": "logs/workers/C.log",
       "report": "artifacts/phase0/videos/e09_clear.json",
       "result": "134 frames, 640x480, 13.4s"
+    },
+    {
+      "role": "D",
+      "agent": "Cursor",
+      "model": "claude-opus-5-5-high",
+      "permission": "Run Everything; audit only",
+      "terminal": "term_5976d1e3-7085-4a25-9f48-ee9a055cfe76",
+      "taskId": "task_6c7d88dec08b",
+      "dispatchId": "ctx_247dafaf4096",
+      "task": "独立复测 E01–E12",
+      "spec": "configs/D.md",
+      "status": "in_progress"
     }
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": "查看 ctx_be247228f12e 及 logs/workers/B.log；勿重复启动",
+  "resume_from": "检查 ctx_247dafaf4096 与 artifacts/phase0/review，禁止重复派发",
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -134,10 +149,14 @@
     "artifacts/phase0/videos/e09_clear_keyframes.png",
     "artifacts/phase0/environment/conda_env.yml",
     "artifacts/phase0/environment/pip_freeze.txt",
-    "artifacts/phase0/environment/conda_packages_explicit.txt"
+    "artifacts/phase0/environment/conda_packages_explicit.txt",
+    "artifacts/phase0/integration/e10_track.json",
+    "artifacts/phase0/integration/e10_depth_track.json",
+    "logs/e07_after_pk.log",
+    "logs/patch_verify.log"
   ],
   "active_processes": [],
-  "status": "RUNNING",
-  "next_action": "核对 E10 reset/step、地形配对和 PK 持久修复，启动独立审查",
-  "updated_at": "2026-12-20T22:26:48.040938+08:00"
+  "status": "REVIEWING",
+  "next_action": "验收审查意见并复测必要修复",
+  "updated_at": "2026-12-20T22:54:20.701343+08:00"
 }

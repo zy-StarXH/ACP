@@ -65,9 +65,9 @@ InstinctMJ `acp` 分支 README 指定的数据入口是 BotWorld 资产 [Unitree
 - `artifacts/phase0/dataset/e09_hand_foot_contacts.png`
 - `artifacts/phase0/dataset/e09_stats.png`（时长直方图、各身体接触帧、28 个类别的条数）
 
-## 仍待环境
+## 兼容修复后复测
 
-默认加载路径仍是配置里的 `MOTION_FOLDER`；换目录时用 `ACP_DATASET=<dir> python -m instinct_mj.scripts.acp.train_on_dataset`。pytorch kinematics 那条回调还不能在当前 MuJoCo 4 上建链。本阶段没有训练。
+默认加载路径仍是配置里的 `MOTION_FOLDER`；换目录时用 `ACP_DATASET=<dir> python -m instinct_mj.scripts.acp.train_on_dataset`。InstinctMJ 提交 d83202f 将枚举映射键转为整数。重跑全部 863 条动作后，原生建链探针通过，详见 [复测日志](../logs/e07_after_pk.log)。全量加载使用 MuJoCo FK，原生运动学链的环境内验证见 [E10](integration.md)。本阶段没有训练。
 
 ## 复核
 

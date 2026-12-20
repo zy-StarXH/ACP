@@ -29,7 +29,7 @@ if [[ ! -d "$PROJECT_ROOT/mjlab/.git" ]]; then
 fi
 git -C "$PROJECT_ROOT/mjlab" fetch --depth=1 origin "$MJLAB_COMMIT" || true
 git -C "$PROJECT_ROOT/mjlab" checkout "$MJLAB_COMMIT"
-# mjlab repo must stay unmodified (clean working tree).
+
 
 if [[ ! -d "$PROJECT_ROOT/InstinctMJ/.git" ]]; then
   git clone --branch acp https://github.com/project-instinct/InstinctMJ.git "$PROJECT_ROOT/InstinctMJ"
@@ -38,6 +38,13 @@ git -C "$PROJECT_ROOT/InstinctMJ" checkout "$INSTINCTMJ_COMMIT"
 if ! git -C "$PROJECT_ROOT/InstinctMJ" apply --reverse --check "$COMPAT_PATCH" 2>/dev/null; then
   git -C "$PROJECT_ROOT/InstinctMJ" apply "$COMPAT_PATCH"
 fi
+
+for repo in mjlab InstinctMJ; do
+  patch="$PROJECT_ROOT/configs/${repo}_e10.patch"
+  if ! git -C "$repo" apply --reverse --check "$patch" 2>/dev/null; then
+    git -C "$repo" apply "$patch"
+  fi
+done
 
 (cd "$PROJECT_ROOT/InstinctMJ" && "$UV" export --frozen --no-dev --no-emit-project \
   --format requirements-txt --output-file "$PROJECT_ROOT/artifacts/phase0/environment/requirements-lock.txt")

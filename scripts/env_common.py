@@ -18,6 +18,11 @@ def nvidia_lib_dirs() -> list[str]:
         d = site / "nvidia" / name / "lib"
         if d.is_dir():
             dirs.append(str(d))
+    # torch lazily dlopens its CUDA linalg addon by bare soname
+    # (Depth-Track camera intrinsic inverse); keep torch/lib on the loader path.
+    torch_lib = site / "torch" / "lib"
+    if torch_lib.is_dir():
+        dirs.append(str(torch_lib))
     return dirs
 
 

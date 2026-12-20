@@ -22,3 +22,5 @@ InstinctMJ 兼容提交 8cb720f，mjlab 447b0ed。E02–E05、E08、E11、E12 �
 E07 全量 CPU 检查通过，使用 MuJoCo 正向运动学。原生 PK 建链失败交 B 修复，需 E10 复核。E09 真实 EGL 回放完成，C 补充低角度视图。
 
 低机位 E09 复核完成，入口 docs/dataset.md。E10 临时探针可构造环境，尚待小样本地形配对与连续步进验证。D 任务说明在 configs/D.md。
+
+E10 通过配对真实子集，原生 PK 建链已复测通过。D 使用 Cursor Opus 5.5 High 在 ctx_247dafaf4096 独立审查。

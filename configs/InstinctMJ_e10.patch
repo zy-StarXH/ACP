@@ -1,0 +1,19 @@
+diff --git a/src/instinct_mj/motion_reference/motion_reference_manager.py b/src/instinct_mj/motion_reference/motion_reference_manager.py
+index 0841866..745f9ac 100644
+--- a/src/instinct_mj/motion_reference/motion_reference_manager.py
++++ b/src/instinct_mj/motion_reference/motion_reference_manager.py
+@@ -836,6 +836,14 @@ class MotionReferenceManager(Sensor):
+             # to the MJCF file's parent so that MuJoCo can resolve relative mesh paths.
+             prev_cwd = os.getcwd()
+             os.chdir(os.path.dirname(os.path.abspath(self.cfg.robot_model_path)))
++            # MuJoCo 4 compatibility (E10): pytorch_kinematics.mjcf.JOINT_TYPE_MAP is keyed by
++            # mjtJoint enum members, but MjModel joint.type[0] is numpy.int32 in MuJoCo >= 4
++            # (KeyError np.int32(3) on hinge joints). Normalize keys to int before calling PK;
++            # the original PK chain-building path is retained unchanged.
++            import pytorch_kinematics.mjcf as _pk_mjcf
++
++            if not all(isinstance(k, int) for k in _pk_mjcf.JOINT_TYPE_MAP):
++                _pk_mjcf.JOINT_TYPE_MAP = {int(k): v for k, v in _pk_mjcf.JOINT_TYPE_MAP.items()}
+             self._robot_kinematics_chain = pk.build_chain_from_mjcf(model_content).to(
+                 dtype=torch.float, device=self.device
+             )
