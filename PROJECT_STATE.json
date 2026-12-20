@@ -10,7 +10,8 @@
     "mjlab": "447b0edb93844cc6ea25ff1a0aab8dd8ee173730",
     "InstinctMJ_compat": "8cb720fc382b45723f468c6dd7052546f9feef2a",
     "InstinctMJ_e10": "d83202f6b627e98424614bd8488231b9611f898b",
-    "mjlab_e10": "ffdc192d23aea45b60a5193e6dd0dad89f280f95"
+    "mjlab_e10": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
+    "phase0_report": "a1f915b06b41e25a5815ff9dea58ae57fa516d95"
   },
   "completed_tasks": [
     "E01",
@@ -24,15 +25,12 @@
     "E09",
     "E10",
     "E11",
-    "E12"
+    "E12",
+    "Opus 独立审查",
+    "中文实证报告和微信草稿"
   ],
-  "running_tasks": [
-    "D Opus 5.5 Medium 独立复测",
-    "A 复核报告"
-  ],
-  "pending_tasks": [
-    "最终报告"
-  ],
+  "running_tasks": [],
+  "pending_tasks": [],
   "failed_tasks": [],
   "workers": [
     {
@@ -127,14 +125,16 @@
       "terminal": "term_118df923-6879-4be0-9e88-ee13e89b5ab8",
       "taskId": "task_bec92e1a07de",
       "dispatchId": "ctx_fe2adb9afee1",
-      "status": "in_progress",
+      "status": "succeeded",
       "task": "独立审查续测",
-      "spec": "configs/D.md"
+      "spec": "configs/D.md",
+      "report": "artifacts/phase0/review/review.md",
+      "result": "Track 10/10, Depth 12/12, 8 envs x 60 steps, seed 7"
     }
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": "核对 Medium ctx_fe2adb9afee1，High 已退出，不再启动",
+  "resume_from": null,
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -166,10 +166,27 @@
     "artifacts/phase0/integration/e10_track.json",
     "artifacts/phase0/integration/e10_depth_track.json",
     "logs/e07_after_pk.log",
-    "logs/patch_verify.log"
+    "logs/patch_verify.log",
+    "artifacts/phase0/review/review.md",
+    "artifacts/phase0/review/d04_env_probe_track.json",
+    "artifacts/phase0/review/d05_collision_label.json",
+    "artifacts/phase0/review/d06_env_probe_track.json",
+    "artifacts/phase0/review/d06_env_probe_depth.json",
+    "artifacts/phase0/review/d07_check_resume.txt",
+    "artifacts/phase0/review/d08_patch_replay.txt",
+    "docs/phase0_report.md",
+    "reports/wechat_update.md",
+    "artifacts/phase0/gpu/phase0_logs.png"
   ],
   "active_processes": [],
-  "status": "REVIEWING",
-  "next_action": "验收审查意见并复测必要修复",
-  "updated_at": "2026-12-20T23:07:47.853659+08:00"
+  "status": "COMPLETED",
+  "next_action": "Phase 0 已完成，等待用户安排。禁止自动启动训练或进入下一阶段。",
+  "updated_at": "2026-12-20T23:13:47.698248+08:00",
+  "review": "小规模环境验收通过；全量训练未验证",
+  "limitations": [
+    "全量动态场景、训练与权重恢复未验证",
+    "简化碰撞体接触偏差及 body_gravcomp 重算差异待评估",
+    "系统缓存残留两份 XML 共 59761 字节",
+    "额度与 Bot 恢复未实测"
+  ]
 }
