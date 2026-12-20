@@ -29,3 +29,5 @@ E10 通过配对真实子集，原生 PK 建链已复测通过。D 使用 Cursor
 
 ## Phase 0 最终快照
 E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通过，审查结论见 artifacts/phase0/review/review.md。E11 留存两个系统缓存 XML，E12 仅模拟暂停。完整训练前需要全量动态压测、碰撞偏差评估及重算行为检查。最终入口 docs/phase0_report.md。状态 COMPLETED，等待用户安排，禁止自动训练。
+
+交付文件 reports/ACP_Phase0.pdf 共 5 页，使用 scripts/phase0_pdf.py、系统 Cairo 和 Noto Sans CJK SC 生成。已用 PDFium 逐页检查文字与配图。研究阶段保持 COMPLETED。
