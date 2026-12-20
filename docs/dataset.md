@@ -58,3 +58,7 @@ InstinctMJ `acp` 分支 README 指定的数据入口是 BotWorld 资产 [Unitree
 ## 仍待环境
 
 真实 `AcpTerrainMotion` 实例、仿真关节顺序和前向运动学要等项目环境可导入后再测。默认加载路径仍是配置里的 `MOTION_FOLDER`；换目录时用 `ACP_DATASET=<dir> python -m instinct_mj.scripts.acp.train_on_dataset`。本阶段没有训练。
+
+## 复核
+
+下载时本地生成 SHA-256 清单，供后续检测文件变化。另逐个比对本地 MD5 与远端对象 ETag，3426 项均一致，见 [比对记录](../artifacts/phase0/dataset/etag_check.json)。
