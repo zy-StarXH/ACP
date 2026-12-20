@@ -24,3 +24,5 @@ E07 全量 CPU 检查通过，使用 MuJoCo 正向运动学。原生 PK 建链�
 低机位 E09 复核完成，入口 docs/dataset.md。E10 临时探针可构造环境，尚待小样本地形配对与连续步进验证。D 任务说明在 configs/D.md。
 
 E10 通过配对真实子集，原生 PK 建链已复测通过。D 使用 Cursor Opus 5.5 High 在 ctx_247dafaf4096 独立审查。
+
+按用户要求，Opus 后续使用 Medium。High 已退出，审查由 ctx_fe2adb9afee1 接续。

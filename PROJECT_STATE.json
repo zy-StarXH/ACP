@@ -27,8 +27,8 @@
     "E12"
   ],
   "running_tasks": [
-    "D 独立复测",
-    "A 复核和编写报告"
+    "D Opus 5.5 Medium 独立复测",
+    "A 复核报告"
   ],
   "pending_tasks": [
     "最终报告"
@@ -116,12 +116,25 @@
       "dispatchId": "ctx_247dafaf4096",
       "task": "独立复测 E01–E12",
       "spec": "configs/D.md",
-      "status": "in_progress"
+      "status": "interrupted",
+      "result": "按用户要求停止 High，已退出。d01–d05 留存，d04 末次重跑中断，需检查。"
+    },
+    {
+      "role": "D",
+      "agent": "Cursor",
+      "model": "claude-opus-5-5-medium",
+      "permission": "Run Everything; audit only",
+      "terminal": "term_118df923-6879-4be0-9e88-ee13e89b5ab8",
+      "taskId": "task_bec92e1a07de",
+      "dispatchId": "ctx_fe2adb9afee1",
+      "status": "in_progress",
+      "task": "独立审查续测",
+      "spec": "configs/D.md"
     }
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": "检查 ctx_247dafaf4096 与 artifacts/phase0/review，禁止重复派发",
+  "resume_from": "核对 Medium ctx_fe2adb9afee1，High 已退出，不再启动",
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -158,5 +171,5 @@
   "active_processes": [],
   "status": "REVIEWING",
   "next_action": "验收审查意见并复测必要修复",
-  "updated_at": "2026-12-20T22:54:20.701343+08:00"
+  "updated_at": "2026-12-20T23:07:47.853659+08:00"
 }

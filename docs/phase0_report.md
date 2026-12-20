@@ -66,4 +66,4 @@ python scripts/check_resume.py
 
 ## 独立审查
 
-Cursor Claude Opus 5.5 High 正在独立复测。审查结果与最终结论待回收。
+Cursor Claude Opus 5.5 High 已完成首批检查，后续由 Medium 接续。审查结果与最终结论待回收。
