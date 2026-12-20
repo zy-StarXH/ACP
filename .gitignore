@@ -13,3 +13,5 @@
 __pycache__/
 .env
 *.pyc
+
+/MUJOCO_LOG.TXT

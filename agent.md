@@ -20,3 +20,5 @@ E06 通过。A 独立复算 3426 个本地 SHA-256 与下载清单一致，所�
 InstinctMJ 兼容提交 8cb720f，mjlab 447b0ed。E02–E05、E08、E11、E12 已验收。B 与 C 的第二轮分别执行 E10 和 E07/E09。恢复时先加载 scripts/setup_project_env.sh（已包含项目 cuDNN 路径）并运行 python scripts/check_resume.py，复核 Orca 状态。
 
 E07 全量 CPU 检查通过，使用 MuJoCo 正向运动学。原生 PK 建链失败交 B 修复，需 E10 复核。E09 真实 EGL 回放完成，C 补充低角度视图。
+
+低机位 E09 复核完成，入口 docs/dataset.md。E10 临时探针可构造环境，尚待小样本地形配对与连续步进验证。D 任务说明在 configs/D.md。

@@ -24,15 +24,14 @@
     "E12"
   ],
   "running_tasks": [
-    "B E10",
-    "C E09 补充视角"
+    "B E10"
   ],
   "pending_tasks": [
     "独立审查",
     "中文报告"
   ],
   "failed_tasks": [
-    "原生 PK 建链 KeyError np.int32(3)，已交 B 处理"
+    "原生 PK 枚举类型冲突，临时映射已能初始化，待持久修复"
   ],
   "workers": [
     {
@@ -99,13 +98,15 @@
       "dispatchId": "ctx_d5e51c4f9828",
       "taskId": "task_26b97062a76c",
       "task": "E09 补充视角",
-      "status": "in_progress",
-      "log": "logs/workers/C.log"
+      "status": "succeeded",
+      "log": "logs/workers/C.log",
+      "report": "artifacts/phase0/videos/e09_clear.json",
+      "result": "134 frames, 640x480, 13.4s"
     }
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": "核对 ctx_be247228f12e 与 ctx_d5e51c4f9828，勿重复运行",
+  "resume_from": "查看 ctx_be247228f12e 及 logs/workers/B.log；勿重复启动",
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -127,10 +128,16 @@
     "artifacts/phase0/videos/e09_g1_egl.mp4",
     "artifacts/phase0/videos/e09_g1_keyframes.png",
     "artifacts/phase0/dataset/e09_hand_foot_contacts.png",
-    "artifacts/phase0/dataset/e09_stats.png"
+    "artifacts/phase0/dataset/e09_stats.png",
+    "artifacts/phase0/videos/e09_clear.mp4",
+    "artifacts/phase0/videos/e09_clear.json",
+    "artifacts/phase0/videos/e09_clear_keyframes.png",
+    "artifacts/phase0/environment/conda_env.yml",
+    "artifacts/phase0/environment/pip_freeze.txt",
+    "artifacts/phase0/environment/conda_packages_explicit.txt"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "复核 PK 修复、联合测试和补充视角后派 D",
-  "updated_at": "2026-12-20T22:21:42.484094+08:00"
+  "next_action": "核对 E10 reset/step、地形配对和 PK 持久修复，启动独立审查",
+  "updated_at": "2026-12-20T22:26:48.040938+08:00"
 }

@@ -1,0 +1,3 @@
+你是独立技术审查员 D。只读审查 /root/gpufree-data/ACP，先读 AGENTS.md、PROGRESS.md、PROJECT_STATE.json。每个 shell 先 cd /root/gpufree-data/ACP 并 source scripts/setup_project_env.sh。核实实际模型、主机、路径。额度耗尽立即暂停通知。禁止训练、安装、修改源码环境或原证据、提交 Git、向外发送。仅允许在 artifacts/phase0/review 下保存独立审查记录和复测输出，项目缓存可复用。需要写固定输出的脚本请将输出重定向到审查目录，勿覆盖已有证据。导入 InstinctMJ 的 Python 进程临时 HOME 使用项目 tmp/home，勿改全局配置。
+独立阅读必要源码、兼容差异和实际脚本。独立复测当前前缀、pip check、CUDA 张量、GPU G1 物理步进、ACP 任务注册、真实数据读取和小规模 Stage 1 reset/step（含深度观测）。检查 E01–E12，特别核实原生 PK、motion/地形原点/接触标签、少一帧、碰撞标注差异、采样覆盖、观测与动作空间和数值、GPU 实际设备、补丁是否绕过关键模块、复现和恢复能力。区分小规模测试与完整训练就绪，列出证据路径、命令、风险、需返工项，形成中文 review.md 后通过 Orca worker_done 回报。若阻塞，明确未验收项。
+Placement: this machine (local), user specified GPU server.

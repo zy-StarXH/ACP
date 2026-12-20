@@ -82,3 +82,11 @@ InstinctMJ `acp` 分支 README 指定的数据入口是 BotWorld 资产 [Unitree
 ![手脚接触](../artifacts/phase0/dataset/e09_hand_foot_contacts.png)
 
 ![数据统计](../artifacts/phase0/dataset/e09_stats.png)
+
+## 低机位回放
+
+[播放带时间和接触图例的视频](../artifacts/phase0/videos/e09_clear.mp4) · [相机和渲染参数](../artifacts/phase0/videos/e09_clear.json)
+
+![G1 在地形 716 上匍匐的八个参考姿态](../artifacts/phase0/videos/e09_clear_keyframes.png)
+
+在项目根目录加载环境后执行 `python scripts/data_e09_clear.py`。脚本用随包 G1、地形 716 的解析几何和 diagonal_01 的真实姿态与接触标签，通过 MuJoCo EGL 渲染 134 帧，10 fps，13.4 秒。相机跟随骨盆，横梁与侧轨的显示透明度参数 alpha 为 0.25。蓝、橙、绿、红依次代表左脚、右脚、左手、右手的参考接触。颜色表示数据集标注，不能据此判断仿真中的实际受力。
