@@ -10,3 +10,5 @@ Phase 0 的 E01–E12，真实数据和独立审查，不训练。
 mjlab 标签依赖与 ACP 锁不一致，需定位兼容源码。
 ## 会话快照
 首次启动，恢复入口见 AGENTS.md。
+
+已启动 Run run_50383b8131ee。Cursor 原版需进程级 CURSOR_AGENT_GROK_HANDOFF=1 防止转到未登录客户端，已确认 High 和 Run Everything。B 与 C 的 Dispatch 见 PROJECT_STATE.json。

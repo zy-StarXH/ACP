@@ -36,24 +36,35 @@
       "model": "deepseek-v4.1-flash[1m]",
       "effort": "max",
       "permission": "auto",
-      "terminal": "term_07c01798-03ea-40ff-a3e1-dcf9237678d7"
+      "terminal": "term_07c01798-03ea-40ff-a3e1-dcf9237678d7",
+      "dispatchId": "ctx_b6a4f482e95d",
+      "taskId": "task_f1a2801cffbd",
+      "status": "in_progress",
+      "spec": "configs/B.md",
+      "log": "logs/workers/B.log"
     },
     {
       "role": "C",
       "agent": "Cursor",
       "model": "grok-4.7-high",
       "permission": "Run Everything",
-      "terminal": "term_bcda5016-640f-46d8-afec-d1506be74f75"
+      "terminal": "term_bcda5016-640f-46d8-afec-d1506be74f75",
+      "dispatchId": "ctx_824c74e916d8",
+      "taskId": "task_fb04c9eaa577",
+      "status": "in_progress",
+      "spec": "configs/C.md",
+      "log": "logs/workers/C.log"
     }
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
   "resume_from": null,
   "evidence_files": [
-    "artifacts/phase0/environment/server.log"
+    "artifacts/phase0/environment/server.log",
+    "logs/workers/initial.txt"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "核对 Worker 回执与依赖来源",
-  "updated_at": "2026-12-20T20:50:41.761424+08:00"
+  "next_action": "按 Orca 回执检查环境、授权和容量，完成后派联合测试与独立审查",
+  "updated_at": "2026-12-20T20:50:56.714180+08:00"
 }
