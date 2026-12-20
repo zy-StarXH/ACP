@@ -17,12 +17,13 @@
     "E04",
     "E05",
     "E06",
-    "E08"
+    "E08",
+    "E11",
+    "E12"
   ],
   "running_tasks": [
     "B E10",
-    "C E07 E09",
-    "A E11 E12"
+    "C E07 E09"
   ],
   "pending_tasks": [
     "独立审查",
@@ -86,7 +87,7 @@
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": null,
+  "resume_from": "检查 Orca ctx_be247228f12e 和 ctx_89315f77df66 及对应日志。不要重复派发或安装。",
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -99,10 +100,12 @@
     "artifacts/phase0/gpu/mujoco_warp_g1_step.json",
     "artifacts/phase0/environment/acp_configs.json",
     "artifacts/phase0/renders/render_report.json",
-    "artifacts/phase0/renders/g1_acp_front34_default.png"
+    "artifacts/phase0/renders/g1_acp_front34_default.png",
+    "artifacts/phase0/environment/storage.log",
+    "artifacts/phase0/environment/resume.log"
   ],
   "active_processes": [],
   "status": "RUNNING",
   "next_action": "核对真实加载器、回放和联合测试，再派 D",
-  "updated_at": "2026-12-20T22:07:55.710466+08:00"
+  "updated_at": "2026-12-20T22:08:46.139873+08:00"
 }

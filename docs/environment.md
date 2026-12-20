@@ -204,3 +204,9 @@ Conda prefix：`/root/gpufree-data/ACP/.conda/acp`（Python 3.11）
 - 主机 cuDNN 9.8 与锁定 torch 9.26 冲突需通过 `scripts/env_activate.sh`（或脚本内 `env_common.ensure_nvidia_lib_path()`）隔离；直接运行裸 Python 会触发 torch cuDNN 版本检查错误。
 - 新进程首次加载 MuJoCo Warp 会编译 kernel（约 3–4 分钟，单核 CPU），之后走项目 `.cache/warp` 缓存（23 MiB）；请保留该缓存以加速复测。
 - conda repodata 缓存占 `.conda/pkgs/cache` 约 1.3 GiB，可按需保留/清理，不影响复现；当前 env+cache 去重 10.294 GiB 远低于 30 GiB 预算。
+
+## 存储和恢复
+
+运行 `bash scripts/check_storage.sh` 验证真实路径与设备。初始和本轮系统盘已用均显示 6.4 GiB。数据盘使用约 11 GiB。环境与 uv 缓存共享硬链接，按同一条 du 命令去重。Orca 自身会话和认证仍由客户端管理。
+
+新终端先运行 `source scripts/setup_project_env.sh`，再运行 `python scripts/check_resume.py`。用 `bash scripts/test_resume.sh` 验证正常复用、模拟用户暂停和已完成状态，真实状态文件保持不变。测试没有耗尽额度或触发外部 Bot。恢复前按 AGENTS.md 检查实际 Worker、进程和额度。
