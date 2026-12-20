@@ -1,0 +1,59 @@
+{
+  "project": "ACP-MBRL-Depth",
+  "phase": "Phase0",
+  "project_root": "/root/gpufree-data/ACP",
+  "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
+  "run_id": "run_50383b8131ee",
+  "git_commits": {
+    "baseline": "e658c47",
+    "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19"
+  },
+  "completed_tasks": [
+    "E01"
+  ],
+  "running_tasks": [
+    "B 环境部署",
+    "C 数据核查"
+  ],
+  "pending_tasks": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+  ],
+  "failed_tasks": [],
+  "workers": [
+    {
+      "role": "B",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1m]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_07c01798-03ea-40ff-a3e1-dcf9237678d7"
+    },
+    {
+      "role": "C",
+      "agent": "Cursor",
+      "model": "grok-4.7-high",
+      "permission": "Run Everything",
+      "terminal": "term_bcda5016-640f-46d8-afec-d1506be74f75"
+    }
+  ],
+  "pause_reason": null,
+  "quota_exhausted_agent": null,
+  "resume_from": null,
+  "evidence_files": [
+    "artifacts/phase0/environment/server.log"
+  ],
+  "active_processes": [],
+  "status": "RUNNING",
+  "next_action": "核对 Worker 回执与依赖来源",
+  "updated_at": "2026-12-20T20:50:41.761424+08:00"
+}

@@ -1,0 +1,2 @@
+你是 C。cd /root/gpufree-data/ACP，先读 AGENTS.md 并 source scripts/setup_project_env.sh，核实模型、主机、路径。读取 InstinctMJ/acp 已克隆在 InstinctMJ 的源码及 README，追踪 BotWorld TerrainMotion 真实数据入口、授权、大小、解压和断点，含解压总预算 12 GiB，超过或未知先反馈。能公开下载则下载到 datasets/raw 并校验，不购买不代登录不使用替代数据。准备 E06 完整性/元数据/动作地形接触统计、E07 仓库真实加载器/关节顺序/坐标/fps/有限值、E09 真实地形动作关键帧和接触点及5-15秒视频。负责 scripts/data_*、docs/dataset.md、artifacts/phase0/{dataset,videos} 及 logs/workers/C.log。禁安装、禁训练、禁改共享状态。环境未就绪先做静态工作，依赖项目包的测试等 B 完成后另派，阻塞时交付可完成部分并报告。每个里程碑报告，额度立即暂停通知，Orca worker_done 回报。
+Placement: this machine (local), user specified GPU server.
