@@ -12,3 +12,7 @@ export PYTHONNOUSERSITE=1 WANDB_MODE=disabled UV_PROJECT_ENVIRONMENT=$ACP_PREFIX
 if [[ -x "$ACP_PREFIX/bin/python" ]]; then
   source /opt/conda/etc/profile.d/conda.sh && conda activate "$ACP_PREFIX" || return 1
 fi
+
+if [[ -x "$ACP_PREFIX/bin/python" && -f "$PROJECT_ROOT/scripts/env_activate.sh" ]]; then
+  source "$PROJECT_ROOT/scripts/env_activate.sh" || return 1
+fi

@@ -1,0 +1,139 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index c1bf9dd..6f560c7 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -29,7 +29,7 @@ dependencies = [
+   "warp-lang>=1.15.0",
+   "mujoco-warp~=4.0.1",
+   "mujoco-core[rendering]~=4.0.1",
+-  "mjlab==1.6.1",
++  "mjlab==1.6.0",
+   "instinct_rl",
+ ]
+ 
+diff --git a/src/instinct_mj/envs/mdp/events/motion_reference.py b/src/instinct_mj/envs/mdp/events/motion_reference.py
+index 4a07d47..700af20 100644
+--- a/src/instinct_mj/envs/mdp/events/motion_reference.py
++++ b/src/instinct_mj/envs/mdp/events/motion_reference.py
+@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
+ import torch
+ import tqdm
+ from mjlab.managers import SceneEntityCfg
+-from mjlab.managers.event_manager import RecomputeLevel, requires_model_fields
++from mjlab.managers.event_manager import requires_model_fields
+ from mjlab.utils.lab_api import math as math_utils
+ 
+ from instinct_mj.envs.mdp.events.reset_rejection import (
+@@ -28,7 +28,7 @@ if TYPE_CHECKING:
+     from instinct_mj.motion_reference.motion_reference_manager import MotionReferenceManager
+ 
+ 
+-@requires_model_fields("body_gravcomp", recompute=RecomputeLevel.set_const_fixed)
++@requires_model_fields("body_gravcomp")
+ def virtualize_articulation(
+     env: ManagerBasedEnv,
+     env_ids: torch.Tensor | None,
+diff --git a/src/instinct_mj/envs/mdp/events/randomization.py b/src/instinct_mj/envs/mdp/events/randomization.py
+index 8b0aef6..c2f6680 100644
+--- a/src/instinct_mj/envs/mdp/events/randomization.py
++++ b/src/instinct_mj/envs/mdp/events/randomization.py
+@@ -6,7 +6,7 @@ import torch
+ from mjlab.envs import ManagerBasedRlEnv
+ from mjlab.envs.mdp import dr
+ from mjlab.managers import EventTermCfg, ManagerTermBase, SceneEntityCfg
+-from mjlab.managers.event_manager import RecomputeLevel, requires_model_fields
++from mjlab.managers.event_manager import requires_model_fields
+ from mjlab.sensor import RayCastSensor as RayCaster
+ from mjlab.utils.lab_api import math as math_utils
+ 
+@@ -93,7 +93,7 @@ def _randomize_prop_by_op(
+     return data_randomized
+ 
+ 
+-@requires_model_fields("body_ipos", "body_iquat", recompute=RecomputeLevel.set_const)
++@requires_model_fields("body_ipos", "body_iquat")
+ def randomize_rigid_body_com(
+     env: ManagerBasedEnv,
+     env_ids: torch.Tensor | None,
+diff --git a/src/instinct_mj/tasks/locomotion/mdp/events.py b/src/instinct_mj/tasks/locomotion/mdp/events.py
+index 1256c22..4619014 100644
+--- a/src/instinct_mj/tasks/locomotion/mdp/events.py
++++ b/src/instinct_mj/tasks/locomotion/mdp/events.py
+@@ -14,7 +14,7 @@ import torch
+ from mjlab.entity import Entity
+ from mjlab.envs.mdp import dr
+ from mjlab.managers import SceneEntityCfg
+-from mjlab.managers.event_manager import RecomputeLevel, requires_model_fields
++from mjlab.managers.event_manager import requires_model_fields
+ from mjlab.utils.lab_api.math import sample_uniform
+ 
+ from instinct_mj.envs.mdp.events.randomization import uniform_mass_scale_to_alpha
+@@ -25,7 +25,6 @@ from instinct_mj.envs.mdp.events.randomization import uniform_mass_scale_to_alph
+     "body_ipos",
+     "body_inertia",
+     "body_iquat",
+-    recompute=RecomputeLevel.set_const,
+ )
+ def randomize_rigid_body_mass(
+     env,
+diff --git a/uv.lock b/uv.lock
+index 1eccb59..a6a8297 100644
+--- a/uv.lock
++++ b/uv.lock
+@@ -887,7 +887,7 @@ wheels = [
+ 
+ [[package]]
+ name = "mjlab"
+-version = "1.6.1"
++version = "1.6.0"
+ source = { editable = "../mjlab" }
+ dependencies = [
+     { name = "imageio-ffmpeg", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+@@ -923,35 +923,36 @@ requires-dist = [
+     { name = "numpy" },
+     { name = "onnxscript", specifier = ">=0.5.4" },
+     { name = "prettytable" },
+-    { name = "rsl-rl-lib", specifier = ">=5.4.2" },
++    { name = "rsl-rl-lib", specifier = "==5.5.2" },
+     { name = "scipy", specifier = ">=1.15" },
+     { name = "tensorboard", specifier = ">=2.20.0" },
+     { name = "tensordict" },
+-    { name = "torch", specifier = ">=2.7.0" },
+-    { name = "torch", marker = "sys_platform == 'darwin' and extra == 'cpu'", specifier = ">=2.7.0" },
+-    { name = "torch", marker = "sys_platform == 'darwin' and extra == 'cu128'", specifier = ">=2.7.0" },
+-    { name = "torch", marker = "sys_platform != 'darwin' and extra == 'cpu'", specifier = ">=2.7.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "mjlab", extra = "cpu" } },
+-    { name = "torch", marker = "sys_platform != 'darwin' and extra == 'cu128'", specifier = ">=2.7.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "mjlab", extra = "cu128" } },
++    { name = "torch", specifier = ">=2.14.0" },
++    { name = "torch", marker = "sys_platform == 'darwin' and extra == 'cpu'", specifier = ">=2.14.0" },
++    { name = "torch", marker = "sys_platform == 'darwin' and extra == 'cu126'", specifier = ">=2.14.0" },
++    { name = "torch", marker = "sys_platform == 'darwin' and extra == 'cu130'", specifier = ">=2.14.0" },
++    { name = "torch", marker = "sys_platform != 'darwin' and extra == 'cpu'", specifier = ">=2.14.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "mjlab", extra = "cpu" } },
++    { name = "torch", marker = "sys_platform != 'darwin' and extra == 'cu126'", specifier = ">=2.14.0", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "mjlab", extra = "cu126" } },
++    { name = "torch", marker = "sys_platform != 'darwin' and extra == 'cu130'", specifier = ">=2.14.0", index = "https://download.pytorch.org/whl/cu130", conflict = { package = "mjlab", extra = "cu130" } },
+     { name = "torchrunx", specifier = ">=0.3.4" },
+     { name = "tqdm" },
+     { name = "trimesh", specifier = ">=4.8.3" },
+     { name = "tyro", specifier = ">=1.0.1" },
+-    { name = "viser", specifier = ">=1.0.27" },
++    { name = "viser", specifier = ">=1.1.1" },
+     { name = "wandb", specifier = ">=0.22.3" },
+     { name = "warp-lang", marker = "sys_platform != 'darwin'", specifier = ">=1.15.0", index = "https://pypi.nvidia.com/" },
+     { name = "warp-lang", marker = "sys_platform == 'darwin'", specifier = ">=1.15.0" },
+ ]
+-provides-extras = ["cu128", "cpu"]
++provides-extras = ["cu130", "cu126", "cpu"]
+ 
+ [package.metadata.requires-dev]
+ dev = [
+     { name = "ipdb", specifier = ">=0.13.13" },
+     { name = "onnxruntime", marker = "python_full_version >= '3.11'", specifier = ">=1.19.0" },
+     { name = "pre-commit", specifier = ">=4.3.0" },
+-    { name = "pyright", specifier = ">=1.1.408" },
+     { name = "pytest", specifier = ">=9.0.3" },
+-    { name = "ruff", specifier = ">=0.16.1" },
+-    { name = "ty", specifier = ">=0.0.14" },
++    { name = "ruff", specifier = ">=0.17.4" },
++    { name = "ty", specifier = ">=0.0.101" },
+ ]
+ docs = [
+     { name = "autodocsumm" },
