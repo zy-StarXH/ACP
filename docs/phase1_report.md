@@ -174,3 +174,11 @@ flowchart LR
 平均回合长度前一个 5000 轮区间增加 11.78 步，后一个区间增加 2.88 步，改善放缓。第 13000 至 15000 轮的三个窗口中，8 步误差依次为 0.0593、0.0594、0.0597，近期趋平。[仿真奖励](../artifacts/phase1/train/reward_15000.json)累计每步 0.1673，近百轮为 0.1781，万轮时相同口径为 0.1747。奖励和预测误差不能替代固定动作完成率或接触跟踪误差。训练继续保持原始设置，独立评估排在训练结束后。
 
 第 14000 至 15000 轮平均每轮 2.344 秒，约 4368 个真实转换/秒。预计剩余 9 小时 46 分，约在北京时间 12 月 22 日 12:20 结束训练。含短测预计累计 20.15 GPU 小时，留给后续评估和展示的建议预算约 15.85 GPU 小时。
+
+### 半程训练曲线
+
+`python scripts/p1curves.py --until 15000` 生成，`python scripts/p1verify_curves.py 15000` 核验并打包。十列事件指标逐点一致。世界模型曲线含 1500 个记录点，策略与价值曲线各 1450 个。仿真奖励有 119 个实测点，含第 15000 轮快照。每个点对应的实际轮次见[仿真奖励明细](../artifacts/phase1/curves/15000/real_reward.csv)。
+
+![半程回合长度与提前终止比例](../artifacts/phase1/curves/15000/episode.png)
+
+[世界模型](../artifacts/phase1/curves/15000/wm.png) · [两种奖励](../artifacts/phase1/curves/15000/reward.png) · [策略与价值](../artifacts/phase1/curves/15000/actor_critic.png) · [显存与速度](../artifacts/phase1/curves/15000/gpu_speed.png) · [数据清单](../artifacts/phase1/curves/15000/manifest.json)
