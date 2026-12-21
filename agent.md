@@ -42,3 +42,6 @@ E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通�
 
 ## Phase 1 启动
 用户授权一次 H0_S1_HeightMap_Seed42。基线 ce2343a。Orca run_cabe7fa23821，B 以 Auto Mode 重派，C 准备固定评估集。不得由 A 接手 Worker 任务。先核对 PROJECT_STATE.json、Orca 状态、日志、PID 和权重再推进，禁止重复启动。版本快照在 artifacts/phase1/provenance。
+
+### 评估集检查点
+已核对 863 个动作文件、接触侧车、地形与几何文件，配对 ID 与原始 metadata 一致，固定集合 55 条覆盖 28 类。上游 clip_family 仅匹配英文前缀，现包 107 组均回退 stepping。Runner 用于监控分组，robust 不触发 get_up 高度条件。保留上游口径，按目录另报类别。C 接续评估可复现性核查。B 仍负责全量测试。

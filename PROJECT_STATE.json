@@ -15,11 +15,12 @@
     "supplement_report": "8ed8efbcbdb5f734f5f5778b38a87e848ec4462e"
   },
   "completed_tasks": [
-    "恢复检查"
+    "恢复检查",
+    "固定评估集55条和863条全量配对静态复核"
   ],
   "running_tasks": [
-    "全量性能测试准备",
-    "评估清单准备"
+    "B 全量性能测试准备",
+    "C 固定评估随机性控制"
   ],
   "pending_tasks": [
     "配置选择",
@@ -57,8 +58,24 @@
       "model": "grok-4.7-high",
       "permission": "Run Everything",
       "terminal": "term_87e172e1-dda7-428d-b454-92a79500599b",
+      "status": "succeeded",
+      "spec": "configs/p1c.md",
+      "report": "artifacts/phase1/eval/report.md",
+      "result": "55条已见动作，28类，863条全量配对核验通过"
+    },
+    {
+      "role": "C",
+      "taskId": "task_eedeb9877888",
+      "dispatchId": "ctx_ab8ae64d15d9",
+      "agent": "Cursor",
+      "model": "grok-4.7-high",
+      "permission": "Run Everything",
+      "terminal": "term_87e172e1-dda7-428d-b454-92a79500599b",
       "status": "in_progress",
-      "spec": "configs/p1c.md"
+      "spec": "configs/p1c.md",
+      "report": "artifacts/phase1/eval/report.md",
+      "result": null,
+      "task": "复现评估随机性及分类统计"
     }
   ],
   "pause_reason": null,
@@ -129,18 +146,22 @@
     "experiments/phase0_supplement/smoke_test/run2_resume/acp_state_30.pt",
     "experiments/phase0_supplement/smoke_test/run2_resume/model_30.pt",
     "artifacts/phase1/provenance/preflight.txt",
-    "artifacts/phase1/prior_state.json"
+    "artifacts/phase1/prior_state.json",
+    "artifacts/phase1/eval/fixed_seed42.json",
+    "artifacts/phase1/eval/pairings_863.json",
+    "artifacts/phase1/eval/static_verify.json"
   ],
   "active_processes": [],
   "status": "RUNNING",
   "next_action": "依次测试512/1024/2048环境",
-  "updated_at": "2026-12-21T15:29:08.614177+08:00",
+  "updated_at": "2026-12-21T15:40:03.047659+08:00",
   "review": "Phase 1 待审查",
   "limitations": [
     "全量训练资源未验证",
     "接触力时序潜在偏差",
     "系统缓存残留两份 XML 共 59761 字节",
-    "额度与 Bot 恢复未实测"
+    "额度与 Bot 恢复未实测",
+    "clip_family 对当前全部分组回退为 stepping，起身高度判据不触发。保留原生 robust，按元数据28类另报。"
   ],
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
