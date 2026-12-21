@@ -122,3 +122,11 @@ flowchart LR
 训练回合平均持续时间由 0.57 秒增至 1.25 秒。起始片段会随 ReturnBins 改变，需在固定清单上确认改善幅度。近期接触 BCE 略升、价值损失持续上升，跟踪后续趋势，不调整超参。第 5000 轮前最后一条仿真奖励采样在 4900 轮，累计每步 0.1545，近 100 轮为 0.1650。
 
 第 4000 至 5000 轮耗时均值 2.367 秒，约 4326 个真实转换/秒。按此速度预计北京时间 12 月 22 日 12:29 完成训练，不含评估。监控采样峰值 21332 MiB，继续错开评估和训练。
+
+### 前 5000 轮实测曲线
+
+由 Cursor Grok 4.7 High 在 CPU 运行 `python scripts/p1curves.py --until 5000` 生成。逐点核对了 TensorBoard 的十列数据和监控中 40 个仿真奖励采样点。真实奖励最后一点为第 4900 轮，未插值。
+
+![回合持续时间与提前终止比例](../artifacts/phase1/curves/5000/episode.png)
+
+[世界模型](../artifacts/phase1/curves/5000/wm.png) · [奖励](../artifacts/phase1/curves/5000/reward.png) · [策略及价值网络](../artifacts/phase1/curves/5000/actor_critic.png) · [训练资源](../artifacts/phase1/curves/5000/gpu_speed.png) · [数据清单](../artifacts/phase1/curves/5000/manifest.json)
