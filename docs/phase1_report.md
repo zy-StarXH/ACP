@@ -199,3 +199,11 @@ flowchart LR
 回合长度比半程增加 3.71 步，约 0.074 秒。第 19000 与 20000 轮附近平均回合长度分别为 81.21 和 80.99 步，近期变化小。第 16000 至 20000 轮每千轮末的 400 轮窗口中，8 步误差在 0.0572–0.0580 之间波动。[仿真奖励快照](../artifacts/phase1/train/reward_20000.json)累计每步均值 0.17034，最近百轮为 0.18000，半程相同窗口为 0.17805。价值损失略升，未见非有限值。继续原始配置，整段动作成功率与接触误差留待独立评估。
 
 第 19000–20000 轮平均每轮 2.338 秒，约 4379 个真实转换/秒。预计剩余 6 小时 30 分，约在北京时间 12 月 22 日 12:19 完成训练。连同性能测试预计累计占用 20.14 GPU 小时，建议预算余约 15.86 小时用于评估与展示。已读 158 条监控记录，均无异常标记，整卡显存采样峰值 21332 MiB，磁盘可用约 35 GiB。
+
+### 前 20000 轮曲线
+
+运行 `python scripts/p1curves.py --until 20000` 生成，使用 `python scripts/p1verify_curves.py 20000` 与原始记录逐点核对。世界模型 2000 点，策略和价值各 1950 点，仿真奖励为 158 个实际采样点。最后一点来自第 20000 轮奖励快照。两份权重的 SHA-256 与独立监控记录相符。
+
+![回合长度与提前终止率](../artifacts/phase1/curves/20000/episode.png)
+
+[世界模型](../artifacts/phase1/curves/20000/wm.png) · [奖励](../artifacts/phase1/curves/20000/reward.png) · [策略与价值损失](../artifacts/phase1/curves/20000/actor_critic.png) · [显存与速度](../artifacts/phase1/curves/20000/gpu_speed.png) · [采样清单](../artifacts/phase1/curves/20000/manifest.json)
