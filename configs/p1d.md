@@ -1,0 +1,1 @@
+你是独立审查 D，cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh，先读AGENTS.md。只读CPU复核，禁止GPU、训练、安装和修改代码或状态。单独写 artifacts/phase1/review/preflight.md 作为唯一输出。核验全量benchmark原始数据、done_ids补丁、metadata缓存、2048选择、configs/p1train.md相对默认配置及评估包装器robust规则，特别关注是否改变原算法或存在关键可比性问题。正式进程可能尚未启动，不必等待；区分配置计划和已运行。只报告实质风险和证据，若发现阻塞立即上报，完成后worker_done。不要另派Agent。
