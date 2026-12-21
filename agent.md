@@ -51,3 +51,5 @@ E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通�
 全量三档通过，正式选择 2048，表见 docs/phase1_report.md。InstinctMJ bfe11a7 修复 None 回合统计。B ctx_bce4d9f9b3fc 已接正式启动任务，D ctx_7fc9f53ea859 只读预审。不重复派发，先检查 P1Train.log、PID 和 GPU，训练结束后串行评估。
 
 D 的配置预审通过，仅覆盖计划。InstinctMJ_phase1 已核对 bfe11a7。replay_ratio=16 不变，utd=0.2。B 收到被动诊断不额外消耗 RNG 的约束。下一检查点是实际 PID、配置、监控代码和首批 WM 更新，禁止重复启动。
+
+正式训练已启动 PID 130622，监督 130615，监控 132344。严禁重复启动。恢复读 artifacts/phase1/train/{launch_meta,status}.json、passive/ 和正式 train.log。B ctx_994f871f49ea 正在准备仅通知的后台脚本。保留求解器和线搜索上限告警，监控 JSON 空值修复没有中断训练。

@@ -1,0 +1,11 @@
+{
+  "path": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+  "size_bytes": 227291,
+  "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+  "canonical_sha256_parse1": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+  "canonical_sha256_parse2": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+  "lossless_verified": true,
+  "hits": 0,
+  "misses": 1,
+  "ts": 1797842423.703881
+}

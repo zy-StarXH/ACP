@@ -1,0 +1,30 @@
+{
+  "tag": "H0_S1_HeightMap_Seed42",
+  "pid": 130622,
+  "ts": 1797842603.6976385,
+  "runner_it_0based": 0,
+  "log_it": 1,
+  "update_call_index": 0,
+  "weights": {
+    "param_numel": 9367619,
+    "changed_numel": 8466470,
+    "changed_fraction": 0.9038017024390083,
+    "delta_l2": 0.05579004921398863,
+    "delta_max_abs": 0.00020003318786621094,
+    "delta_all_finite": true,
+    "nonfinite_param_tensors": [],
+    "grad_numel": 9367619,
+    "grad_missing_tensors": 0,
+    "grad_l2_after_update_clip": 0.9999998731107449,
+    "grad_max_abs": 0.06750289350748062,
+    "grad_all_finite": true,
+    "nonfinite_grad_tensors": []
+  },
+  "returned_values": {
+    "wm": 7.944648742675781,
+    "wm8": 18.556415557861328,
+    "bce": 46.410888671875
+  },
+  "returned_all_finite": true,
+  "note": "First world-model gradient step (CapturedUpdate warmup call; includes first-compile/eager warmup); delta is before->after this update; grad is post-backward/post-clip residual on parameters; one synchronous read at this single milestone."
+}
