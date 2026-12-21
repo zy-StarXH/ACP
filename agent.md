@@ -59,3 +59,5 @@ D 的配置预审通过，仅覆盖计划。InstinctMJ_phase1 已核对 bfe11a7�
 B 通知器任务已结束，训练与两项后台监控继续。已复核 PID 133845 由 PID 1 托管，轮询推进至至少 660 轮，501 通知已送达。勿关闭保留的 Orca Worker 终端。通知器状态见 artifacts/phase1/train/notify_state.json。
 
 节点 B 已过。首对检查点的 CPU 核验见 artifacts/phase1/train/audit_1000.json，后续使用 python scripts/p1audit.py 5000 等。C ctx_d363fe09c31f 正在生成千轮曲线。训练连续运行，下一次训练里程碑 5000，评估延后。
+
+C 千轮曲线验收完成，TensorBoard 10 个序列逐点一致，见 artifacts/phase1/curves/1000。训练继续，等待第5000轮通知。
