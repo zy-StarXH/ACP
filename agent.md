@@ -61,3 +61,5 @@ B 通知器任务已结束，训练与两项后台监控继续。已复核 PID 1
 节点 B 已过。首对检查点的 CPU 核验见 artifacts/phase1/train/audit_1000.json，后续使用 python scripts/p1audit.py 5000 等。C ctx_d363fe09c31f 正在生成千轮曲线。训练连续运行，下一次训练里程碑 5000，评估延后。
 
 C 千轮曲线验收完成，TensorBoard 10 个序列逐点一致，见 artifacts/phase1/curves/1000。训练继续，等待第5000轮通知。
+
+5000 轮双文件已通过 scripts/p1audit.py 及监控哈希比对。训练进程保持 PID 130622。原 Cursor Grok 4.7 High ctx_45d53ff94a8f 正在出图。等待 10000 轮核验，关注价值损失与接触 BCE。训练期间不并行评估。
