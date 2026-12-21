@@ -53,3 +53,5 @@ E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通�
 D 的配置预审通过，仅覆盖计划。InstinctMJ_phase1 已核对 bfe11a7。replay_ratio=16 不变，utd=0.2。B 收到被动诊断不额外消耗 RNG 的约束。下一检查点是实际 PID、配置、监控代码和首批 WM 更新，禁止重复启动。
 
 正式训练已启动 PID 130622，监督 130615，监控 132344。严禁重复启动。恢复读 artifacts/phase1/train/{launch_meta,status}.json、passive/ 和正式 train.log。B ctx_994f871f49ea 正在准备仅通知的后台脚本。保留求解器和线搜索上限告警，监控 JSON 空值修复没有中断训练。
+
+节点 A 完成，501 轮策略与独立价值网络均有实际更新。通知器重启为 133845，501 handoff 已送达，已保留 Orca 终端。Claude Code ECONNRESET 未影响训练。下一节点 1000 双文件核验。
