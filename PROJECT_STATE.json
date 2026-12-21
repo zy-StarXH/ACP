@@ -29,8 +29,15 @@
     "Opus 独立审查",
     "中文实证报告和微信草稿"
   ],
-  "running_tasks": [],
-  "pending_tasks": [],
+  "running_tasks": [
+    "A 训练源码核查",
+    "B 冒烟训练及恢复",
+    "C 数据源码核查"
+  ],
+  "pending_tasks": [
+    "性能估算",
+    "补充报告"
+  ],
   "failed_tasks": [],
   "workers": [
     {
@@ -130,11 +137,35 @@
       "spec": "configs/D.md",
       "report": "artifacts/phase0/review/review.md",
       "result": "Track 10/10, Depth 12/12, 8 envs x 60 steps, seed 7"
+    },
+    {
+      "dispatchId": "ctx_605c57d8235c",
+      "taskId": "task_157ed079e38e",
+      "terminal": "term_6bc8a03d-86bf-4409-a092-832ade205be8",
+      "role": "B",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1m]",
+      "task": "冒烟训练、性能、续训",
+      "status": "in_progress",
+      "spec": "configs/smoke_B.md",
+      "effort": "max"
+    },
+    {
+      "dispatchId": "ctx_713988886174",
+      "taskId": "task_0d4c976cf02c",
+      "terminal": "term_a5f7d772-d0df-4fea-b9c1-be572cb8e443",
+      "role": "C",
+      "agent": "Cursor",
+      "model": "grok-4.7-high",
+      "task": "采样和遗留项静态分析",
+      "status": "in_progress",
+      "spec": "configs/smoke_C.md",
+      "effort": "high"
     }
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": null,
+  "resume_from": "检查 logs/workers/SmokeB.log、Orca 与进程，勿重复启动",
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -179,14 +210,17 @@
     "artifacts/phase0/gpu/phase0_logs.png"
   ],
   "active_processes": [],
-  "status": "COMPLETED",
-  "next_action": "Phase 0 已完成，等待用户安排。禁止自动启动训练或进入下一阶段。",
-  "updated_at": "2026-12-20T23:13:47.698248+08:00",
+  "status": "RUNNING",
+  "next_action": "仅高程图短测，禁止正式训练",
+  "updated_at": "2026-12-21T10:46:34.410882+08:00",
   "review": "小规模环境验收通过；全量训练未验证",
   "limitations": [
     "全量动态场景、训练与权重恢复未验证",
     "简化碰撞体接触偏差及 body_gravcomp 重算差异待评估",
     "系统缓存残留两份 XML 共 59761 字节",
     "额度与 Bot 恢复未实测"
-  ]
+  ],
+  "supplement": "Stage 1 smoke",
+  "gpu_budget_seconds": 7200,
+  "supplement_status": "RUNNING"
 }

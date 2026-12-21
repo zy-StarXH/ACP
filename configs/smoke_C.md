@@ -1,0 +1,2 @@
+你是 C。cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh，读 AGENTS.md。CPU 仅静态阅读，无需实验，禁止 GPU/安装/训练。快速核查 InstinctMJ 当前 ACP 高程图 Stage1 全量数据入口、默认路径、划分、815地形布局、实际motion和起点采样、课程和难度权重、如何公平评估，含 runner 与 env 差别。另查接触 reward 实际阈值与厘米偏差关系、body_gravcomp、末帧与终止。写简洁中文源码索引与结论到 artifacts/phase0_supplement/source_C.md，给具体路径行号与函数；不改其他文件、不提交。只做源码分析。额度停止通知，Orca worker_done 回报。
+Placement: this machine (local), user specified GPU server.

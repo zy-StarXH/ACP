@@ -31,3 +31,6 @@ E10 通过配对真实子集，原生 PK 建链已复测通过。D 使用 Cursor
 E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通过，审查结论见 artifacts/phase0/review/review.md。E11 留存两个系统缓存 XML，E12 仅模拟暂停。完整训练前需要全量动态压测、碰撞偏差评估及重算行为检查。最终入口 docs/phase0_report.md。状态 COMPLETED，等待用户安排，禁止自动训练。
 
 交付文件 reports/ACP_Phase0.pdf 共 5 页，使用 scripts/phase0_pdf.py、系统 Cairo 和 Noto Sans CJK SC 生成。已用 PDFium 逐页检查文字与配图。研究阶段保持 COMPLETED。
+
+## Phase 0 补充验证（2026-12-21）
+用户追加授权高程图短时真实训练及跨进程续训，禁止正式训练。仍属于 Phase 0。B ctx_605c57d8235c 独占 GPU，全部 GPU 操作累计不超 7200 秒。C ctx_713988886174 仅静态分析。检查 logs/workers/SmokeB.log、experiments/phase0_supplement 和现有进程后恢复，禁止重复运行。旧状态已备份在 artifacts/phase0_supplement/prior_state.json。
