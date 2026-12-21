@@ -12,20 +12,25 @@
     "InstinctMJ_e10": "d83202f6b627e98424614bd8488231b9611f898b",
     "mjlab_e10": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
     "phase0_report": "a1f915b06b41e25a5815ff9dea58ae57fa516d95",
-    "supplement_report": "8ed8efbcbdb5f734f5f5778b38a87e848ec4462e"
+    "supplement_report": "8ed8efbcbdb5f734f5f5778b38a87e848ec4462e",
+    "InstinctMJ_phase1": "bfe11a7e8c6200d67b936192b1fa52320a105326"
   },
   "completed_tasks": [
     "恢复检查",
     "固定评估集55条和863条全量配对静态复核",
-    "评估随机性与分类汇总静态验收"
+    "评估随机性与分类汇总静态验收",
+    "全量三档性能测试和配对检查",
+    "选定2048环境"
   ],
   "running_tasks": [
-    "B 全量性能测试准备"
+    "B 正式启动准备",
+    "D 独立预审"
   ],
   "pending_tasks": [
-    "配置选择",
-    "正式训练",
-    "评估与展示"
+    "核实正式PID和配置",
+    "跟踪训练节点",
+    "评估和可视化",
+    "报告"
   ],
   "failed_tasks": [],
   "workers": [
@@ -47,8 +52,10 @@
       "effort": "max",
       "permission": "auto",
       "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
-      "status": "in_progress",
-      "spec": "configs/p1b.md"
+      "status": "succeeded",
+      "spec": "configs/p1b.md",
+      "result": "全量三档均通过",
+      "report": "artifacts/phase1/bench/bench_report.md"
     },
     {
       "role": "C",
@@ -76,6 +83,30 @@
       "report": "artifacts/phase1/eval/report.md",
       "result": "种子及28类汇总CPU复测通过，未评估策略",
       "task": "复现评估随机性及分类统计"
+    },
+    {
+      "role": "B",
+      "taskId": "task_eea8958978cd",
+      "dispatchId": "ctx_bce4d9f9b3fc",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1m]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
+      "status": "in_progress",
+      "spec": "configs/p1train.md",
+      "result": null,
+      "report": null
+    },
+    {
+      "role": "D",
+      "agent": "Cursor",
+      "model": "claude-opus-5-5-medium",
+      "terminal": "term_2b692790-c4ca-444a-94ee-f929b642da44",
+      "dispatchId": "ctx_7fc9f53ea859",
+      "taskId": "task_74e152b7b848",
+      "status": "in_progress",
+      "spec": "configs/p1d.md"
     }
   ],
   "pause_reason": null,
@@ -152,23 +183,27 @@
     "artifacts/phase1/eval/static_verify.json",
     "artifacts/phase1/eval/reproducibility.json",
     "artifacts/phase1/eval/report.md",
-    "artifacts/phase1/eval/commands.sh"
+    "artifacts/phase1/eval/commands.sh",
+    "artifacts/phase1/bench/comparison.json",
+    "artifacts/phase1/bench/bench_report.md",
+    "artifacts/phase1/bench/runner_done_ids_guard.patch"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "核对 B 全量 512 初始化与有效训练窗口，按序比较 1024 和 2048",
-  "updated_at": "2026-12-21T15:45:43.084396+08:00",
+  "next_action": "检查正式启动证据和首批世界模型更新，禁止重复启动",
+  "updated_at": "2026-12-21T16:32:46.961254+08:00",
   "review": "Phase 1 待审查",
   "limitations": [
-    "全量训练资源未验证",
     "接触力时序潜在偏差",
     "系统缓存残留两份 XML 共 59761 字节",
     "额度与 Bot 恢复未实测",
-    "clip_family 对当前全部分组回退为 stepping，起身高度判据不触发。保留原生 robust，按元数据28类另报。"
+    "clip_family 对当前全部分组回退为 stepping，起身高度判据不触发。保留原生 robust，按元数据28类另报。",
+    "2048短测峰值显存余量13.5%，不并发评估"
   ],
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": null,
-  "experiment": "H0_S1_HeightMap_Seed42"
+  "gpu_used_seconds_estimate": 1728,
+  "experiment": "H0_S1_HeightMap_Seed42",
+  "num_envs": 2048
 }
