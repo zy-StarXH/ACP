@@ -25,11 +25,12 @@
     "正式全量启动、参数和首个WM更新核验",
     "500轮世界模型预热",
     "第501轮策略与价值梯度和参数变化复核",
-    "第600轮累计6275072个环境转换"
+    "第600轮累计6275072个环境转换",
+    "里程碑通知与预热空值修复验收"
   ],
   "running_tasks": [
-    "B节点 联合训练至1000轮",
-    "通知器收尾"
+    "节点B 联合训练至1000轮",
+    "后台监控与里程碑通知"
   ],
   "pending_tasks": [
     "1000轮成对权重核验与预算复算",
@@ -123,10 +124,10 @@
       "effort": "max",
       "permission": "auto",
       "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
-      "status": "in_progress",
+      "status": "succeeded",
       "spec": "configs/p1notify.md",
-      "result": null,
-      "report": null
+      "result": "通知器独立驻留，501已送达，修复后轮询正常",
+      "report": "artifacts/phase1/train/notify_summary.md"
     }
   ],
   "pause_reason": null,
@@ -216,7 +217,8 @@
     "artifacts/phase1/train/passive/metadata_cache_verification.json",
     "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/env.yaml",
     "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/agent.yaml",
-    "artifacts/phase1/train/passive/first_policy_update.json"
+    "artifacts/phase1/train/passive/first_policy_update.json",
+    "artifacts/phase1/train/notify_summary.md"
   ],
   "active_processes": [
     {
@@ -237,8 +239,8 @@
     }
   ],
   "status": "RUNNING",
-  "next_action": "等待第1000轮双文件检查点，复核稳态速度和磁盘余量。禁止重复启动。",
-  "updated_at": "2026-12-21T17:08:28.837621+08:00",
+  "next_action": "第1000轮检查双文件轮次、优化器计步、哈希与有效策略更新，复算耗时和磁盘。保持单一训练进程。",
+  "updated_at": "2026-12-21T17:10:14.697667+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -250,7 +252,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 3427,
+  "gpu_used_seconds_estimate": 3533,
   "experiment": "H0_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-21T16:40:09+08:00",
