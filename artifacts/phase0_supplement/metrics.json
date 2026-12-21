@@ -1,0 +1,39 @@
+{
+  "wm_seconds": 1.8030786173684257,
+  "run1": [
+    5634391,
+    80993066
+  ],
+  "run2_resume": [
+    5634391,
+    80993130
+  ],
+  "actor_23_to_30_l2": 0.39336256634842737,
+  "wm_23_to_30_l2": 4.81313817547267,
+  "critic_23_to_30_l2": 1.7366531385929822,
+  "matches": {
+    "ac_weights_match_disk": 0.0,
+    "normalizer_match_disk": 0.0,
+    "actor_optimizer_match_disk": 0.0,
+    "wm_weights_match_disk": 0.0,
+    "critic_weights_match_disk": 0.0,
+    "wm_optimizer_match_disk": 0.0,
+    "critic_optimizer_match_disk": 0.0
+  },
+  "seconds": 1.8974089281899589,
+  "n": 14,
+  "env_steps_s": 5396.833464765285,
+  "gpu_samples": 24,
+  "util": 44.5,
+  "stable_mib": 8411.333333333334,
+  "peak_mib": 8436.0,
+  "peak_rss_kib": 5618240,
+  "log_bytes_s": 25999.74962443669,
+  "wm_loss": [
+    10.765628814697266,
+    0.5603857040405273,
+    0.47179973125457764
+  ],
+  "actor_min_l2": 0.05611913818726226,
+  "critic_min_l2": 0.43937367301835417
+}

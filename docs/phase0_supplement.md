@@ -1,6 +1,6 @@
 # Phase 0 补充验收｜Stage 1 高程图
 
-**状态**　源码核查完成，实测结果待回收。仅授权短时冒烟验证，未启动正式训练。
+**状态**　补充验收通过，已停止。512 环境、4 个真实配对地形完成 30 轮，含 22 次有效策略更新。可在授权后从 512 环境起步，首次全量初始化仍需观察。未启动正式训练。
 
 ## 1　源码与训练流程
 
@@ -89,7 +89,9 @@ N=1000
 CKPT="$RUN/model_$N.pt"
 # 续训
 test -f "$CKPT" && test -f "$RUN/acp_state_$N.pt" &&
-  HOME="$PROJECT_ROOT/tmp/home" "${TRAIN[@]}" --agent.load-run "$RUN" --agent.load-checkpoint "model_$N.pt"
+  HOME="$PROJECT_ROOT/tmp/home" "${TRAIN[@]}" --agent.resume True \
+    --agent.load-run "$(python -c 'import re,sys;print("^"+re.escape(sys.argv[1])+"$")' "${RUN##*/}")" \
+    --agent.load-checkpoint "^model_${N}[.]pt$"
 # 离屏回放
 test "$(readlink -f tmp/home/Datasets/acp/acp_motions_v1_50hz)" = "$ACP_DATASET" &&
   HOME="$PROJECT_ROOT/tmp/home" instinct-play "$TASK" --checkpoint-file "$CKPT" --viewer none --num-envs 1 --max-steps 400 --video True --video-dir "$RUN/videos/play_$N"
@@ -115,3 +117,55 @@ nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,memory.total --form
 - **末帧**　上游 motion_interpolate_bilinear 的时间跨度取 N−1 个间隔。前期复测 813 条少末帧，保留帧时间索引正确。ACPRunner.collect 到最后有效帧就截断，按片段结束记账，想象中则固定参考末帧。未看到把少一帧直接判成摔倒的路径。保留实现。
 
 **公平比较**　跟踪训练集只能衡量已见动作表现。固定任务版本、同一批动作、每条从头开始、重置噪声和评估条件，按动作等权汇总并按类别分组。记录每批种子与评估次数，脚本没有独立的 --seed 参数。robust 模式默认末端水平误差小于 0.5 米、全程最大小于 1 米，起身动作还要求末端高度误差小于 0.1 米。paper 模式关闭随机化和动作延迟，但当前 main 和 disable_randomization 并未按说明移除水平、足部及接触终止。报告中需注明版本与实际规则。
+
+## 6　实测结果与范围
+
+2026-12-21，Orca 的 Claude Code / DeepSeek V4.1 Flash Max（ctx_605c57d8235c）独占 GPU 执行。Cursor / Grok 4.7 High（ctx_713988886174）核对采样和遗留项。Codex 核对源码、CLI、事件、监控及两对权重。未改算法。两次有效运行均退出 0，含失败尝试和准备约 766 秒，预算 7200 秒。
+
+| 设置 | 仓库 | 冒烟 | 正式建议及原因 |
+|---|---|---|---|
+| 数据 | 原包 815 地形、863 动作 | E10 的 88、118、570、706 各配原动作和接触 | 原包，首次监测场景构建和 LegalStarts 内存 |
+| 环境 / seed | 4096 / 42 | 512 / 42，环境 seed 从 None 指定 42 | 512 / 42，沿用已验证配置，保留 4–6 GiB 显存 |
+| 总轮数 | 30000 | 23 → 30 | 30000 作为预算上限，1000 轮先看效果 |
+| 初始采集 / 世界模型独训 | 64 / 500 | 64 / 8 | 64 / 500，恢复原始学习节奏 |
+| 保存 / 日志间隔 | 1000 / 10 | 23、30 轮末保存 / 1 | 1000 / 10，兼顾恢复与开销 |
+| 评估 | 无自动评估 | 无 | 1000 轮后每 5000 轮单独 robust 评估，避免抢占 GPU |
+
+测试通过 ACP_DATASET 指向 tmp/e10_paired_subset，复用真实元数据视图。全量构建此前有元数据重复解析及 400135 帧起点计算开销，按本次范围未重跑。没有删改原包。网络、学习率、奖励、批量、时域、编译、两套 CUDA Graph 和 exact_scan 均保留。没有试 1024，短测中主要时间用于仿真采集，利用率不足以判断全量场景下的最优并行数。
+
+![实测曲线](../artifacts/phase0_supplement/metrics.png)
+
+图由 scripts/supplement_metrics.py 读取两份 TensorBoard 事件、训练探针和监控生成。浅色区为独训，虚线为换进程。右上是每轮真实仿真每环境步平均奖励，不含初始填池。右下为首进程整卡显存。短测仅证明能学习和更新，不能证明收敛。
+
+- PID 21487 先独训 8 轮，再做 15 次策略更新。PID 27690 从 23 轮继续到 30。两次各预采 32768 步，合计 372736 个真实环境转换。续训 70 次窗口采样全部非空，状态形状 [2048,8,59]。7 次想象起点采样各 2048 条。Python 想象钩子触发 3 次普通执行和 1 次捕获，其后由 CUDA 图回放。
+- 300 次世界模型更新。第 1、23、30 轮末批 loss 为 10.7656、0.5604、0.4718。续训价值损失从 0.03728 到 0.02791，想象奖励从 1.9102 到 1.9358。22 次策略更新均记录有限梯度和非零参数变化，Actor、Critic 每轮最小变化 L2 分别为 0.0561、0.4394。
+- 交叉核验第 23 与 30 轮文件，仅比较 weight 和 bias，排除归一化计数。Actor、Critic、世界模型变化 L2 分别为 0.3934、1.7367、4.8131。对应优化器计步分别为 15→22、300→440、230→300。恢复初始时三个网络、三个优化器和策略归一化共七组与磁盘最大差值均为 0。起点统计已读回。属于带优化器的续训，回放池和随机轨迹不会原样延续。
+- 两次失败均在训练前。探针改在 setup_training 后挂载，目录匹配改用首尾锚定正则。首进程汇总键错误，由原日志、事件和检查点重建 JSON。旧探针错取键显示 nan，核对原生 runner 行和事件后确认 30 轮世界模型 loss 全有限。原件保留，续训使用修复版。
+
+## 7　性能与预算
+
+| 实测项 | 首进程 | 续训 |
+|---|---:|---:|
+| 环境、包装、Runner 和 setup 合计，不含导入 | 9.76 s | 8.74 s |
+| 预采集 | 46.03 s | 10.98 s |
+| 首次世界模型更新，含编译 | 177.14 s | 9.20 s |
+| 首次策略更新，含编译 | 299.19 s | 54.35 s |
+| learn 墙钟 | 573.65 s | 92.73 s |
+
+第 2–8 轮独训平均 1.803 秒。按事件写入时间差统计第 13–23、28–30 轮共 14 个区间，均值 1.8974 秒，约 5397 个真实环境步/秒。比探针分段计时约 1.87 秒略长，包含日志等开销。24 个稳定期监控点平均利用率 44.5%，平均显存 8411 MiB，整卡采样峰值 8436 / 24564 MiB，主进程 RSS 高水位 5.36 GiB，不含编译子进程。约每秒采样，短峰值可能遗漏。
+
+按前 500 轮 × 1.803 秒，其余 × 1.8974 秒推算。假定全量仍能维持四地形的速度，冷启动另加约 9 分钟。未计全量建图、额外评估、保存和意外重启。
+
+| 轮数 | 1000 | 5000 | 10000 | 20000 | 30000 |
+|---|---:|---:|---:|---:|---:|
+| 512 环境等速推算（小时） | 0.51 | 2.62 | 5.26 | 10.53 | 15.80 |
+
+默认 4096 环境同为 30000 轮，每轮平均转换数相同。若每轮速度也相同则约 15.8 小时，未实测该配置的可用性与速度。全量场景、并行度、缓存和碰撞复杂度都能改变结果。应在正式首批稳定后重算。
+
+**磁盘**　数据盘当前可用约 37 GiB。主文件 5.37 MiB，配套状态 77.24 MiB，共 82.61 MiB。按此次大小每千轮一对，30 对约 2.42 GiB，全量起点统计可能增大。两次事件文件合计 80636 字节，每 10 轮写一次约 8 MiB。监控记录控制台稳定期约 26 kB/s，按相同详细程度约 1.38 GiB。预留日志 2 GiB，训练默认不录视频，若每次录 1 分钟、4 Mbps，7 次约 210 MB。单次预算先留 5 GiB 并另保留 5 GiB 余量，暂不扩盘。建议成对保留最新三份、每 5000 轮和最佳评估轮，未执行清理。
+
+**正式启动前**　没有发现必须修改算法的问题。首次全量启动要确认场景能建成、真实回放窗口有效、剩余显存充足。持续看 wm/loss、wm/err_8step、接触 BCE、梯度、有效更新数、提前终止率、回合长度、真实与想象奖励差距、robust 成功率与末端误差。出现非有限值或持续跳轮先停查。禁止从这次四地形冒烟权重直接接续正式实验。
+
+[核算结果](../artifacts/phase0_supplement/metrics.json) · [执行记录与命令](../artifacts/phase0_supplement/smoke_test/README.md) · [首进程日志](../artifacts/phase0_supplement/smoke_test/run1_train.log) · [续训日志](../artifacts/phase0_supplement/smoke_test/run2_resume_train.log) · [恢复比对](../artifacts/phase0_supplement/smoke_test/run2_resume_result.json)
+
+配置、事件与双文件在 experiments/phase0_supplement/smoke_test/{run1,run2_resume}/。从项目根加载 scripts/setup_project_env.sh 后依次运行 python scripts/supplement_metrics.py 和 python scripts/supplement_pdf.py 可离线核验并生成报告。Phase 0 补充验收已完成，等待 Phase 1 指令。
