@@ -26,14 +26,15 @@
     "500轮世界模型预热",
     "第501轮策略与价值梯度和参数变化复核",
     "第600轮累计6275072个环境转换",
-    "里程碑通知与预热空值修复验收"
+    "里程碑通知与预热空值修复验收",
+    "第1000轮双文件、优化器和预算核验"
   ],
   "running_tasks": [
-    "节点B 联合训练至1000轮",
+    "节点C 联合训练至5000轮",
+    "C 制作千轮曲线",
     "后台监控与里程碑通知"
   ],
   "pending_tasks": [
-    "1000轮成对权重核验与预算复算",
     "每5000轮核验",
     "独立评估和展示"
   ],
@@ -128,6 +129,20 @@
       "spec": "configs/p1notify.md",
       "result": "通知器独立驻留，501已送达，修复后轮询正常",
       "report": "artifacts/phase1/train/notify_summary.md"
+    },
+    {
+      "role": "C",
+      "taskId": "task_e18b6f3b5fe1",
+      "dispatchId": "ctx_d363fe09c31f",
+      "agent": "Cursor",
+      "model": "grok-4.7-high",
+      "permission": "Run Everything",
+      "terminal": "term_87e172e1-dda7-428d-b454-92a79500599b",
+      "status": "in_progress",
+      "spec": "configs/p1curves.md",
+      "report": null,
+      "result": null,
+      "task": "千轮训练曲线与CSV"
     }
   ],
   "pause_reason": null,
@@ -218,7 +233,11 @@
     "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/env.yaml",
     "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/agent.yaml",
     "artifacts/phase1/train/passive/first_policy_update.json",
-    "artifacts/phase1/train/notify_summary.md"
+    "artifacts/phase1/train/notify_summary.md",
+    "artifacts/phase1/train/audit_1000.json",
+    "artifacts/phase1/train/reward_1000.json",
+    "experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_1000.pt",
+    "experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_1000.pt"
   ],
   "active_processes": [
     {
@@ -239,8 +258,8 @@
     }
   ],
   "status": "RUNNING",
-  "next_action": "第1000轮检查双文件轮次、优化器计步、哈希与有效策略更新，复算耗时和磁盘。保持单一训练进程。",
-  "updated_at": "2026-12-21T17:10:14.697667+08:00",
+  "next_action": "核验曲线，保持单一训练进程，5000轮核验双文件及训练趋势。",
+  "updated_at": "2026-12-21T17:25:10.638823+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -252,9 +271,10 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 3533,
+  "gpu_used_seconds_estimate": 4429,
   "experiment": "H0_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-21T16:40:09+08:00",
-  "training_log": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log"
+  "training_log": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
+  "last_verified_checkpoint": 1000
 }
