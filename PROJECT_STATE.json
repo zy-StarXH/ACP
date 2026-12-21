@@ -1,9 +1,9 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "Phase0",
+  "phase": "Phase1",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
-  "run_id": "run_50383b8131ee",
+  "run_id": "run_cabe7fa23821",
   "git_commits": {
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
@@ -15,155 +15,50 @@
     "supplement_report": "8ed8efbcbdb5f734f5f5778b38a87e848ec4462e"
   },
   "completed_tasks": [
-    "E01",
-    "E02",
-    "E03",
-    "E04",
-    "E05",
-    "E06",
-    "E07",
-    "E08",
-    "E09",
-    "E10",
-    "E11",
-    "E12",
-    "Opus 独立审查",
-    "中文实证报告和微信草稿",
-    "补充 S01 Stage 1 源码与 CLI 核对",
-    "补充 S02 采样与遗留影响判断",
-    "S03 512 环境冒烟",
-    "S04 跨进程恢复至 30 轮",
-    "S05 事件与权重复核、算力预算和补充报告"
+    "恢复检查"
   ],
-  "running_tasks": [],
-  "pending_tasks": [],
+  "running_tasks": [
+    "全量性能测试准备",
+    "评估清单准备"
+  ],
+  "pending_tasks": [
+    "配置选择",
+    "正式训练",
+    "评估与展示"
+  ],
   "failed_tasks": [],
   "workers": [
     {
       "role": "B",
+      "taskId": "task_9d0f27dccedd",
+      "dispatchId": "ctx_b4ef3bdaf93d",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1m]",
+      "status": "failed_released",
+      "reason": "fullAccessAsRoot"
+    },
+    {
+      "role": "B",
+      "taskId": "task_9d0f27dccedd",
+      "dispatchId": "ctx_1e7275f92cb5",
       "agent": "Claude Code",
       "model": "deepseek-v4.1-flash[1m]",
       "effort": "max",
       "permission": "auto",
-      "terminal": "term_07c01798-03ea-40ff-a3e1-dcf9237678d7",
-      "dispatchId": "ctx_b6a4f482e95d",
-      "taskId": "task_f1a2801cffbd",
-      "status": "succeeded",
-      "spec": "configs/B.md",
-      "log": "logs/workers/B.log",
-      "report": "docs/environment.md",
-      "result": "E02 E03 E04 E05 E08"
+      "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
+      "status": "in_progress",
+      "spec": "configs/p1b.md"
     },
     {
       "role": "C",
+      "taskId": "task_b53bccd237f6",
+      "dispatchId": "ctx_2500da3bf03e",
       "agent": "Cursor",
       "model": "grok-4.7-high",
       "permission": "Run Everything",
-      "terminal": "term_bcda5016-640f-46d8-afec-d1506be74f75",
-      "dispatchId": "ctx_824c74e916d8",
-      "taskId": "task_fb04c9eaa577",
-      "status": "succeeded",
-      "spec": "configs/C.md",
-      "log": "logs/workers/C.log",
-      "report": "docs/dataset.md",
-      "result": "E06; E09 contact trace only"
-    },
-    {
-      "role": "B",
-      "agent": "Claude Code",
-      "model": "deepseek-v4.1-flash[1m]",
-      "permission": "auto",
-      "terminal": "term_07c01798-03ea-40ff-a3e1-dcf9237678d7",
-      "log": "logs/workers/B.log",
-      "dispatchId": "ctx_be247228f12e",
-      "taskId": "task_78b72fe921d8",
-      "status": "succeeded",
-      "task": "E10",
-      "report": "docs/integration.md",
-      "result": "Track 18/18, Depth 23/23"
-    },
-    {
-      "role": "C",
-      "agent": "Cursor",
-      "model": "grok-4.7-high",
-      "permission": "Run Everything",
-      "terminal": "term_bcda5016-640f-46d8-afec-d1506be74f75",
-      "log": "logs/workers/C.log",
-      "dispatchId": "ctx_89315f77df66",
-      "taskId": "task_8d8d773a917f",
-      "status": "succeeded",
-      "task": "E07 E09",
-      "report": "docs/dataset.md",
-      "result": "E07 CPU + MuJoCo FK, E09 EGL, PK probe failed"
-    },
-    {
-      "role": "C",
-      "agent": "Cursor",
-      "model": "grok-4.7-high",
-      "permission": "Run Everything",
-      "terminal": "term_bcda5016-640f-46d8-afec-d1506be74f75",
-      "dispatchId": "ctx_d5e51c4f9828",
-      "taskId": "task_26b97062a76c",
-      "task": "E09 补充视角",
-      "status": "succeeded",
-      "log": "logs/workers/C.log",
-      "report": "artifacts/phase0/videos/e09_clear.json",
-      "result": "134 frames, 640x480, 13.4s"
-    },
-    {
-      "role": "D",
-      "agent": "Cursor",
-      "model": "claude-opus-5-5-high",
-      "permission": "Run Everything; audit only",
-      "terminal": "term_5976d1e3-7085-4a25-9f48-ee9a055cfe76",
-      "taskId": "task_6c7d88dec08b",
-      "dispatchId": "ctx_247dafaf4096",
-      "task": "独立复测 E01–E12",
-      "spec": "configs/D.md",
-      "status": "interrupted",
-      "result": "按用户要求停止 High，已退出。d01–d05 留存，d04 末次重跑中断，需检查。"
-    },
-    {
-      "role": "D",
-      "agent": "Cursor",
-      "model": "claude-opus-5-5-medium",
-      "permission": "Run Everything; audit only",
-      "terminal": "term_118df923-6879-4be0-9e88-ee13e89b5ab8",
-      "taskId": "task_bec92e1a07de",
-      "dispatchId": "ctx_fe2adb9afee1",
-      "status": "succeeded",
-      "task": "独立审查续测",
-      "spec": "configs/D.md",
-      "report": "artifacts/phase0/review/review.md",
-      "result": "Track 10/10, Depth 12/12, 8 envs x 60 steps, seed 7"
-    },
-    {
-      "dispatchId": "ctx_605c57d8235c",
-      "taskId": "task_157ed079e38e",
-      "terminal": "term_6bc8a03d-86bf-4409-a092-832ade205be8",
-      "role": "B",
-      "agent": "Claude Code",
-      "model": "deepseek-v4.1-flash[1m]",
-      "task": "冒烟训练、性能、续训",
-      "status": "succeeded",
-      "spec": "configs/smoke_B.md",
-      "effort": "max",
-      "report": "artifacts/phase0_supplement/smoke_test/README.md",
-      "result": "23+7 轮，恢复后继续更新"
-    },
-    {
-      "dispatchId": "ctx_713988886174",
-      "taskId": "task_0d4c976cf02c",
-      "terminal": "term_a5f7d772-d0df-4fea-b9c1-be572cb8e443",
-      "role": "C",
-      "agent": "Cursor",
-      "model": "grok-4.7-high",
-      "task": "采样和遗留项静态分析",
-      "status": "succeeded",
-      "spec": "configs/smoke_C.md",
-      "effort": "high",
-      "report": "artifacts/phase0_supplement/source_C.md",
-      "result": "全量布局、ReturnBins、遗留问题与评估核对"
+      "terminal": "term_87e172e1-dda7-428d-b454-92a79500599b",
+      "status": "in_progress",
+      "spec": "configs/p1c.md"
     }
   ],
   "pause_reason": null,
@@ -232,13 +127,15 @@
     "experiments/phase0_supplement/smoke_test/run1/acp_state_23.pt",
     "experiments/phase0_supplement/smoke_test/run1/model_23.pt",
     "experiments/phase0_supplement/smoke_test/run2_resume/acp_state_30.pt",
-    "experiments/phase0_supplement/smoke_test/run2_resume/model_30.pt"
+    "experiments/phase0_supplement/smoke_test/run2_resume/model_30.pt",
+    "artifacts/phase1/provenance/preflight.txt",
+    "artifacts/phase1/prior_state.json"
   ],
   "active_processes": [],
-  "status": "COMPLETED",
-  "next_action": "Phase 0 补充验收已完成。等待用户安排，禁止自动启动 Phase 1 或训练。",
-  "updated_at": "2026-12-21T11:31:24.622873+08:00",
-  "review": "原 Phase 0 经独立审查。补充短训由 Codex 核验事件和权重，未作全量训练。",
+  "status": "RUNNING",
+  "next_action": "依次测试512/1024/2048环境",
+  "updated_at": "2026-12-21T15:29:08.614177+08:00",
+  "review": "Phase 1 待审查",
   "limitations": [
     "全量训练资源未验证",
     "接触力时序潜在偏差",
@@ -246,7 +143,8 @@
     "额度与 Bot 恢复未实测"
   ],
   "supplement": "Stage 1 smoke",
-  "gpu_budget_seconds": 7200,
+  "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 766
+  "gpu_used_seconds_estimate": null,
+  "experiment": "H0_S1_HeightMap_Seed42"
 }

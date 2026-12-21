@@ -39,3 +39,6 @@ E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通�
 
 ## 补充验收最终快照
 短训与跨进程续训均已结束，未进入 Phase 1。以 docs/phase0_supplement.md、reports/ACP_Phase0_Supplement.pdf 和 PROJECT_STATE.json 为准。B 完成 512 环境、4 对真实数据的 23+7 轮，C 检查源码，A 用 scripts/supplement_metrics.py 核算 22 次策略更新和恢复。原首进程探针键名错误，采用原生事件和重建文件。旧会话的全量压力测试和几何普查已按用户要求推迟。下次先读 AGENTS.md、PROGRESS.md、PROJECT_STATE.json，禁止自动续跑。正式训练另起目录，不复用冒烟权重。尚未验证全量建图资源与长期表现。
+
+## Phase 1 启动
+用户授权一次 H0_S1_HeightMap_Seed42。基线 ce2343a。Orca run_cabe7fa23821，B 以 Auto Mode 重派，C 准备固定评估集。不得由 A 接手 Worker 任务。先核对 PROJECT_STATE.json、Orca 状态、日志、PID 和权重再推进，禁止重复启动。版本快照在 artifacts/phase1/provenance。

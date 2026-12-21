@@ -26,6 +26,6 @@ def write(dest, data):
 write(path,json.dumps(s,ensure_ascii=False,indent=2)+"\n")
 with open("logs/checkpoints.jsonl","a") as log:
     print(json.dumps(s,ensure_ascii=False),file=log)
-write("PROGRESS.md","# Phase 0\n\n"+"\n\n".join(k+"　"+str(s[v]) for k,v in [
+write("PROGRESS.md","# "+s["phase"]+"\n\n"+"\n\n".join(k+"　"+str(s[v]) for k,v in [
     ("最近检查点","updated_at"),("状态","status"),("已完成","completed_tasks"),("进行中","running_tasks"),
     ("待完成","pending_tasks"),("问题","failed_tasks"),("暂停原因","pause_reason"),("下一步","next_action")])+"\n")

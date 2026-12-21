@@ -1,0 +1,1 @@
+C 数据与评估，cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh。读 AGENTS.md。只用CPU，禁止GPU。独占 scripts/p1eval* 和 artifacts/phase1/eval/。生成确定性固定已见评估清单，seed42，各类优先2条覆盖28类，动作原ID、配对地形ID及动作名、分类依据、重置与随机化条件、全量863配对清单和统计。核实 eval_tracker.py robust 原始成功定义与输出，准备可重用的固定集合及全量评估命令，必要时用最小独立包装器仅选择评估动作，保证原始成功判定与全量场景，不修改上游。记录可用指标和缺项，做CPU静态验证。禁止实际评估、训练、安装、提交和改共享状态。完成后Orca回报。
