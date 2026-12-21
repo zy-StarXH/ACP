@@ -149,3 +149,11 @@ flowchart LR
 [第 10000 轮仿真奖励快照](../artifacts/phase1/train/reward_10000.json)记录累计每步 0.1628，近 100 轮为 0.1747。第 4900 轮相同窗口为 0.1650。两种奖励各自上升，不能用数值之差直接衡量模型偏差。接触预测误差下降，但尚无独立接触跟踪评估。价值损失仍需关注，策略梯度范数的窗口均值从 9.95 到 9.71，未见同期激增。保持参数不变。
 
 第 9000–10000 轮均值 2.343 秒/轮，约 4370 环境转换/秒。按此速度剩余 13.02 小时，预计北京时间 12 月 22 日 12:20 完成参数更新。含性能测试，届时预计累计占用约 20.14 GPU 小时，距离建议预算尚余约 15.86 小时用于评估与展示。五分钟监控采样峰值 21332 MiB，磁盘余约 36 GiB。
+
+### 前 10000 轮曲线
+
+运行 `python scripts/p1curves.py --until 10000` 生成，使用 `python scripts/p1verify_curves.py 10000` 对照 TensorBoard、监控和奖励快照核验。仿真奖励共 80 个实际采样点，最后一点来自第 10000 轮快照。世界模型有 1000 个日志点，策略、价值和想象奖励各有 950 个。
+
+![训练回合长度与提前终止率](../artifacts/phase1/curves/10000/episode.png)
+
+[奖励](../artifacts/phase1/curves/10000/reward.png) · [世界模型](../artifacts/phase1/curves/10000/wm.png) · [策略和价值损失](../artifacts/phase1/curves/10000/actor_critic.png) · [显存与速度](../artifacts/phase1/curves/10000/gpu_speed.png) · [数据清单](../artifacts/phase1/curves/10000/manifest.json)
