@@ -1,0 +1,149 @@
+{
+ "ok": true,
+ "cpu_only": true,
+ "cuda_visible_devices": "",
+ "ran_eval": false,
+ "upstream_modified": false,
+ "files": {
+  "checked": 3356,
+  "missing": [],
+  "missing_count": 0
+ },
+ "regex": {
+  "matched": 55,
+  "unique_matched": 55,
+  "missing": [],
+  "extra": [],
+  "duplicate_hits": 0
+ },
+ "success_source": {
+  "missing_snippets": [],
+  "paper_branch_does_not_mention_termination": true,
+  "has_seed_flag": false,
+  "clip_family_source_matches": true,
+  "predicate_cases": [
+   {
+    "name": "robust_end_inside",
+    "got": [
+     true,
+     true
+    ],
+    "expect": [
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_xy_end_not_leq",
+    "got": [
+     true,
+     false
+    ],
+    "expect": [
+     true,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_max_xy_not_leq",
+    "got": [
+     true,
+     false
+    ],
+    "expect": [
+     true,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_not_reached",
+    "got": [
+     false,
+     false
+    ],
+    "expect": [
+     false,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_get_up_needs_z",
+    "got": [
+     true,
+     false
+    ],
+    "expect": [
+     true,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_get_up_ok",
+    "got": [
+     true,
+     true
+    ],
+    "expect": [
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "name": "paper_get_up_z_only",
+    "got": [
+     true,
+     true
+    ],
+    "expect": [
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "name": "paper_get_up_xy_flag",
+    "got": [
+     true,
+     false
+    ],
+    "expect": [
+     true,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "paper_other_ignores_z",
+    "got": [
+     true,
+     true
+    ],
+    "expect": [
+     true,
+     true
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "hashes": {
+  "metadata_yaml": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+  "categories_yaml": "f20ee3ceaf22fc063deeb238fdd2297c1b48364181ebf9613b602edd7406de57",
+  "eval_tracker_py": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e"
+ },
+ "stats_check": {
+  "motions": 863,
+  "terrains": 815,
+  "categories": 28,
+  "fixed_count": 55,
+  "get_up_clips": 0,
+  "frames_sum": 400135,
+  "longest_control_steps": 2127
+ }
+}
