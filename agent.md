@@ -36,3 +36,6 @@ E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通�
 用户追加授权高程图短时真实训练及跨进程续训，禁止正式训练。仍属于 Phase 0。B ctx_605c57d8235c 独占 GPU，全部 GPU 操作累计不超 7200 秒。C ctx_713988886174 仅静态分析。检查 logs/workers/SmokeB.log、experiments/phase0_supplement 和现有进程后恢复，禁止重复运行。旧状态已备份在 artifacts/phase0_supplement/prior_state.json。
 
 补充 S01/S02 已核实，paper 模式与 robust 模式配置均保留八个终止项。已要求 B 将仅世界模型预热缩短至非零而非跳过。
+
+## 补充验收最终快照
+短训与跨进程续训均已结束，未进入 Phase 1。以 docs/phase0_supplement.md、reports/ACP_Phase0_Supplement.pdf 和 PROJECT_STATE.json 为准。B 完成 512 环境、4 对真实数据的 23+7 轮，C 检查源码，A 用 scripts/supplement_metrics.py 核算 22 次策略更新和恢复。原首进程探针键名错误，采用原生事件和重建文件。旧会话的全量压力测试和几何普查已按用户要求推迟。下次先读 AGENTS.md、PROGRESS.md、PROJECT_STATE.json，禁止自动续跑。正式训练另起目录，不复用冒烟权重。尚未验证全量建图资源与长期表现。
