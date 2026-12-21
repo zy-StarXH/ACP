@@ -28,11 +28,11 @@
     "E12",
     "Opus 独立审查",
     "中文实证报告和微信草稿",
-    "补充 S01 Stage 1 源码与 CLI 核对"
+    "补充 S01 Stage 1 源码与 CLI 核对",
+    "补充 S02 采样与遗留影响判断"
   ],
   "running_tasks": [
-    "B 冒烟训练及跨进程恢复",
-    "C 数据采样与遗留问题"
+    "B 冒烟与续训准备"
   ],
   "pending_tasks": [
     "性能估算",
@@ -158,14 +158,16 @@
       "agent": "Cursor",
       "model": "grok-4.7-high",
       "task": "采样和遗留项静态分析",
-      "status": "in_progress",
+      "status": "succeeded",
       "spec": "configs/smoke_C.md",
-      "effort": "high"
+      "effort": "high",
+      "report": "artifacts/phase0_supplement/source_C.md",
+      "result": "全量布局、ReturnBins、遗留问题与评估核对"
     }
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": "Orca ctx_605c57d8235c / ctx_713988886174 及 logs/workers/SmokeB.log。先检查进程和 GPU 预算，不重复运行。",
+  "resume_from": "检查 ctx_605c57d8235c、logs/workers/SmokeB.log 及 GPU 预算；不得重复启动",
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -211,12 +213,15 @@
     "docs/phase0_supplement.md",
     "artifacts/phase0_supplement/acp.train_on_dataset.help",
     "artifacts/phase0_supplement/instinct_rl.play.help",
-    "artifacts/phase0_supplement/acp.eval_tracker.help"
+    "artifacts/phase0_supplement/acp.eval_tracker.help",
+    "artifacts/phase0_supplement/source_C.md",
+    "artifacts/phase0_supplement/defaults.json",
+    "artifacts/phase0_supplement/config_check.log"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "回收 B/C 证据，验证连续策略更新和断点恢复，完成估算和 Markdown/PDF。",
-  "updated_at": "2026-12-21T10:47:56.764198+08:00",
+  "next_action": "核查独训预热非零、连续策略更新与跨进程恢复，按实测估算，完成 Markdown/PDF",
+  "updated_at": "2026-12-21T10:57:32.733925+08:00",
   "review": "小规模环境验收通过；全量训练未验证",
   "limitations": [
     "全量动态场景、训练与权重恢复未验证",

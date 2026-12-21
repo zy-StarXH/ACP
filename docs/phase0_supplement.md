@@ -100,4 +100,18 @@ tensorboard --logdir "$ROOTLOG" --host 127.0.0.1 --port 6006
 nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,memory.total --format=csv -l 2
 ```
 
-三个入口的 --help 均在屏蔽 GPU 的进程中核过，原始输出保存在 `artifacts/phase0_supplement/*.help`。评估脚本默认上限 1500 控制步约 30 秒，建议 2500 步以覆盖最长 42.56 秒的参考片段。固定测试动作集合、种子、每条 8 次、噪声与 robust 阈值，按动作等权统计，并分组报告成功率与最终位置误差。paper 模式关掉多项扰动并简化终止，单列结果。
+三个入口的 --help 均在屏蔽 GPU 的进程中核过，原始输出保存在 `artifacts/phase0_supplement/*.help`。评估脚本默认上限 1500 控制步约 30 秒，建议 2500 步以覆盖最长 42.56 秒的参考片段。固定测试动作集合、种子、每条 8 次、噪声与 robust 阈值，按动作等权统计，并分组报告成功率与最终位置误差。paper 模式关掉多项扰动，实际终止规则见下节。
+
+## 5　数据采样、评价和遗留问题
+
+[源码行号与函数索引](../artifacts/phase0_supplement/source_C.md) · [CPU 配置核对](../artifacts/phase0_supplement/defaults.json)
+
+默认目录是 `~/Datasets/acp/acp_motions_v1_50hz`。指向原包时读取全部 863 条动作，没有独立训练、验证、测试划分。“全部可抽到”不等于一次训练必然覆盖每条。每个地形按元数据顺序占一个 29 × 18 米的块，815 行逻辑索引折叠为 23 × 36 的布局，动作按 terrain_id 找原点。生成器的 difficulty 用于索引，没有由易到难的地形课程。
+
+训练中 `tasks/acp/mdp/reset_bins.py::ReturnBins` 将动作切成约 1 秒的小段，按各段概率之和更新片段权重。约 50% 均匀探索，40% 偏向低回报段，10% 保留历史关注度。长动作有更多小段。没有额外的人工难度表。各环境独立有放回抽动作，在该动作内按分段概率取起点。真实环境奖励指导起点采样，Actor 和 Critic 主要根据想象奖励学习。
+
+- **接触**　`tasks/acp/mdp/rewards.py::measured_contact_flags` 看 4 个物理子步中竖直力绝对值是否超过 1 N。标签项权重 5。相对和全局位置项权重分别为 2、1，尺度均为 1 米，后者仅在参考速度超过 0.1 m/s 时生效。若九处位置误差都为 1 cm，位置因子 exp(−9×0.01²) 约 0.9991。此前测的是碰撞面距离，不等于这九处连杆误差。厘米级差异不会直接触发该项硬判罚，可能改变实际触地时刻和力。躯干违规另要求接触力超过 1 N 且参考间隙超过 5 cm。无需改奖励。
+- **重力补偿**　兼容版 mjlab 不再为 body_gravcomp 触发 FIXED 重算。写该字段的 virtualize_articulation 未进入 Stage 1 事件表，策略观测、奖励和世界模型均未直接读取它。保留实现。
+- **末帧**　上游 motion_interpolate_bilinear 的时间跨度取 N−1 个间隔。前期复测 813 条少末帧，保留帧时间索引正确。ACPRunner.collect 到最后有效帧就截断，按片段结束记账，想象中则固定参考末帧。未看到把少一帧直接判成摔倒的路径。保留实现。
+
+**公平比较**　跟踪训练集只能衡量已见动作表现。固定任务版本、同一批动作、每条从头开始、重置噪声和评估条件，按动作等权汇总并按类别分组。记录每批种子与评估次数，脚本没有独立的 --seed 参数。robust 模式默认末端水平误差小于 0.5 米、全程最大小于 1 米，起身动作还要求末端高度误差小于 0.1 米。paper 模式关闭随机化和动作延迟，但当前 main 和 disable_randomization 并未按说明移除水平、足部及接触终止。报告中需注明版本与实际规则。

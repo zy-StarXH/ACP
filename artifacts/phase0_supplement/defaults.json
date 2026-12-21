@@ -1,0 +1,60 @@
+{
+  "task": "Instinct-ACP-Track-G1-v1",
+  "envs": 4096,
+  "rows": 815,
+  "step": 0.005,
+  "decimation": 4,
+  "episode_s": 10.0,
+  "absent_in_dict": [
+    "num_steps_per_env"
+  ],
+  "agent": {
+    "seed": 42,
+    "max_iterations": 30000,
+    "lr": 0.0002,
+    "pi_lr_scale": 1.0,
+    "warmup_steps": 64,
+    "wm_only_iters": 500,
+    "buffer_steps": 1000,
+    "replay_ratio": 16.0,
+    "wm_batch": 2048,
+    "wm_batches": 10,
+    "wm_window": 8,
+    "horizon": 32,
+    "pi_batch": 2048,
+    "policy_updates_per_iter": 1,
+    "critic_hidden": "256,128",
+    "critic_epochs": 5,
+    "critic_minibatches": 4,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "save_interval": 1000,
+    "log_interval": 10,
+    "num_steps_per_env": null,
+    "compile": true,
+    "compile_policy": true,
+    "cuda_graph_wm": true,
+    "cuda_graph_policy": true,
+    "skip_env_critic_obs": true
+  },
+  "terminations": [
+    "base_pg_too_far",
+    "base_pos_too_far",
+    "base_xy_too_far",
+    "contact_violation",
+    "dataset_exhausted",
+    "foot_pos_too_far",
+    "illegal_reset_contact",
+    "time_out"
+  ],
+  "paper_terminations": [
+    "base_pg_too_far",
+    "base_pos_too_far",
+    "base_xy_too_far",
+    "contact_violation",
+    "dataset_exhausted",
+    "foot_pos_too_far",
+    "illegal_reset_contact",
+    "time_out"
+  ]
+}

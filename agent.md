@@ -34,3 +34,5 @@ E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通�
 
 ## Phase 0 补充验证（2026-12-21）
 用户追加授权高程图短时真实训练及跨进程续训，禁止正式训练。仍属于 Phase 0。B ctx_605c57d8235c 独占 GPU，全部 GPU 操作累计不超 7200 秒。C ctx_713988886174 仅静态分析。检查 logs/workers/SmokeB.log、experiments/phase0_supplement 和现有进程后恢复，禁止重复运行。旧状态已备份在 artifacts/phase0_supplement/prior_state.json。
+
+补充 S01/S02 已核实，paper 模式与 robust 模式配置均保留八个终止项。已要求 B 将仅世界模型预热缩短至非零而非跳过。
