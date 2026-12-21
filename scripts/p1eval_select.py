@@ -14,7 +14,8 @@ import os
 import sys
 from pathlib import Path
 
-from p1eval_common import EVAL_DIR, PROJECT_ROOT, TASK, anchored_regex, regex_selects, shell_command
+from p1eval_common import EVAL_DIR, PROJECT_ROOT, ROBUST_ARGV, TASK, anchored_regex, regex_selects, shell_command
+from p1eval_seed import EVAL_SEED, ensure_hash_seed, host_seed, install_env_seed, limitations, seed_sidecar
 
 FIXED_JSON = EVAL_DIR / "fixed_seed42.json"
 PAIRINGS_JSON = EVAL_DIR / "pairings_863.json"
@@ -59,55 +60,68 @@ def check() -> dict:
 
 
 def command_for(cohort: str) -> str:
-    _, _, pattern = _load_names()
-    if cohort == "fixed":
-        return shell_command('"$CKPT"', '"$OUT"', pattern)
-    if cohort == "full":
-        return shell_command('"$CKPT"', '"$OUT"', None)
-    raise SystemExit(f"unknown cohort {cohort}")
+    _load_names()
+    if cohort not in ("fixed", "full"):
+        raise SystemExit(f"unknown cohort {cohort}")
+    return shell_command('"$CKPT"', '"$OUT"', cohort)
 
 
 def execute(cohort: str, checkpoint: Path, out: Path) -> None:
-    """Replace this process with the unmodified upstream module."""
+    """Call upstream main() in this process after seeding. The module file is not edited."""
+    ensure_hash_seed(EVAL_SEED)
     if not checkpoint.is_file():
         raise SystemExit(f"checkpoint not found: {checkpoint}")
+    if cohort not in ("fixed", "full"):
+        raise SystemExit(f"unknown cohort {cohort}")
     _, _, pattern = _load_names()
+    dataset = str(PROJECT_ROOT / "datasets" / "raw" / "unitree_g1_parkour_94201b8e")
+    os.environ["ACP_DATASET"] = dataset
+    os.environ["HOME"] = str(PROJECT_ROOT / "tmp" / "home")
+    os.chdir(PROJECT_ROOT)
     argv = [
-        sys.executable,
-        "-m",
-        "instinct_mj.scripts.acp.eval_tracker",
+        "eval_tracker.py",
         str(checkpoint),
         "--task",
         TASK,
-        "--mode",
-        "robust",
-        "--episodes",
-        "8",
-        "--num-envs",
-        "128",
-        "--max-steps",
-        "2500",
-        "--xy-end",
-        "0.5",
-        "--xy-max",
-        "1.0",
-        "--z-end",
-        "0.1",
-        "--strict-eps",
-        "0.35",
+        *ROBUST_ARGV,
         "--out",
         str(out),
     ]
     if cohort == "fixed":
         argv.extend(["--clip-regex", pattern])
-    elif cohort != "full":
-        raise SystemExit(f"unknown cohort {cohort}")
-    env = os.environ.copy()
-    dataset = str(PROJECT_ROOT / "datasets" / "raw" / "unitree_g1_parkour_94201b8e")
-    env["ACP_DATASET"] = dataset
-    env["HOME"] = str(PROJECT_ROOT / "tmp" / "home")
-    os.chdir(PROJECT_ROOT)
-    os.execvpe(sys.executable, argv, env)
+    record = {
+        "seed": EVAL_SEED,
+        "pythonhashseed": os.environ.get("PYTHONHASHSEED"),
+        "cohort": cohort,
+        "dataset": dataset,
+        "checkpoint": str(checkpoint),
+        "out": str(out),
+        "argv_tail": argv[1:],
+        "success_rule": "upstream eval_tracker robust defaults; wrapper does not change thresholds",
+        "limitations": limitations(),
+        "status": "starting",
+    }
+    sidecar = seed_sidecar(out)
+    sidecar.parent.mkdir(parents=True, exist_ok=True)
+    sidecar.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
+    seeded = host_seed(EVAL_SEED, allow_cuda=True)
+    record["host_seed"] = seeded
+    import instinct_mj.scripts.acp.eval_tracker as eval_tracker
+
+    observed: dict = {}
+    install_env_seed(eval_tracker, EVAL_SEED, observed)
+    sys.argv = argv
+    try:
+        eval_tracker.main()
+    except BaseException as exc:
+        record["status"] = "error"
+        record["error"] = f"{type(exc).__name__}: {exc}"
+        record["observed"] = observed
+        sidecar.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
+        raise
+    record["status"] = "returned"
+    record["observed"] = observed
+    sidecar.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
 
 
 def main() -> None:

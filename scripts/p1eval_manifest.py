@@ -459,7 +459,11 @@ def conditions_block() -> dict:
             "where": "Added to the policy output inside eval_tracker, not via ACPRunner.action_noise_std.",
             "training_difference": "Training scales action_noise 0.1 by alpha_j / act_scale_j per joint. The evaluator adds isotropic 0.1 in network action units.",
         },
-        "seed": "Selection uses random.Random(42). eval_tracker has no --seed. Reset noise, domain randomization and action noise follow the process RNG.",
+        "seed": {
+            "selection": "random.Random(42) chooses the fixed clips",
+            "evaluation": "scripts/p1eval_select.py --execute restarts with PYTHONHASHSEED=42, seeds random, numpy and torch.manual_seed(42), then sets cfg.seed=42 before the environment is built. The environment calls mjlab seed_rng, which seeds those generators again and Warp. Direct python -m eval_tracker does not.",
+            "unchanged": "Noise ranges, action-noise std 0.1 and the robust success comparisons stay the upstream values.",
+        },
         "terminations_kept": [
             "base_pos_too_far height |z-z_ref| > 0.25 m",
             "base_pg_too_far |R_zz-R_zz_ref| > 0.8",
@@ -476,8 +480,8 @@ def conditions_block() -> dict:
 def gaps_block(stats: dict) -> list[dict]:
     return [
         {
-            "item": "no_eval_seed",
-            "detail": "eval_tracker has no --seed. A later run is not pinned by seed 42. Seed 42 only freezes which clips are selected.",
+            "item": "eval_seed_wrapper_only",
+            "detail": "eval_tracker has no --seed and does not set cfg.seed. The wrapper pins 42 for PYTHONHASHSEED, random, NumPy, Torch and cfg.seed. seed_rng leaves torch deterministic algorithms off, and MuJoCo Warp is not fully deterministic. The upstream JSON still does not record the seed; the wrapper writes a .seed.json sidecar.",
         },
         {
             "item": "get_up_flag_inactive",
@@ -485,7 +489,7 @@ def gaps_block(stats: dict) -> list[dict]:
         },
         {
             "item": "family_is_not_the_28_classes",
-            "detail": "The JSON families object will contain stepping only. Category rates have to be joined afterwards through motion_name onto pairings_863.json.",
+            "detail": "The JSON families object will contain stepping only. scripts/p1eval_aggregate.py joins clip to motion_name and averages by category_directory. It does not relabel family.",
         },
         {
             "item": "paper_docstring_overclaims",
@@ -505,7 +509,7 @@ def gaps_block(stats: dict) -> list[dict]:
         },
         {
             "item": "output_omits_thresholds_and_identity",
-            "detail": "The JSON records checkpoint, task, mode, overall, families, clips and max_xy_episodes. It does not record seed, thresholds, noise, terrain id, category, per-clip final xy, per-clip termination causes, or the peak GPU memory that is only printed.",
+            "detail": "Per clip, survive, success, strict_success, label_agreement and episodes are enough for an equal-clip 28-class table, and max_xy_episodes can be joined by the same unique basename. final_xy_median and ended_by exist only on the collapsed family, so they cannot be split back into 28 classes. The JSON also omits seed, thresholds, terrain id and category. Peak GPU memory is printed only.",
         },
         {
             "item": "equal_clip_weight",
@@ -533,9 +537,9 @@ def write_report(payload: dict) -> str:
         "",
         "## 重置与随机化",
         "",
-        "固定集合和全量评估用同一套 robust 条件。评估脚本在构建完整场景之后才按片段名过滤，地形网格仍是 815 块。每条从相位 0 开始，不走 return bin，相位 0 也不做 LegalStarts 吸附。重置噪声、启动时的动力学随机化、里程计扰动、动作延迟和观测噪声都保留。动作噪声是网络输出上的 N(0, 0.1)，再截断到 [-20, 20]。每条 8 个环境各跑一次，只记每个环境的第一次结束。并行度 128，每批 16 条。脚本没有种子参数，seed 42 只决定这份名单。",
+        "固定集合和全量评估用同一套 robust 条件。评估脚本在构建完整场景之后才按片段名过滤，地形网格仍是 815 块。每条从相位 0 开始，不走 return bin，相位 0 也不做 LegalStarts 吸附。重置噪声、启动时的动力学随机化、里程计扰动、动作延迟和观测噪声都保留。动作噪声是网络输出上的 N(0, 0.1)，再截断到 [-20, 20]。每条 8 个环境各跑一次，只记每个环境的第一次结束。并行度 128，每批 16 条。",
         "",
-        "数值、终止项和与训练噪声的差别写在 `conditions.json`。",
+        "名单和随机数都用 42，但是两条不同的路径。名单由 `random.Random(42)` 在准备阶段抽好。正式评估要走 `scripts/p1eval_select.py --execute`：进程以 `PYTHONHASHSEED=42` 启动，先给 `random`、NumPy 和 `torch.manual_seed` 播种，再把 `cfg.seed` 设为 42。环境构造时调用 `mjlab` 的 `seed_rng`，会再次播种这三处，并调用 `wp.rand_init`。直接运行 `python -m instinct_mj.scripts.acp.eval_tracker` 不会设置 `cfg.seed`。`seed_rng` 默认不打开确定性算法，MuJoCo Warp 本身也还不是完全确定的。上游 JSON 不写种子，包装器在 `--out` 旁边写 `.seed.json`。数值、终止项和这些局限写在 `conditions.json` 与 `reproducibility.json`。",
         "",
         "## robust 成功判定",
         "",
@@ -557,9 +561,9 @@ def write_report(payload: dict) -> str:
         "",
         "## 可用输出与缺项",
         "",
-        "JSON 含 `overall`（survive、success、strict_success、label_agreement 的片段等权均值）、`families`、每条片段的上述比率以及 `max_xy_median`、`label_agreement`、接触起始误差的中位数和 p90、`unfinished`，另有每条片段的全程水平误差列表。打印还会给出终止原因占比和 torch 峰值显存，这两项不进 JSON。",
+        "每条动作的原生字段够做 28 类等权成功率。`clips[]` 里有 `clip`、`episodes`、`survive`、`success`、`strict_success`、`label_agreement`，另有可选的 `unfinished` 和 `max_xy_median`。`max_xy_episodes` 按动作名另存一份全程水平误差。863 个动作名和 863 个路径都互不重复，所以用 `clip` 对 `motion_name` 不会把同名片段并错。`scripts/p1eval_aggregate.py` 按 `category_directory` 汇总，并原样保留原生 `family`。",
         "",
-        "缺项：无种子、无阈值回写、无 28 类、无地形编号、无逐片段最终水平误差和终止原因、get_up 高度条件在本数据上为空、评估噪声不是训练时的逐关节缩放噪声、`time_out`（含 illegal reset）会计入 survive。类别统计需要事后用 `motion_name` 连接本清单。",
+        "不够拆回 28 类的是 `final_xy_median` 和 `ended_by`：它们只挂在 family 上，而这里的 family 全部是 stepping。原生 JSON 也没有种子、阈值、地形编号、类别，以及逐回合的成功位。打印里的终止原因占比和显存峰值不进 JSON。get_up 高度条件在本数据上为空。评估噪声不是训练时的逐关节缩放噪声。`time_out`（含 illegal reset）会计入 survive。",
         "",
         "## 全量统计",
         "",
@@ -598,16 +602,22 @@ def write_report(payload: dict) -> str:
             "固定集合：",
             "",
             "```bash",
-            shell_command('"$CKPT"', '"$OUT"', payload["clip_regex"]),
+            shell_command('"$CKPT"', '"$OUT"', "fixed"),
             "```",
             "",
             "全量 863：",
             "",
             "```bash",
-            shell_command('"$CKPT"', '"$OUT"', None),
+            shell_command('"$CKPT"', '"$OUT"', "full"),
             "```",
             "",
-            "`scripts/p1eval_select.py` 只把上面的参数交给 `python -m instinct_mj.scripts.acp.eval_tracker`。默认只打印命令。",
+            "评估结束后按目录汇总，不改原生 JSON：",
+            "",
+            "```bash",
+            'python scripts/p1eval_aggregate.py --eval "$OUT" --out "$OUT.by_category.json"',
+            "```",
+            "",
+            "包装器只选择片段并传入 seed 42。`--execute` 才调用上游 `main`。默认只打印命令。成功判定的阈值仍是 robust 默认值。",
             "",
         ]
     )
@@ -643,10 +653,12 @@ def main() -> None:
         "dataset": DATASET_REL,
         "motion_id_meaning": "0-based index in metadata.yaml motion_files",
         "count": len(clips),
+        "join_key": "motion_name",
         "clips": clips,
     }
     fixed = {
         "seed": SEED,
+        "eval_seed": "scripts/p1eval_select.py --execute passes 42 to PYTHONHASHSEED, random, numpy, torch.manual_seed and cfg.seed",
         "per_class": PER_CLASS,
         "python": payload["stats"]["python"],
         "algorithm": "random.Random(42).sample within each categories.yaml directory, candidates sorted by motion_id, then sort the draw",
@@ -711,6 +723,8 @@ echo "fixed"
 python scripts/p1eval_select.py --cohort fixed --checkpoint "$CKPT_ARG" --out "${OUT_FIXED:-/PATH/TO/robust_fixed_seed42.json}"
 echo "full"
 python scripts/p1eval_select.py --cohort full --checkpoint "$CKPT_ARG" --out "${OUT_FULL:-/PATH/TO/robust_full.json}"
+echo "aggregate"
+echo 'python scripts/p1eval_aggregate.py --eval "$OUT" --out "$OUT.by_category.json"'
 """
     (EVAL_DIR / "pairings_863.json").write_text(json.dumps(pairings, ensure_ascii=False, indent=1) + "\n")
     (EVAL_DIR / "fixed_seed42.json").write_text(json.dumps(fixed, ensure_ascii=False, indent=1) + "\n")

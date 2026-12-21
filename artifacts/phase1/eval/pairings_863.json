@@ -2,6 +2,7 @@
  "dataset": "datasets/raw/unitree_g1_parkour_94201b8e",
  "motion_id_meaning": "0-based index in metadata.yaml motion_files",
  "count": 863,
+ "join_key": "motion_name",
  "clips": [
   {
    "motion_id": 0,

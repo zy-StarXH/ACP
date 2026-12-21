@@ -1,0 +1,685 @@
+{
+ "stats": {
+  "motions": 863,
+  "terrains": 815,
+  "categories": 28,
+  "category_declared_sum": 863,
+  "metadata_num_clips": 863,
+  "metadata_total_frames": 400135,
+  "frames_sum": 400135,
+  "duration_s_sum_frames_minus_one_over_50": 7985.44,
+  "metadata_total_duration_s": 7985.44,
+  "duration_minus_metadata_s": 0.0,
+  "duration_s_min": 1.78,
+  "duration_s_median": 8.24,
+  "duration_s_p90": 15.624,
+  "duration_s_max": 42.54,
+  "longest_motion_id": 562,
+  "longest_motion_name": "D0429_PKO015_parkour_run_05_Sk00_133",
+  "longest_frames": 2128,
+  "longest_control_steps": 2127,
+  "default_max_steps": 1500,
+  "prepared_max_steps": 2500,
+  "default_max_steps_covers_longest": false,
+  "prepared_max_steps_covers_longest": true,
+  "unique_motion_names": 863,
+  "groups": 107,
+  "eval_family_counts": {
+   "stepping": 863
+  },
+  "get_up_clips": 0,
+  "terrains_used": 815,
+  "terrains_unused": 0,
+  "terrains_shared": 33,
+  "max_motions_per_terrain": 5,
+  "fixed_count": 55,
+  "fixed_categories": 28,
+  "fixed_per_category_min": 1,
+  "fixed_per_category_max": 2,
+  "python": "3.11.18",
+  "selection_seed": 42,
+  "selection_per_class": 2
+ },
+ "categories": [
+  {
+   "category_index": 0,
+   "directory": "motions/balance_beams",
+   "declared_clips": 12,
+   "clips": 12,
+   "frames": 6588,
+   "duration_s": 131.52,
+   "terrains": 12,
+   "groups": {
+    "独木桥": 9,
+    "BONES-SEED · 窄梁·前行": 1,
+    "BONES-SEED · 窄梁·侧行": 1,
+    "BONES-SEED · 窄梁·转身": 1
+   },
+   "eval_families": {
+    "stepping": 12
+   },
+   "fixed_motion_ids": [
+    540,
+    815
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 1,
+   "directory": "motions/climbing",
+   "declared_clips": 49,
+   "clips": 49,
+   "frames": 37415,
+   "duration_s": 747.32,
+   "terrains": 49,
+   "groups": {
+    "攀爬": 49
+   },
+   "eval_families": {
+    "stepping": 49
+   },
+   "fixed_motion_ids": [
+    5,
+    335
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 2,
+   "directory": "motions/ground_recovery",
+   "declared_clips": 14,
+   "clips": 14,
+   "frames": 5391,
+   "duration_s": 107.54,
+   "terrains": 14,
+   "groups": {
+    "起身与恢复": 14
+   },
+   "eval_families": {
+    "stepping": 14
+   },
+   "fixed_motion_ids": [
+    209,
+    214
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 3,
+   "directory": "motions/jumping/from_platform",
+   "declared_clips": 18,
+   "clips": 18,
+   "frames": 3404,
+   "duration_s": 67.72,
+   "terrains": 18,
+   "groups": {
+    "BONES-SEED · 高台正面·单脚提膝远跳深蹲": 1,
+    "BONES-SEED · 低台背面·双脚平跳后落": 1,
+    "BONES-SEED · 高台正面·远跳深蹲落地": 1,
+    "BONES-SEED · 高台正面·伸腿跨出展臂落地": 1,
+    "BONES-SEED · 高台正面·迈步下落": 1,
+    "BONES-SEED · 高台正面·转髋错脚落地": 1,
+    "BONES-SEED · 高台正面·双脚自然前跳": 1,
+    "BONES-SEED · 低台背面·单脚后探落地": 1,
+    "BONES-SEED · 低台背面·后撤单脚起跳双脚并落": 1,
+    "BONES-SEED · 低台正面·迈出后双脚并落": 1,
+    "BONES-SEED · 低台正面·长跨步跳下": 1,
+    "BONES-SEED · 低台正面·双脚前跳屈膝落地": 1,
+    "BONES-SEED · 低台正面·小幅摆臂轻跳": 1,
+    "BONES-SEED · 低台正面·单脚探步短落": 1,
+    "BONES-SEED · 低台背面·展臂平衡后跳": 1,
+    "BONES-SEED · 低台背面·大摆臂短跳": 1,
+    "BONES-SEED · 低台背面·低手短落后收脚": 1,
+    "BONES-SEED · 低台背面·落地连续后退回稳": 1
+   },
+   "eval_families": {
+    "stepping": 18
+   },
+   "fixed_motion_ids": [
+    819,
+    822
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 4,
+   "directory": "motions/jumping/gaps",
+   "declared_clips": 1,
+   "clips": 1,
+   "frames": 221,
+   "duration_s": 4.4,
+   "terrains": 1,
+   "groups": {
+    "BONES-SEED · 立定跳远·双脚跨沟": 1
+   },
+   "eval_families": {
+    "stepping": 1
+   },
+   "fixed_motion_ids": [
+    761
+   ],
+   "fixed_count": 1
+  },
+  {
+   "category_index": 5,
+   "directory": "motions/jumping/hurdles",
+   "declared_clips": 22,
+   "clips": 22,
+   "frames": 7381,
+   "duration_s": 147.18,
+   "terrains": 22,
+   "groups": {
+    "跳跃": 12,
+    "BONES-SEED · 助跑起跳，前后脚过障": 4,
+    "BONES-SEED · 偏重一侧，慢步跨栏": 4,
+    "BONES-SEED · 无手跨栏": 1,
+    "BONES-SEED · 助跑跃障": 1
+   },
+   "eval_families": {
+    "stepping": 22
+   },
+   "fixed_motion_ids": [
+    779,
+    786
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 6,
+   "directory": "motions/jumping/onto_platform",
+   "declared_clips": 10,
+   "clips": 10,
+   "frames": 1991,
+   "duration_s": 39.62,
+   "terrains": 10,
+   "groups": {
+    "BONES-SEED · 上箱·45 cm·提膝快收后脚": 1,
+    "BONES-SEED · 低箱·单步起跳上箱": 1,
+    "BONES-SEED · 上箱·47 cm·并脚前跳落稳": 1,
+    "BONES-SEED · 双脚同时上箱": 1,
+    "BONES-SEED · 上箱·42 cm·双脚跳上浅蹲": 1,
+    "BONES-SEED · 上箱·45 cm·双脚跳上深蹲": 1,
+    "BONES-SEED · 上箱·39 cm·短摆臂上低箱": 1,
+    "BONES-SEED · 上箱·93 cm·助跑远跨接续上箱": 1,
+    "BONES-SEED · 上箱·85 cm·提膝深屈腿上高箱": 1,
+    "BONES-SEED · 高箱·起跳上箱": 1
+   },
+   "eval_families": {
+    "stepping": 10
+   },
+   "fixed_motion_ids": [
+    829,
+    834
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 7,
+   "directory": "motions/jumping/precision",
+   "declared_clips": 10,
+   "clips": 10,
+   "frames": 4221,
+   "duration_s": 84.22,
+   "terrains": 10,
+   "groups": {
+    "跳跃": 10
+   },
+   "eval_families": {
+    "stepping": 10
+   },
+   "fixed_motion_ids": [
+    118,
+    347
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 8,
+   "directory": "motions/ladder_climbing",
+   "declared_clips": 11,
+   "clips": 11,
+   "frames": 5189,
+   "duration_s": 103.56,
+   "terrains": 11,
+   "groups": {
+    "爬梯": 11
+   },
+   "eval_families": {
+    "stepping": 11
+   },
+   "fixed_motion_ids": [
+    29,
+    89
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 9,
+   "directory": "motions/low_clearance/crawling",
+   "declared_clips": 33,
+   "clips": 33,
+   "frames": 26068,
+   "duration_s": 520.7,
+   "terrains": 33,
+   "groups": {
+    "匍匐 · 粗横梁": 4,
+    "匍匐 · 大方格": 4,
+    "匍匐 · 交错开口": 4,
+    "侧向匍匐": 3,
+    "斜向匍匐": 2,
+    "倒向匍匐": 2,
+    "上坡匍匐": 2,
+    "下坡匍匐": 3,
+    "横坡匍匐": 1,
+    "手膝四点爬": 3,
+    "手脚熊爬": 3,
+    "伏地通过再起身": 2
+   },
+   "eval_families": {
+    "stepping": 33
+   },
+   "fixed_motion_ids": [
+    589,
+    615
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 10,
+   "directory": "motions/low_clearance/crouching",
+   "declared_clips": 16,
+   "clips": 16,
+   "frames": 7362,
+   "duration_s": 146.92,
+   "terrains": 16,
+   "groups": {
+    "蹲走": 8,
+    "低位转身": 4,
+    "侧身穿窄缝": 4
+   },
+   "eval_families": {
+    "stepping": 16
+   },
+   "fixed_motion_ids": [
+    580,
+    595
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 11,
+   "directory": "motions/obstacle_crossing/obstacles",
+   "declared_clips": 168,
+   "clips": 168,
+   "frames": 88154,
+   "duration_s": 1759.72,
+   "terrains": 168,
+   "groups": {
+    "越障": 154,
+    "BONES-SEED · 提膝越障，后脚再收过": 4,
+    "BONES-SEED · 抬腿跨骑，双脚先后过栏": 4,
+    "BONES-SEED · 向右转身，两腿交替过矮栏": 4,
+    "BONES-SEED · 跑动俯身过低障": 1,
+    "BONES-SEED · 步行俯身过低障": 1
+   },
+   "eval_families": {
+    "stepping": 168
+   },
+   "fixed_motion_ids": [
+    274,
+    845
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 12,
+   "directory": "motions/obstacle_crossing/speed_crossing",
+   "declared_clips": 17,
+   "clips": 17,
+   "frames": 8640,
+   "duration_s": 172.46,
+   "terrains": 17,
+   "groups": {
+    "越障": 17
+   },
+   "eval_families": {
+    "stepping": 17
+   },
+   "fixed_motion_ids": [
+    258,
+    392
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 13,
+   "directory": "motions/parkour_sequences",
+   "declared_clips": 9,
+   "clips": 9,
+   "frames": 12223,
+   "duration_s": 244.28,
+   "terrains": 9,
+   "groups": {
+    "组合跑酷": 9
+   },
+   "eval_families": {
+    "stepping": 9
+   },
+   "fixed_motion_ids": [
+    562,
+    565
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 14,
+   "directory": "motions/precision_stepping/gaps",
+   "declared_clips": 39,
+   "clips": 39,
+   "frames": 9082,
+   "duration_s": 180.86,
+   "terrains": 39,
+   "groups": {
+    "AME2 · 单窄沟": 9,
+    "AME2 · 连续双沟": 12,
+    "AME2 · 连续三沟": 11,
+    "AME2 · 单宽沟": 7
+   },
+   "eval_families": {
+    "stepping": 39
+   },
+   "fixed_motion_ids": [
+    616,
+    667
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 15,
+   "directory": "motions/precision_stepping/narrow_boards",
+   "declared_clips": 36,
+   "clips": 36,
+   "frames": 11006,
+   "duration_s": 219.4,
+   "terrains": 36,
+   "groups": {
+    "AME2 · 横板": 10,
+    "AME2 · 细横条": 26
+   },
+   "eval_families": {
+    "stepping": 36
+   },
+   "fixed_motion_ids": [
+    720,
+    726
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 16,
+   "directory": "motions/precision_stepping/pallets",
+   "declared_clips": 14,
+   "clips": 14,
+   "frames": 3877,
+   "duration_s": 77.26,
+   "terrains": 10,
+   "groups": {
+    "AME2 · 木托盘": 2,
+    "AME2 · 托盘": 12
+   },
+   "eval_families": {
+    "stepping": 14
+   },
+   "fixed_motion_ids": [
+    789,
+    791
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 17,
+   "directory": "motions/precision_stepping/platforms",
+   "declared_clips": 13,
+   "clips": 13,
+   "frames": 3087,
+   "duration_s": 61.48,
+   "terrains": 13,
+   "groups": {
+    "AME2 · 错位落台": 7,
+    "AME2 · 高低落台": 6
+   },
+   "eval_families": {
+    "stepping": 13
+   },
+   "fixed_motion_ids": [
+    626,
+    674
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 18,
+   "directory": "motions/precision_stepping/stepping_stones",
+   "declared_clips": 60,
+   "clips": 60,
+   "frames": 13131,
+   "duration_s": 261.42,
+   "terrains": 58,
+   "groups": {
+    "AME2 · 梅花桩": 53,
+    "AME2 · 踏石接木托盘": 1,
+    "AME2 · 踏石": 1,
+    "AME2 · 踏石接托盘和台阶": 5
+   },
+   "eval_families": {
+    "stepping": 60
+   },
+   "fixed_motion_ids": [
+    641,
+    642
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 19,
+   "directory": "motions/ramps",
+   "declared_clips": 30,
+   "clips": 30,
+   "frames": 22186,
+   "duration_s": 443.12,
+   "terrains": 30,
+   "groups": {
+    "斜坡": 30
+   },
+   "eval_families": {
+    "stepping": 30
+   },
+   "fixed_motion_ids": [
+    512,
+    521
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 20,
+   "directory": "motions/rolling",
+   "declared_clips": 9,
+   "clips": 9,
+   "frames": 2323,
+   "duration_s": 46.28,
+   "terrains": 9,
+   "groups": {
+    "BONES-SEED · 正面下箱接安全滚翻·59厘米": 1,
+    "BONES-SEED · 正面下箱接安全滚翻·47厘米": 1,
+    "BONES-SEED · 侧面下箱接安全滚翻·59厘米": 1,
+    "BONES-SEED · 侧面下箱接安全滚翻·43厘米": 1,
+    "BONES-SEED · 背面下箱接安全滚翻·53厘米": 1,
+    "BONES-SEED · 中台前跳接肩滚·91厘米": 1,
+    "BONES-SEED · 高台前跳接肩滚·141厘米": 1,
+    "BONES-SEED · 低台前落接肩滚·61厘米": 1,
+    "BONES-SEED · 侧滚过低障": 1
+   },
+   "eval_families": {
+    "stepping": 9
+   },
+   "fixed_motion_ids": [
+    853,
+    857
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 21,
+   "directory": "motions/sliding",
+   "declared_clips": 2,
+   "clips": 2,
+   "frames": 472,
+   "duration_s": 9.4,
+   "terrains": 2,
+   "groups": {
+    "BONES-SEED · 溜滑梯": 1,
+    "BONES-SEED · 溜滑梯·分腿快滑后落地走出": 1
+   },
+   "eval_families": {
+    "stepping": 2
+   },
+   "fixed_motion_ids": [
+    858,
+    859
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 22,
+   "directory": "motions/stairs",
+   "declared_clips": 61,
+   "clips": 61,
+   "frames": 31637,
+   "duration_s": 631.52,
+   "terrains": 54,
+   "groups": {
+    "楼梯": 48,
+    "BONES-SEED · 快速交替跑上楼": 1,
+    "BONES-SEED · 下楼梯": 7,
+    "BONES-SEED · 跑上楼": 1,
+    "BONES-SEED · 大幅摆臂跑上楼": 1,
+    "BONES-SEED · 走上楼": 1,
+    "BONES-SEED · 慢步小幅摆臂上楼": 1,
+    "BONES-SEED · 上楼失足": 1
+   },
+   "eval_families": {
+    "stepping": 61
+   },
+   "fixed_motion_ids": [
+    249,
+    449
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 23,
+   "directory": "motions/steps/ascent",
+   "declared_clips": 41,
+   "clips": 41,
+   "frames": 17684,
+   "duration_s": 352.86,
+   "terrains": 40,
+   "groups": {
+    "上台阶": 40,
+    "BONES-SEED · 单步登台": 1
+   },
+   "eval_families": {
+    "stepping": 41
+   },
+   "fixed_motion_ids": [
+    15,
+    92
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 24,
+   "directory": "motions/steps/descent",
+   "declared_clips": 6,
+   "clips": 6,
+   "frames": 1471,
+   "duration_s": 29.3,
+   "terrains": 6,
+   "groups": {
+    "下台阶": 5,
+    "BONES-SEED · 单步下台": 1
+   },
+   "eval_families": {
+    "stepping": 6
+   },
+   "fixed_motion_ids": [
+    10,
+    45
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 25,
+   "directory": "motions/transitions",
+   "declared_clips": 18,
+   "clips": 18,
+   "frames": 14228,
+   "duration_s": 284.2,
+   "terrains": 18,
+   "groups": {
+    "动作转换": 18
+   },
+   "eval_families": {
+    "stepping": 18
+   },
+   "fixed_motion_ids": [
+    389,
+    430
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 26,
+   "directory": "motions/vaulting",
+   "declared_clips": 140,
+   "clips": 140,
+   "frames": 53730,
+   "duration_s": 1071.8,
+   "terrains": 106,
+   "groups": {
+    "翻越": 137,
+    "BONES-SEED · 单掌撑越·低箱": 1,
+    "BONES-SEED · 单掌撑越·中箱": 1,
+    "BONES-SEED · 双掌撑箱·双腿中间穿过": 1
+   },
+   "eval_families": {
+    "stepping": 140
+   },
+   "fixed_motion_ids": [
+    246,
+    364
+   ],
+   "fixed_count": 2
+  },
+  {
+   "category_index": 27,
+   "directory": "motions/walking_running",
+   "declared_clips": 4,
+   "clips": 4,
+   "frames": 1973,
+   "duration_s": 39.38,
+   "terrains": 4,
+   "groups": {
+    "行走与跑步": 4
+   },
+   "eval_families": {
+    "stepping": 4
+   },
+   "fixed_motion_ids": [
+    99,
+    567
+   ],
+   "fixed_count": 2
+  }
+ ]
+}

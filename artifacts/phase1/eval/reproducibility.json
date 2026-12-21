@@ -1,0 +1,57 @@
+{
+ "seed": 42,
+ "ok": true,
+ "ran_eval": false,
+ "hooks": {
+  "env_consumes_cfg_seed": true,
+  "seed_calls_seed_rng": true,
+  "seed_rng_covers": [
+   "random.seed(seed)",
+   "np.random.seed(seed)",
+   "torch.manual_seed(seed)",
+   "wp.rand_init(wp.int32(seed))",
+   "torch_deterministic: bool = False",
+   "MuJoCo Warp is not fully deterministic"
+  ],
+  "seed_rng_complete": true,
+  "upstream_has_seed_flag": false,
+  "upstream_sets_cfg_seed": false
+ },
+ "host_seed": {
+  "repeat_equal": true,
+  "other_seed_differs": true,
+  "cuda_available": false
+ },
+ "patch": {
+  "assigned": 42,
+  "after_init": 42,
+  "xy_end": 0.5,
+  "mode": "robust",
+  "device": "cpu",
+  "ok": true
+ },
+ "passed_to": [
+  "PYTHONHASHSEED",
+  "random",
+  "numpy",
+  "torch.manual_seed",
+  "cfg.seed"
+ ],
+ "env_then_calls": [
+  "random.seed",
+  "np.random.seed",
+  "wp.rand_init",
+  "torch.manual_seed"
+ ],
+ "not_enabled": [
+  "torch.use_deterministic_algorithms"
+ ],
+ "limitations": [
+  "PYTHONHASHSEED only takes effect if the interpreter is started with it. The wrapper restarts itself once when it is missing. seed_rng writes the variable too late to change the running interpreter.",
+  "The environment calls seed_rng(seed) with torch_deterministic left at its default False, so deterministic algorithms stay off. The wrapper does not turn them on.",
+  "mjlab records that MuJoCo Warp is not fully deterministic. The same seed can still diverge across devices or Warp versions.",
+  "cfg.seed is injected only by this wrapper. python -m instinct_mj.scripts.acp.eval_tracker leaves the environment seed as None.",
+  "The upstream JSON does not store the seed, the thresholds, or the category. The wrapper writes a sidecar next to --out, and the 28-class table is a separate offline file.",
+  "Action noise, reset noise and startup randomization stay at the robust defaults. Seeding changes the draw sequence, not the success rule."
+ ]
+}

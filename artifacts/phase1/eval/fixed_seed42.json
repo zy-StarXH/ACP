@@ -1,5 +1,6 @@
 {
  "seed": 42,
+ "eval_seed": "scripts/p1eval_select.py --execute passes 42 to PYTHONHASHSEED, random, numpy, torch.manual_seed and cfg.seed",
  "per_class": 2,
  "python": "3.11.18",
  "algorithm": "random.Random(42).sample within each categories.yaml directory, candidates sorted by motion_id, then sort the draw",

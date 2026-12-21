@@ -1,0 +1,196 @@
+{
+ "id": "robust_seen_phase0",
+ "applies_to": "fixed cohort and the full 863-clip run",
+ "task": "Instinct-ACP-Track-G1-v1",
+ "dataset": "datasets/raw/unitree_g1_parkour_94201b8e",
+ "scene": "ACP_DATASET points at the full package. eval_tracker builds the task config before applying --clip-regex, and _set_motion_terrain sets one tile per terrain row (815). The regex does not drop terrains.",
+ "split": "The package has no train/val/test split. Every clip is a seen training clip. The fixed list is a frozen slice of that seen set, not a held-out test.",
+ "cohort": {
+  "episodes_per_clip": 8,
+  "num_envs": 128,
+  "clips_per_batch": 16,
+  "only_first_completion": true,
+  "idle_envs": "A partial last batch resets the spare envs on batch[0] and ignores them.",
+  "weights": "During each reset, motion weight is 1 on the assigned clip and 0 elsewhere, then restored."
+ },
+ "reset": {
+  "start_phase": 0,
+  "mechanism": "eval_tracker sets EpisodeStart.mode to start before the rollout. set_start_phase writes phase 0. reset_motion_start_phase returns before LegalStarts when mode is start, so phase-0 frames are not snapped.",
+  "bins": "Return bins are not used.",
+  "robot": "reset_robot_state_by_reference still runs. robust mode does not call disable_randomization.",
+  "pose_noise": {
+   "x": [
+    -0.05,
+    0.05
+   ],
+   "y": [
+    -0.05,
+    0.05
+   ],
+   "z": [
+    -0.01,
+    0.01
+   ],
+   "roll": [
+    -0.1,
+    0.1
+   ],
+   "pitch": [
+    -0.1,
+    0.1
+   ],
+   "yaw": [
+    -0.2,
+    0.2
+   ]
+  },
+  "velocity_noise": {
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "y": [
+    -0.5,
+    0.5
+   ],
+   "z": [
+    -0.2,
+    0.2
+   ],
+   "roll": [
+    -0.52,
+    0.52
+   ],
+   "pitch": [
+    -0.52,
+    0.52
+   ],
+   "yaw": [
+    -0.78,
+    0.78
+   ]
+  },
+  "joint_pos_noise": [
+   -0.1,
+   0.1
+  ],
+  "clamp_joint_pos_to_limits": true,
+  "max_penetration_m": 0.01,
+  "max_resample": 3,
+  "lift_out_of_terrain": true,
+  "episode_length_s": 120.0,
+  "auto_reset": false
+ },
+ "startup_randomization_kept": {
+  "physics_material_friction": [
+   0.3,
+   1.2
+  ],
+  "restitution": "skipped; MuJoCo geoms have no restitution coefficient",
+  "torso_added_mass_kg": [
+   -2.0,
+   4.0
+  ],
+  "leg_link_mass_scale": [
+   0.85,
+   1.15
+  ],
+  "torso_com_m": {
+   "x": [
+    -0.025,
+    0.025
+   ],
+   "y": [
+    -0.05,
+    0.05
+   ],
+   "z": [
+    -0.05,
+    0.05
+   ]
+  },
+  "joint_armature_scale": [
+   0.9,
+   1.1
+  ],
+  "pd_gain_scale": [
+   0.9,
+   1.1
+  ],
+  "joint_zero_bias_rad": [
+   -0.01,
+   0.01
+  ],
+  "ankle_zero_bias_rad": [
+   -0.03,
+   0.03
+  ]
+ },
+ "reset_randomization_kept": {
+  "odometry_xy_disk_m": 0.05,
+  "odometry_z_m": 0.05,
+  "odometry_delay_s": [
+   0.05,
+   0.1
+  ],
+  "action_delay_physics_steps": [
+   0,
+   4
+  ],
+  "action_delay_note": "0 to 20 ms at 200 Hz. robust mode does not set delay_max_lag to 0."
+ },
+ "observation_noise_kept": {
+  "policy_enable_corruption": true,
+  "base_ang_vel": [
+   -0.05,
+   0.05
+  ],
+  "projected_gravity": [
+   -0.0125,
+   0.0125
+  ],
+  "joint_pos": [
+   -0.01,
+   0.01
+  ],
+  "joint_vel": [
+   -1.5,
+   1.5
+  ],
+  "tracker_height_scan": [
+   -0.1,
+   0.1
+  ],
+  "contact_targets": 0.1,
+  "goal_command": [
+   -0.2,
+   0.2
+  ],
+  "planner_height_scan_z_std": 0.03,
+  "critic_enable_corruption": false
+ },
+ "action_noise": {
+  "eval_std": 0.1,
+  "clamp": [
+   -20,
+   20
+  ],
+  "where": "Added to the policy output inside eval_tracker, not via ACPRunner.action_noise_std.",
+  "training_difference": "Training scales action_noise 0.1 by alpha_j / act_scale_j per joint. The evaluator adds isotropic 0.1 in network action units."
+ },
+ "seed": {
+  "selection": "random.Random(42) chooses the fixed clips",
+  "evaluation": "scripts/p1eval_select.py --execute restarts with PYTHONHASHSEED=42, seeds random, numpy and torch.manual_seed(42), then sets cfg.seed=42 before the environment is built. The environment calls mjlab seed_rng, which seeds those generators again and Warp. Direct python -m eval_tracker does not.",
+  "unchanged": "Noise ranges, action-noise std 0.1 and the robust success comparisons stay the upstream values."
+ },
+ "terminations_kept": [
+  "base_pos_too_far height |z-z_ref| > 0.25 m",
+  "base_pg_too_far |R_zz-R_zz_ref| > 0.8",
+  "base_xy_too_far horizontal pelvis > 0.5 m",
+  "foot_pos_too_far foot 3-D > 0.5 m",
+  "contact_violation torso force > 1 N while reference clearance > 5 cm",
+  "illegal_reset_contact is time_out, threshold 500 N on non-foot non-hand bodies within 2 steps",
+  "time_out at 120 s",
+  "dataset_exhausted at the clip end"
+ ]
+}

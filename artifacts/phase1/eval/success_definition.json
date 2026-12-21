@@ -1,0 +1,206 @@
+{
+ "source": "InstinctMJ/src/instinct_mj/scripts/acp/eval_tracker.py",
+ "sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+ "mode": "robust",
+ "survive": "first completion is dataset_exhausted or time_out, and not reset_terminated, and the state stayed finite",
+ "success": "survive and final horizontal pelvis error < 0.5 m and max horizontal pelvis error < 1.0 m and, only if eval family is get_up, final absolute height error < 0.1 m",
+ "strict_success": "success and max height deviation of the nine contact links < 0.35 m",
+ "aggregation": "unweighted mean of per-clip rates; unfinished episodes are in the denominator",
+ "output_keys": [
+  "checkpoint",
+  "task",
+  "mode",
+  "overall",
+  "families",
+  "clips",
+  "max_xy_episodes"
+ ],
+ "clip_fields": [
+  "clip",
+  "family",
+  "episodes",
+  "unfinished",
+  "survive",
+  "success",
+  "strict_success",
+  "max_xy_median",
+  "label_agreement",
+  "onset_err_median",
+  "onset_err_p90",
+  "onsets"
+ ],
+ "family_fields": [
+  "survive",
+  "success",
+  "strict_success",
+  "label_agreement",
+  "clips",
+  "max_xy_median_p90_p99",
+  "episodes",
+  "onset_err_median_p90",
+  "final_xy_median",
+  "ended_by"
+ ],
+ "source_check": {
+  "missing_snippets": [],
+  "paper_branch_does_not_mention_termination": true,
+  "has_seed_flag": false,
+  "clip_family_source_matches": true,
+  "predicate_cases": [
+   {
+    "name": "robust_end_inside",
+    "got": [
+     true,
+     true
+    ],
+    "expect": [
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_xy_end_not_leq",
+    "got": [
+     true,
+     false
+    ],
+    "expect": [
+     true,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_max_xy_not_leq",
+    "got": [
+     true,
+     false
+    ],
+    "expect": [
+     true,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_not_reached",
+    "got": [
+     false,
+     false
+    ],
+    "expect": [
+     false,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_get_up_needs_z",
+    "got": [
+     true,
+     false
+    ],
+    "expect": [
+     true,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "robust_get_up_ok",
+    "got": [
+     true,
+     true
+    ],
+    "expect": [
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "name": "paper_get_up_z_only",
+    "got": [
+     true,
+     true
+    ],
+    "expect": [
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "name": "paper_get_up_xy_flag",
+    "got": [
+     true,
+     false
+    ],
+    "expect": [
+     true,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "name": "paper_other_ignores_z",
+    "got": [
+     true,
+     true
+    ],
+    "expect": [
+     true,
+     true
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "gaps": [
+  {
+   "item": "eval_seed_wrapper_only",
+   "detail": "eval_tracker has no --seed and does not set cfg.seed. The wrapper pins 42 for PYTHONHASHSEED, random, NumPy, Torch and cfg.seed. seed_rng leaves torch deterministic algorithms off, and MuJoCo Warp is not fully deterministic. The upstream JSON still does not record the seed; the wrapper writes a .seed.json sidecar."
+  },
+  {
+   "item": "get_up_flag_inactive",
+   "detail": "clip_family maps every current group to stepping. get_up clips = 0. The extra |z| < 0.1 m rule never applies, including the 14 ground_recovery clips whose group is 起身与恢复."
+  },
+  {
+   "item": "family_is_not_the_28_classes",
+   "detail": "The JSON families object will contain stepping only. scripts/p1eval_aggregate.py joins clip to motion_name and averages by category_directory. It does not relabel family."
+  },
+  {
+   "item": "paper_docstring_overclaims",
+   "detail": "The module docstring says paper mode removes contact and horizontal terminations. The paper branch only calls disable_randomization, zeroes action delay, and clears velocity noise. Those terminations stay."
+  },
+  {
+   "item": "timeout_counts_as_survive",
+   "detail": "reached is dataset_exhausted OR time_out, excluding reset_terminated and non-finite state. illegal_reset_contact is marked time_out, so an early illegal reset can count as survive and, if the pelvis is still within 0.5 m and the running max is within 1 m, as success."
+  },
+  {
+   "item": "default_max_steps_short",
+   "detail": "The default --max-steps 1500 is 30 s. The longest clip needs 2127 control steps (42.54 s). The prepared command uses 2500. Unfinished cohort members enter the denominator and not the success numerator."
+  },
+  {
+   "item": "eval_action_noise_unscaled",
+   "detail": "Robust eval adds N(0, 0.1) to the network action and clamps to [-20, 20]. Training uses the per-joint scaled std."
+  },
+  {
+   "item": "output_omits_thresholds_and_identity",
+   "detail": "Per clip, survive, success, strict_success, label_agreement and episodes are enough for an equal-clip 28-class table, and max_xy_episodes can be joined by the same unique basename. final_xy_median and ended_by exist only on the collapsed family, so they cannot be split back into 28 classes. The JSON also omits seed, thresholds, terrain id and category. Peak GPU memory is printed only."
+  },
+  {
+   "item": "equal_clip_weight",
+   "detail": "overall and family rates average clip rates, not episodes. On the full list, obstacle_crossing/obstacles (168) and vaulting (140) dominate. The fixed list gives each of the 28 classes one or two clips."
+  },
+  {
+   "item": "empty_quantile_risk",
+   "detail": "Family max-xy quantiles run on finished episodes only. A family whose episodes are all unfinished would still be summarized and torch.quantile would see an empty tensor. With one family and a long enough max-steps this is latent, not exercised here."
+  },
+  {
+   "item": "device_hardcoded",
+   "detail": "eval_tracker sets device cuda:0. This preparation did not launch it."
+  }
+ ]
+}

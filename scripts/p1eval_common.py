@@ -7,7 +7,6 @@ the simulator, import the tracker, or start an evaluation.
 from __future__ import annotations
 
 import re
-import shlex
 from pathlib import Path
 
 PROJECT_ROOT = Path("/root/gpufree-data/ACP")
@@ -49,26 +48,30 @@ def anchored_regex(names: list[str]) -> str:
     return "^(?:" + "|".join(re.escape(name) for name in names) + ")$"
 
 
-def shell_command(checkpoint_shell: str, out_shell: str, regex: str | None) -> str:
-    """One copy-pasteable upstream invocation. The dataset path is the full package."""
-    parts = [
-        "python",
-        "-m",
-        "instinct_mj.scripts.acp.eval_tracker",
-        checkpoint_shell,
-        "--task",
-        TASK,
-        *ROBUST_ARGV,
-    ]
-    if regex is not None:
-        parts.extend(["--clip-regex", shlex.quote(regex)])
-    parts.extend(["--out", out_shell])
+def shell_command(checkpoint_shell: str, out_shell: str, cohort: str) -> str:
+    """Copy-pasteable wrapper invocation. The wrapper, not eval_tracker, owns the seed."""
+    if cohort not in ("fixed", "full"):
+        raise ValueError(cohort)
+    body = " ".join(
+        [
+            "python",
+            "scripts/p1eval_select.py",
+            "--cohort",
+            cohort,
+            "--checkpoint",
+            checkpoint_shell,
+            "--out",
+            out_shell,
+            "--execute",
+        ]
+    )
     prefix = (
         "cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh && "
         'export ACP_DATASET="$PROJECT_ROOT/datasets/raw/unitree_g1_parkour_94201b8e" && '
         'export HOME="$PROJECT_ROOT/tmp/home" && '
+        "export PYTHONHASHSEED=42 && "
     )
-    return prefix + " ".join(parts)
+    return prefix + body
 
 
 def regex_selects(pattern: str, names: list[str], wanted: set[str]) -> dict:
