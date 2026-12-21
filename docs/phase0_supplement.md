@@ -69,3 +69,35 @@ Actor 的 468 维输入分为 375 维本体历史（角速度、重力投影、�
 ## 3　断点语义（源码）
 
 `model_N.pt` 包含 ActorCritic、策略优化器、观测归一化和迭代号。独立训练的价值网络、世界模型及各自优化器、仿真步数、耗时、动力学编码、动作名及适用的起点统计存入 `acp_state_N.pt`。`load` 先读主文件，训练初始化时 `_load_sidecar` 校验轮次和编码。两个文件须配套，保留同一目录和命名。恢复同阶段时 restart_iteration=False，max_iterations 是目标总轮数。回放池、当前物理场景及完整随机数状态未保存，恢复时会重新采集预热，不能要求逐步复现中断前的随机轨迹。
+
+## 4　Phase 1 命令备查（只展示，未执行）
+
+下列命令从项目根目录运行，先在同一个 shell 准备环境。训练与评估入口支持 ACP_DATASET，回放入口直接使用默认数据目录，需核对项目内已有的软链接。使用进程级 HOME 隔离缓存。仅在获得 Phase 1 指令并确认全量加载资源后使用。下方以 512 环境为例，训练与续训二选一。
+
+```bash
+cd /root/gpufree-data/ACP
+source scripts/setup_project_env.sh
+export ACP_DATASET="$PROJECT_ROOT/datasets/raw/unitree_g1_parkour_94201b8e"
+TASK=Instinct-ACP-Track-G1-v1
+ROOTLOG="$PROJECT_ROOT/logs/instinct_rl/g1AcpTrackV1"
+TRAIN=(python -m instinct_mj.scripts.acp.train_on_dataset "$TASK" --num-envs 512 --agent.seed 42 --agent.max-iterations 30000 --agent.save-interval 1000)
+# 正式新开
+HOME="$PROJECT_ROOT/tmp/home" "${TRAIN[@]}"
+# 已有正式运行的后续操作，RUN 和 N 改为实际目录和轮次
+RUN="$ROOTLOG/实际运行目录名"
+N=1000
+CKPT="$RUN/model_$N.pt"
+# 续训
+test -f "$CKPT" && test -f "$RUN/acp_state_$N.pt" &&
+  HOME="$PROJECT_ROOT/tmp/home" "${TRAIN[@]}" --agent.load-run "$RUN" --agent.load-checkpoint "model_$N.pt"
+# 离屏回放
+test "$(readlink -f tmp/home/Datasets/acp/acp_motions_v1_50hz)" = "$ACP_DATASET" &&
+  HOME="$PROJECT_ROOT/tmp/home" instinct-play "$TASK" --checkpoint-file "$CKPT" --viewer none --num-envs 1 --max-steps 400 --video True --video-dir "$RUN/videos/play_$N"
+# 逐片段评估
+HOME="$PROJECT_ROOT/tmp/home" python -m instinct_mj.scripts.acp.eval_tracker "$CKPT" --task "$TASK" --mode robust --episodes 8 --num-envs 128 --max-steps 2500 --out "$RUN/robust_$N.json"
+# 以下在单独终端观察
+tensorboard --logdir "$ROOTLOG" --host 127.0.0.1 --port 6006
+nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,memory.total --format=csv -l 2
+```
+
+三个入口的 --help 均在屏蔽 GPU 的进程中核过，原始输出保存在 `artifacts/phase0_supplement/*.help`。评估脚本默认上限 1500 控制步约 30 秒，建议 2500 步以覆盖最长 42.56 秒的参考片段。固定测试动作集合、种子、每条 8 次、噪声与 robust 阈值，按动作等权统计，并分组报告成功率与最终位置误差。paper 模式关掉多项扰动并简化终止，单列结果。

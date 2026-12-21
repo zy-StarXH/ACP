@@ -27,12 +27,12 @@
     "E11",
     "E12",
     "Opus 独立审查",
-    "中文实证报告和微信草稿"
+    "中文实证报告和微信草稿",
+    "补充 S01 Stage 1 源码与 CLI 核对"
   ],
   "running_tasks": [
-    "A 训练源码核查",
-    "B 冒烟训练及恢复",
-    "C 数据源码核查"
+    "B 冒烟训练及跨进程恢复",
+    "C 数据采样与遗留问题"
   ],
   "pending_tasks": [
     "性能估算",
@@ -165,7 +165,7 @@
   ],
   "pause_reason": null,
   "quota_exhausted_agent": null,
-  "resume_from": "检查 logs/workers/SmokeB.log、Orca 与进程，勿重复启动",
+  "resume_from": "Orca ctx_605c57d8235c / ctx_713988886174 及 logs/workers/SmokeB.log。先检查进程和 GPU 预算，不重复运行。",
   "evidence_files": [
     "artifacts/phase0/environment/server.log",
     "logs/workers/initial.txt",
@@ -207,12 +207,16 @@
     "artifacts/phase0/review/d08_patch_replay.txt",
     "docs/phase0_report.md",
     "reports/wechat_update.md",
-    "artifacts/phase0/gpu/phase0_logs.png"
+    "artifacts/phase0/gpu/phase0_logs.png",
+    "docs/phase0_supplement.md",
+    "artifacts/phase0_supplement/acp.train_on_dataset.help",
+    "artifacts/phase0_supplement/instinct_rl.play.help",
+    "artifacts/phase0_supplement/acp.eval_tracker.help"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "仅高程图短测，禁止正式训练",
-  "updated_at": "2026-12-21T10:46:34.410882+08:00",
+  "next_action": "回收 B/C 证据，验证连续策略更新和断点恢复，完成估算和 Markdown/PDF。",
+  "updated_at": "2026-12-21T10:47:56.764198+08:00",
   "review": "小规模环境验收通过；全量训练未验证",
   "limitations": [
     "全量动态场景、训练与权重恢复未验证",
