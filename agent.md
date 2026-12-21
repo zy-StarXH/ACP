@@ -49,3 +49,5 @@ E01–E12 在约定范围内通过，D 用另一组 4 个地形独立复测通�
 评估准备已完成。必须走 scripts/p1eval_select.py --execute 才会注入评估种子。原生 JSON 不能提供分目录的末端误差中位数和终止原因。尚无正式评估分数。见 docs/phase1_report.md。
 
 全量三档通过，正式选择 2048，表见 docs/phase1_report.md。InstinctMJ bfe11a7 修复 None 回合统计。B ctx_bce4d9f9b3fc 已接正式启动任务，D ctx_7fc9f53ea859 只读预审。不重复派发，先检查 P1Train.log、PID 和 GPU，训练结束后串行评估。
+
+D 的配置预审通过，仅覆盖计划。InstinctMJ_phase1 已核对 bfe11a7。replay_ratio=16 不变，utd=0.2。B 收到被动诊断不额外消耗 RNG 的约束。下一检查点是实际 PID、配置、监控代码和首批 WM 更新，禁止重复启动。

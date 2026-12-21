@@ -20,11 +20,11 @@
     "固定评估集55条和863条全量配对静态复核",
     "评估随机性与分类汇总静态验收",
     "全量三档性能测试和配对检查",
-    "选定2048环境"
+    "选定2048环境",
+    "D 正式配置与评估规则预审"
   ],
   "running_tasks": [
-    "B 正式启动准备",
-    "D 独立预审"
+    "B 正式启动准备"
   ],
   "pending_tasks": [
     "核实正式PID和配置",
@@ -105,8 +105,10 @@
       "terminal": "term_2b692790-c4ca-444a-94ee-f929b642da44",
       "dispatchId": "ctx_7fc9f53ea859",
       "taskId": "task_74e152b7b848",
-      "status": "in_progress",
-      "spec": "configs/p1d.md"
+      "status": "succeeded",
+      "spec": "configs/p1d.md",
+      "result": "独立预审无启动阻塞，保留2048配置偏差",
+      "report": "artifacts/phase1/review/preflight.md"
     }
   ],
   "pause_reason": null,
@@ -186,13 +188,14 @@
     "artifacts/phase1/eval/commands.sh",
     "artifacts/phase1/bench/comparison.json",
     "artifacts/phase1/bench/bench_report.md",
-    "artifacts/phase1/bench/runner_done_ids_guard.patch"
+    "artifacts/phase1/bench/runner_done_ids_guard.patch",
+    "artifacts/phase1/review/preflight.md"
   ],
   "active_processes": [],
   "status": "RUNNING",
   "next_action": "检查正式启动证据和首批世界模型更新，禁止重复启动",
-  "updated_at": "2026-12-21T16:32:46.961254+08:00",
-  "review": "Phase 1 待审查",
+  "updated_at": "2026-12-21T16:38:28.715956+08:00",
+  "review": "预审无阻塞，实际正式运行和监控待核验",
   "limitations": [
     "接触力时序潜在偏差",
     "系统缓存残留两份 XML 共 59761 字节",
