@@ -30,6 +30,25 @@ GEOM_TYPES = ("box", "cylinder", "capsule")
 SOURCE_FPS = 50
 DEFAULT_STRIDE = 5
 DEFAULT_VIDEO_FPS = 10
+RESULTS_ROOT = PROJECT_ROOT / "artifacts/phase1/eval_queue/results"
+# Real capture directories written beside each robust JSON. full has stats only.
+RESULT_STEPS = {
+    1000: "01_fixed_1000/robust_fixed_seed42.json.capture",
+    15000: "04_fixed_15000/robust_fixed_seed42.json.capture",
+    30000: "07_fixed_30000/robust_fixed_seed42.json.capture",
+}
+SELECTED_CASES = (
+    {"slug": "descent_success", "motion_id": 45, "episode": 4, "role": "success", "topic": "下台阶"},
+    {"slug": "descent_fail", "motion_id": 45, "episode": 0, "role": "failure", "topic": "下台阶"},
+    {"slug": "crawl_success", "motion_id": 589, "episode": 0, "role": "success", "topic": "匍匐"},
+    {"slug": "gap_success", "motion_id": 667, "episode": 1, "role": "success", "topic": "窄沟"},
+    {"slug": "jump_fail", "motion_id": 829, "episode": 0, "role": "failure", "topic": "跳跃"},
+    {"slug": "obstacle_fail", "motion_id": 845, "episode": 0, "role": "failure", "topic": "障碍"},
+    {"slug": "stairs_fail", "motion_id": 249, "episode": 0, "role": "failure", "topic": "楼梯"},
+    {"slug": "walk_fail", "motion_id": 567, "episode": 0, "role": "failure", "topic": "行走"},
+    {"slug": "climb_fail", "motion_id": 335, "episode": 0, "role": "failure", "topic": "攀爬"},
+    {"slug": "getup_fail", "motion_id": 209, "episode": 0, "role": "failure", "topic": "起身"},
+)
 
 
 def _pair_index() -> dict[str, dict]:
@@ -59,6 +78,19 @@ def capture_dir_for(root: Path, iteration: int) -> Path:
 
 def traj_path(capture_root: Path, iteration: int, motion_index: int) -> Path:
     return capture_dir_for(capture_root, iteration) / "traj" / f"{motion_index:04d}.npz"
+
+
+def result_capture(iteration: int) -> Path:
+    return RESULTS_ROOT / RESULT_STEPS[iteration]
+
+
+def result_traj(iteration: int, motion_index: int) -> Path:
+    return result_capture(iteration) / "traj" / f"{int(motion_index):04d}.npz"
+
+
+def load_episode_index(iteration: int) -> dict[tuple[int, int], dict]:
+    payload = json.loads((result_capture(iteration) / "episodes.json").read_text())
+    return {(int(row["motion_index"]), int(row["episode"])): row for row in payload["episodes"]}
 
 
 def episodes_path(capture_root: Path, iteration: int) -> Path:
@@ -168,6 +200,7 @@ def _font(size: int):
     from PIL import ImageFont
 
     for path in (
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
     ):
@@ -183,12 +216,13 @@ def overlay(image, lines: list[str], warn: bool):
     canvas = Image.fromarray(image).convert("RGB")
     draw = ImageDraw.Draw(canvas)
     font = _font(16)
-    y = 8
+    y = 18
     fill = (220, 40, 40) if warn else (245, 245, 245)
     for line in lines:
-        draw.rectangle((6, y - 2, 6 + 8 * max(len(line), 8), y + 18), fill=(0, 0, 0))
+        width = int(font.getlength(line)) + 12 if hasattr(font, "getlength") else 8 * max(len(line), 8)
+        draw.rectangle((6, y - 2, 10 + width, y + 20), fill=(0, 0, 0))
         draw.text((8, y), line, fill=fill, font=font)
-        y += 20
+        y += 22
     return np.asarray(canvas)
 
 
@@ -250,31 +284,49 @@ def load_policy_episode(path: Path, episode: int) -> dict:
         }
 
 
-def episode_label(meta: dict | None, reference: bool) -> tuple[list[str], bool]:
+def episode_label(meta: dict | None, reference: bool, record: dict | None = None) -> tuple[list[str], bool]:
     if reference:
         return ["Reference", "dataset motion"], False
     if meta is None:
         return ["missing capture"], True
-    outcome = meta["outcome"]
+    outcome = str(meta["outcome"])
     success = "SUCCESS" if meta["success"] else "FAIL"
     warn = outcome != "survive" or not meta["success"]
     lines = [success, outcome, f"steps {meta['steps']}"]
+    source = record or {}
+    if source.get("final_xy") is not None:
+        lines.append(f"end xy {float(source['final_xy']):.3f} m")
+    if source.get("max_xy") is not None:
+        lines.append(f"max xy {float(source['max_xy']):.3f} m")
     if outcome == "early_terminated":
+        reasons = source.get("reasons") or []
         lines.append("EARLY STOP")
+        if reasons:
+            lines.append(str(reasons[0]))
     if outcome == "unfinished":
         lines.append("UNFINISHED")
     return lines, warn
 
 
+def enable_egl_for_render() -> None:
+    """EGL needs a visible GPU. The worker shell keeps CUDA hidden; only this process drops that mask."""
+    os.environ.pop("CUDA_VISIBLE_DEVICES", None)
+    os.environ["MUJOCO_GL"] = "egl"
+
+
 def render_side_by_side(
     clip: dict,
     episode: int,
-    capture_root: Path,
+    capture_root: Path | None,
     out_mp4: Path,
     stride: int,
     video_fps: int,
+    *,
+    from_results: bool = False,
+    records: dict[int, dict] | None = None,
+    keyframe_dir: Path | None = None,
 ) -> dict:
-    os.environ.setdefault("MUJOCO_GL", "egl")
+    enable_egl_for_render()
     import mujoco
     import numpy as np
     from PIL import Image
@@ -282,7 +334,7 @@ def render_side_by_side(
     missing = []
     loaded = {}
     for it in ITERS:
-        path = traj_path(capture_root, it, int(clip["motion_id"]))
+        path = result_traj(it, int(clip["motion_id"])) if from_results else traj_path(capture_root, it, int(clip["motion_id"]))
         try:
             loaded[it] = load_policy_episode(path, episode)
         except FileNotFoundError as exc:
@@ -323,7 +375,7 @@ def render_side_by_side(
                 mujoco.mj_forward(model, data)
                 renderer.update_scene(data, camera=camera)
                 image = renderer.render()
-                extra, warn = episode_label(meta, is_ref)
+                extra, warn = episode_label(meta, is_ref, None if is_ref else (records or {}).get(int(title)))
                 series_len = len(ref) if is_ref else len(loaded[int(title)]["qpos_local"])
                 ended = (not is_ref) and src >= series_len
                 if ended and meta["outcome"] == "early_terminated":
@@ -345,6 +397,19 @@ def render_side_by_side(
             written.append(path)
     finally:
         renderer.close()
+    key_paths = []
+    if keyframe_dir is not None and written:
+        keyframe_dir.mkdir(parents=True, exist_ok=True)
+        picks = [written[int(round(i))] for i in np.linspace(0, len(written) - 1, 5)]
+        tiles = [Image.open(path).convert("RGB") for path in picks]
+        width, height = tiles[0].size
+        sheet = Image.new("RGB", (width, height * len(tiles)), (16, 18, 22))
+        for index, tile in enumerate(tiles):
+            sheet.paste(tile, (0, index * height))
+            tile.save(keyframe_dir / f"{out_mp4.stem}_k{index}.png")
+        strip = keyframe_dir / f"{out_mp4.stem}_strip.png"
+        sheet.save(strip)
+        key_paths = [str(keyframe_dir / f"{out_mp4.stem}_k{index}.png") for index in range(5)] + [str(strip)]
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
@@ -377,7 +442,126 @@ def render_side_by_side(
         "clip": clip["motion_name"],
         "episode": episode,
         "panels": list(PANELS),
+        "keyframes": key_paths,
+        "from_results": from_results,
+        "outcomes": {str(it): loaded[it]["outcome"] for it in ITERS},
+        "success": {str(it): bool(loaded[it]["success"]) for it in ITERS},
+        "steps": {str(it): int(loaded[it]["steps"]) for it in ITERS},
     }
+
+
+def verify_results() -> dict:
+    """CPU checks of real captures: fps, joints, terrain frame, reference start, termination."""
+    import numpy as np
+
+    clips = {int(row["motion_id"]): row for row in load_fixed_clips()}
+    indexes = {it: load_episode_index(it) for it in ITERS}
+    problems = []
+    checked = []
+    file_counts = {}
+    for it in ITERS:
+        traj_dir = result_capture(it) / "traj"
+        files = sorted(traj_dir.glob("*.npz"))
+        file_counts[str(it)] = len(files)
+        if len(files) != 55:
+            problems.append(f"{it} traj files {len(files)} != 55")
+    for spec in SELECTED_CASES:
+        clip = clips[int(spec["motion_id"])]
+        motion = np.load(DATA / clip["motion_file"])
+        base = np.asarray(motion["base_pos_w"], dtype=np.float64)
+        joints = np.asarray(motion["joint_pos"], dtype=np.float64)
+        names = [str(name) for name in motion["joint_names"].tolist()]
+        rate = float(motion["framerate"])
+        motion.close()
+        if rate != SOURCE_FPS:
+            problems.append(f"{clip['motion_name']} framerate {rate}")
+        if names != list(json.loads((result_capture(30000) / "manifest.json").read_text())["joint_names"]):
+            problems.append(f"{clip['motion_name']} joint order differs from capture")
+        geoms = DATA / clip["terrain_geoms"]
+        if not geoms.is_file():
+            problems.append(f"missing terrain {geoms}")
+        row = {"slug": spec["slug"], "motion_id": spec["motion_id"], "episode": spec["episode"], "topic": spec["topic"], "frames": int(clip["frames"]), "terrain_id": int(clip["terrain_id"]), "category": clip["category_directory"], "iters": {}}
+        for it in ITERS:
+            packed_path = result_traj(it, spec["motion_id"])
+            episode = load_policy_episode(packed_path, spec["episode"])
+            record = indexes[it][(spec["motion_id"], spec["episode"])]
+            qpos = episode["qpos_world"]
+            origin = episode["origin"]
+            local = episode["ref_frame_local"]
+            start_err = float(np.max(np.abs((qpos[0, 0:3] - origin[0]) - base[0])))
+            with np.load(packed_path) as packed:
+                joint_pos = np.asarray(packed[f"ep{spec['episode']}_joint_pos"])
+                root_pos = np.asarray(packed[f"ep{spec['episode']}_root_pos"])
+            joint_err = float(np.max(np.abs(qpos[:, 7:] - joint_pos)))
+            root_err = float(np.max(np.abs(qpos[:, 0:3] - root_pos)))
+            origin_span = float(np.max(np.abs(origin - origin[0])))
+            length_ok = len(qpos) == int(episode["steps"]) + 1
+            clip_steps = int(clip["frames"]) - 1
+            early = episode["outcome"] == "early_terminated"
+            if early and int(episode["steps"]) >= clip_steps:
+                problems.append(f"{spec['slug']} {it} marked early but reached clip length")
+            if episode["outcome"] == "survive" and int(episode["steps"]) < clip_steps - 1:
+                problems.append(f"{spec['slug']} {it} survive before clip end steps={episode['steps']} frames={clip['frames']}")
+            if start_err > 0.05:
+                problems.append(f"{spec['slug']} {it} start pose error {start_err:.4f} m")
+            if joint_err > 1e-5 or root_err > 1e-5:
+                problems.append(f"{spec['slug']} {it} qpos split mismatch")
+            if int(local[0]) != 0:
+                problems.append(f"{spec['slug']} {it} ref frame does not start at 0")
+            if origin_span > 1e-4:
+                problems.append(f"{spec['slug']} {it} origin changed inside the episode")
+            if not length_ok:
+                problems.append(f"{spec['slug']} {it} length {len(qpos)} != steps+1")
+            if bool(episode["success"]) != bool(record["success"]) or episode["outcome"] != record["outcome"]:
+                problems.append(f"{spec['slug']} {it} traj outcome disagrees with episodes.json")
+            row["iters"][str(it)] = {
+                "outcome": episode["outcome"],
+                "success": bool(episode["success"]),
+                "steps": int(episode["steps"]),
+                "final_xy": record.get("final_xy"),
+                "max_xy": record.get("max_xy"),
+                "reasons": record.get("reasons"),
+                "start_err_m": start_err,
+                "ref_frame_last": int(local[-1]),
+                "qpos_len": int(len(qpos)),
+            }
+        checked.append(row)
+    return {
+        "ok": problems == [],
+        "problems": problems,
+        "traj_files": file_counts,
+        "source_fps": SOURCE_FPS,
+        "cases": checked,
+        "note": "Policy qpos is world frame. Render subtracts the captured terrain origin so it shares the dataset terrain frame. Reference is the dataset npz, not a copy of the policy.",
+    }
+
+
+def render_selected(out_dir: Path, stride: int, video_fps: int) -> dict:
+    clips = {int(row["motion_id"]): row for row in load_fixed_clips()}
+    indexes = {it: load_episode_index(it) for it in ITERS}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    key_dir = out_dir / "keyframes"
+    rendered = []
+    for spec in SELECTED_CASES:
+        clip = clips[int(spec["motion_id"])]
+        records = {it: indexes[it][(spec["motion_id"], spec["episode"])] for it in ITERS}
+        out_mp4 = out_dir / f"{spec['slug']}_ep{spec['episode']}.mp4"
+        result = render_side_by_side(
+            clip,
+            spec["episode"],
+            None,
+            out_mp4,
+            stride,
+            video_fps,
+            from_results=True,
+            records=records,
+            keyframe_dir=key_dir,
+        )
+        result.update({"slug": spec["slug"], "topic": spec["topic"], "role": spec["role"], "category": clip["category_directory"], "terrain_id": int(clip["terrain_id"]), "group": clip.get("group")})
+        rendered.append(result)
+        (out_dir / "render_log.json").write_text(json.dumps(rendered, ensure_ascii=False, indent=1) + "\n")
+        print(json.dumps({"slug": spec["slug"], "video": result["video"], "frames": result["frames"], "success": result["success"]}, ensure_ascii=False), flush=True)
+    return {"rendered": rendered, "out_dir": str(out_dir)}
 
 
 def check(capture_root: Path | None) -> dict:
@@ -432,19 +616,47 @@ def main() -> None:
     parser.add_argument("--stride", type=int, default=DEFAULT_STRIDE)
     parser.add_argument("--video-fps", type=int, default=DEFAULT_VIDEO_FPS)
     parser.add_argument("--render", action="store_true", help="render one real captured clip; refuses missing files")
+    parser.add_argument("--from-results", action="store_true", help="read artifacts/phase1/eval_queue/results/*/*.capture")
+    parser.add_argument("--verify-results", action="store_true", help="CPU-check real captures; do not render")
+    parser.add_argument("--render-selected", action="store_true", help="render the fixed real success/failure cases")
+    parser.add_argument("--out-dir", default="artifacts/phase1/videos")
     args = parser.parse_args()
+    if args.verify_results:
+        report = verify_results()
+        json.dump({"ok": report["ok"], "problems": report["problems"], "traj_files": report["traj_files"]}, sys.stdout, ensure_ascii=False, indent=1)
+        sys.stdout.write("\n")
+        raise SystemExit(0 if report["ok"] else 1)
+    if args.render_selected:
+        report = render_selected(Path(args.out_dir), args.stride, args.video_fps)
+        json.dump({"videos": len(report["rendered"])}, sys.stdout)
+        sys.stdout.write("\n")
+        return
     capture_root = Path(args.capture_root) if args.capture_root else None
     if args.check or not args.render:
         report = check(capture_root)
         json.dump({"ok": report["ok"], "rendered": False, "wrote_video": False}, sys.stdout, ensure_ascii=False, indent=1)
         sys.stdout.write("\n")
         raise SystemExit(0 if report["ok"] else 1)
-    if capture_root is None or not args.clip or not args.out:
-        raise SystemExit("--render needs --capture-root, --clip and --out")
+    if (capture_root is None and not args.from_results) or not args.clip or not args.out:
+        raise SystemExit("--render needs --clip, --out, and either --capture-root or --from-results")
     clips = {row["motion_name"]: row for row in load_fixed_clips()}
     if args.clip not in clips:
         raise SystemExit(f"clip {args.clip} is not in the fixed 55")
-    result = render_side_by_side(clips[args.clip], args.episode, capture_root, Path(args.out), args.stride, args.video_fps)
+    records = None
+    if args.from_results:
+        indexes = {it: load_episode_index(it) for it in ITERS}
+        motion_id = int(clips[args.clip]["motion_id"])
+        records = {it: indexes[it][(motion_id, args.episode)] for it in ITERS}
+    result = render_side_by_side(
+        clips[args.clip],
+        args.episode,
+        capture_root,
+        Path(args.out),
+        args.stride,
+        args.video_fps,
+        from_results=args.from_results,
+        records=records,
+    )
     json.dump(result, sys.stdout, ensure_ascii=False, indent=1)
     sys.stdout.write("\n")
 

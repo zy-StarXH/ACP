@@ -1,0 +1,671 @@
+{
+ "cases": [
+  {
+   "slug": "descent_success",
+   "topic": "下台阶",
+   "motion_id": 45,
+   "episode": 4,
+   "frames": 100,
+   "terrain_id": 94,
+   "category": "motions/steps/descent",
+   "video": "artifacts/phase1/videos/descent_success_ep4.mp4",
+   "video_frames": 20,
+   "success": {
+    "1000": false,
+    "15000": true,
+    "30000": true
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "survive",
+    "30000": "survive"
+   },
+   "steps": {
+    "1000": 26,
+    "15000": 99,
+    "30000": 99
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 26,
+     "final_xy": 0.08447768539190292,
+     "max_xy": 0.08447768539190292,
+     "reasons": [
+      "base_pos_too_far"
+     ],
+     "start_err_m": 0.044101886451244354,
+     "ref_frame_last": 26,
+     "qpos_len": 27
+    },
+    "15000": {
+     "outcome": "survive",
+     "success": true,
+     "steps": 99,
+     "final_xy": 0.022163094952702522,
+     "max_xy": 0.13448981940746307,
+     "reasons": [],
+     "start_err_m": 0.044101886451244354,
+     "ref_frame_last": 98,
+     "qpos_len": 100
+    },
+    "30000": {
+     "outcome": "survive",
+     "success": true,
+     "steps": 99,
+     "final_xy": 0.10694009065628052,
+     "max_xy": 0.1867421716451645,
+     "reasons": [],
+     "start_err_m": 0.044101886451244354,
+     "ref_frame_last": 98,
+     "qpos_len": 100
+    }
+   }
+  },
+  {
+   "slug": "descent_fail",
+   "topic": "下台阶",
+   "motion_id": 45,
+   "episode": 0,
+   "frames": 100,
+   "terrain_id": 94,
+   "category": "motions/steps/descent",
+   "video": "artifacts/phase1/videos/descent_fail_ep0.mp4",
+   "video_frames": 20,
+   "success": {
+    "1000": false,
+    "15000": false,
+    "30000": false
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "early_terminated",
+    "30000": "early_terminated"
+   },
+   "steps": {
+    "1000": 27,
+    "15000": 35,
+    "30000": 98
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 27,
+     "final_xy": 0.3484977185726166,
+     "max_xy": 0.3484977185726166,
+     "reasons": [
+      "base_pos_too_far"
+     ],
+     "start_err_m": 0.032466717064380646,
+     "ref_frame_last": 27,
+     "qpos_len": 28
+    },
+    "15000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 35,
+     "final_xy": 0.23558904230594635,
+     "max_xy": 0.23558904230594635,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.032466717064380646,
+     "ref_frame_last": 35,
+     "qpos_len": 36
+    },
+    "30000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 98,
+     "final_xy": 0.060201458632946014,
+     "max_xy": 0.2571912705898285,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.032466717064380646,
+     "ref_frame_last": 98,
+     "qpos_len": 99
+    }
+   }
+  },
+  {
+   "slug": "crawl_success",
+   "topic": "匍匐",
+   "motion_id": 589,
+   "episode": 0,
+   "frames": 374,
+   "terrain_id": 715,
+   "category": "motions/low_clearance/crawling",
+   "video": "artifacts/phase1/videos/crawl_success_ep0.mp4",
+   "video_frames": 75,
+   "success": {
+    "1000": false,
+    "15000": true,
+    "30000": true
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "survive",
+    "30000": "survive"
+   },
+   "steps": {
+    "1000": 73,
+    "15000": 373,
+    "30000": 373
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 73,
+     "final_xy": 0.2293970286846161,
+     "max_xy": 0.2293970286846161,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.0442962646484376,
+     "ref_frame_last": 73,
+     "qpos_len": 74
+    },
+    "15000": {
+     "outcome": "survive",
+     "success": true,
+     "steps": 373,
+     "final_xy": 0.027565868571400642,
+     "max_xy": 0.16480736434459686,
+     "reasons": [],
+     "start_err_m": 0.04495954513549805,
+     "ref_frame_last": 372,
+     "qpos_len": 374
+    },
+    "30000": {
+     "outcome": "survive",
+     "success": true,
+     "steps": 373,
+     "final_xy": 0.11450988799333572,
+     "max_xy": 0.24408449232578278,
+     "reasons": [],
+     "start_err_m": 0.03458404541015615,
+     "ref_frame_last": 372,
+     "qpos_len": 374
+    }
+   }
+  },
+  {
+   "slug": "gap_success",
+   "topic": "窄沟",
+   "motion_id": 667,
+   "episode": 1,
+   "frames": 181,
+   "terrain_id": 875,
+   "category": "motions/precision_stepping/gaps",
+   "video": "artifacts/phase1/videos/gap_success_ep1.mp4",
+   "video_frames": 37,
+   "success": {
+    "1000": false,
+    "15000": true,
+    "30000": true
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "survive",
+    "30000": "survive"
+   },
+   "steps": {
+    "1000": 62,
+    "15000": 180,
+    "30000": 180
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 62,
+     "final_xy": 0.391842782497406,
+     "max_xy": 0.391842782497406,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.010891867961431972,
+     "ref_frame_last": 62,
+     "qpos_len": 63
+    },
+    "15000": {
+     "outcome": "survive",
+     "success": true,
+     "steps": 180,
+     "final_xy": 0.10540402680635452,
+     "max_xy": 0.11696584522724152,
+     "reasons": [],
+     "start_err_m": 0.03758990119138039,
+     "ref_frame_last": 179,
+     "qpos_len": 181
+    },
+    "30000": {
+     "outcome": "survive",
+     "success": true,
+     "steps": 180,
+     "final_xy": 0.017909593880176544,
+     "max_xy": 0.12150058895349503,
+     "reasons": [],
+     "start_err_m": 0.015322731647943028,
+     "ref_frame_last": 179,
+     "qpos_len": 181
+    }
+   }
+  },
+  {
+   "slug": "jump_fail",
+   "topic": "跳跃",
+   "motion_id": 829,
+   "episode": 0,
+   "frames": 155,
+   "terrain_id": 1043,
+   "category": "motions/jumping/onto_platform",
+   "video": "artifacts/phase1/videos/jump_fail_ep0.mp4",
+   "video_frames": 31,
+   "success": {
+    "1000": false,
+    "15000": false,
+    "30000": false
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "early_terminated",
+    "30000": "early_terminated"
+   },
+   "steps": {
+    "1000": 63,
+    "15000": 68,
+    "30000": 65
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 63,
+     "final_xy": 0.5145445466041565,
+     "max_xy": 0.5145445466041565,
+     "reasons": [
+      "base_xy_too_far"
+     ],
+     "start_err_m": 0.026057299924900735,
+     "ref_frame_last": 63,
+     "qpos_len": 64
+    },
+    "15000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 68,
+     "final_xy": 0.1170726865530014,
+     "max_xy": 0.194174125790596,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.024500903440525735,
+     "ref_frame_last": 68,
+     "qpos_len": 69
+    },
+    "30000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 65,
+     "final_xy": 0.13123363256454468,
+     "max_xy": 0.13123363256454468,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.03960710461240073,
+     "ref_frame_last": 65,
+     "qpos_len": 66
+    }
+   }
+  },
+  {
+   "slug": "obstacle_fail",
+   "topic": "障碍",
+   "motion_id": 845,
+   "episode": 0,
+   "frames": 215,
+   "terrain_id": 1059,
+   "category": "motions/obstacle_crossing/obstacles",
+   "video": "artifacts/phase1/videos/obstacle_fail_ep0.mp4",
+   "video_frames": 43,
+   "success": {
+    "1000": false,
+    "15000": false,
+    "30000": false
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "early_terminated",
+    "30000": "early_terminated"
+   },
+   "steps": {
+    "1000": 56,
+    "15000": 77,
+    "30000": 64
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 56,
+     "final_xy": 0.10879851132631302,
+     "max_xy": 0.12782827019691467,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 8.429574834187964e-06,
+     "ref_frame_last": 56,
+     "qpos_len": 57
+    },
+    "15000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 77,
+     "final_xy": 0.24323208630084991,
+     "max_xy": 0.24323208630084991,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.023201788949834188,
+     "ref_frame_last": 77,
+     "qpos_len": 78
+    },
+    "30000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 64,
+     "final_xy": 0.08640314638614655,
+     "max_xy": 0.16981500387191772,
+     "reasons": [
+      "contact_violation"
+     ],
+     "start_err_m": 0.04285854389845231,
+     "ref_frame_last": 64,
+     "qpos_len": 65
+    }
+   }
+  },
+  {
+   "slug": "stairs_fail",
+   "topic": "楼梯",
+   "motion_id": 249,
+   "episode": 0,
+   "frames": 621,
+   "terrain_id": 344,
+   "category": "motions/stairs",
+   "video": "artifacts/phase1/videos/stairs_fail_ep0.mp4",
+   "video_frames": 125,
+   "success": {
+    "1000": false,
+    "15000": false,
+    "30000": false
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "early_terminated",
+    "30000": "early_terminated"
+   },
+   "steps": {
+    "1000": 49,
+    "15000": 219,
+    "30000": 147
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 49,
+     "final_xy": 0.5108262300491333,
+     "max_xy": 0.5108262300491333,
+     "reasons": [
+      "base_xy_too_far"
+     ],
+     "start_err_m": 0.023322105407714844,
+     "ref_frame_last": 49,
+     "qpos_len": 50
+    },
+    "15000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 219,
+     "final_xy": 0.3109237849712372,
+     "max_xy": 0.3109237849712372,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.023322105407714844,
+     "ref_frame_last": 219,
+     "qpos_len": 220
+    },
+    "30000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 147,
+     "final_xy": 0.5049452185630798,
+     "max_xy": 0.5049452185630798,
+     "reasons": [
+      "base_xy_too_far"
+     ],
+     "start_err_m": 0.023322105407714844,
+     "ref_frame_last": 147,
+     "qpos_len": 148
+    }
+   }
+  },
+  {
+   "slug": "walk_fail",
+   "topic": "行走",
+   "motion_id": 567,
+   "episode": 0,
+   "frames": 601,
+   "terrain_id": 332,
+   "category": "motions/walking_running",
+   "video": "artifacts/phase1/videos/walk_fail_ep0.mp4",
+   "video_frames": 121,
+   "success": {
+    "1000": false,
+    "15000": false,
+    "30000": false
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "early_terminated",
+    "30000": "early_terminated"
+   },
+   "steps": {
+    "1000": 33,
+    "15000": 51,
+    "30000": 50
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 33,
+     "final_xy": 0.5218696594238281,
+     "max_xy": 0.5218696594238281,
+     "reasons": [
+      "base_xy_too_far"
+     ],
+     "start_err_m": 0.04028058052062988,
+     "ref_frame_last": 33,
+     "qpos_len": 34
+    },
+    "15000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 51,
+     "final_xy": 0.5046138167381287,
+     "max_xy": 0.5046138167381287,
+     "reasons": [
+      "base_xy_too_far"
+     ],
+     "start_err_m": 0.018706798553466797,
+     "ref_frame_last": 51,
+     "qpos_len": 52
+    },
+    "30000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 50,
+     "final_xy": 0.504949152469635,
+     "max_xy": 0.504949152469635,
+     "reasons": [
+      "base_xy_too_far"
+     ],
+     "start_err_m": 0.007964611053466797,
+     "ref_frame_last": 50,
+     "qpos_len": 51
+    }
+   }
+  },
+  {
+   "slug": "climb_fail",
+   "topic": "攀爬",
+   "motion_id": 335,
+   "episode": 0,
+   "frames": 605,
+   "terrain_id": 454,
+   "category": "motions/climbing",
+   "video": "artifacts/phase1/videos/climb_fail_ep0.mp4",
+   "video_frames": 121,
+   "success": {
+    "1000": false,
+    "15000": false,
+    "30000": false
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "early_terminated",
+    "30000": "early_terminated"
+   },
+   "steps": {
+    "1000": 56,
+    "15000": 143,
+    "30000": 201
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 56,
+     "final_xy": 0.5066618919372559,
+     "max_xy": 0.5066618919372559,
+     "reasons": [
+      "base_xy_too_far"
+     ],
+     "start_err_m": 0.015657158568501472,
+     "ref_frame_last": 56,
+     "qpos_len": 57
+    },
+    "15000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 143,
+     "final_xy": 0.21529844403266907,
+     "max_xy": 0.26812776923179626,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.015657158568501472,
+     "ref_frame_last": 143,
+     "qpos_len": 144
+    },
+    "30000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 201,
+     "final_xy": 0.0670100525021553,
+     "max_xy": 0.21570535004138947,
+     "reasons": [
+      "base_pos_too_far"
+     ],
+     "start_err_m": 0.015657158568501472,
+     "ref_frame_last": 201,
+     "qpos_len": 202
+    }
+   }
+  },
+  {
+   "slug": "getup_fail",
+   "topic": "起身",
+   "motion_id": 209,
+   "episode": 0,
+   "frames": 414,
+   "terrain_id": 307,
+   "category": "motions/ground_recovery",
+   "video": "artifacts/phase1/videos/getup_fail_ep0.mp4",
+   "video_frames": 83,
+   "success": {
+    "1000": false,
+    "15000": false,
+    "30000": false
+   },
+   "outcomes": {
+    "1000": "early_terminated",
+    "15000": "early_terminated",
+    "30000": "early_terminated"
+   },
+   "steps": {
+    "1000": 44,
+    "15000": 199,
+    "30000": 122
+   },
+   "iters": {
+    "1000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 44,
+     "final_xy": 0.529365599155426,
+     "max_xy": 0.529365599155426,
+     "reasons": [
+      "base_xy_too_far"
+     ],
+     "start_err_m": 0.026748180389404297,
+     "ref_frame_last": 44,
+     "qpos_len": 45
+    },
+    "15000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 199,
+     "final_xy": 0.07431896030902863,
+     "max_xy": 0.14404314756393433,
+     "reasons": [
+      "foot_pos_too_far"
+     ],
+     "start_err_m": 0.026748180389404297,
+     "ref_frame_last": 199,
+     "qpos_len": 200
+    },
+    "30000": {
+     "outcome": "early_terminated",
+     "success": false,
+     "steps": 122,
+     "final_xy": 0.08653577417135239,
+     "max_xy": 0.17134562134742737,
+     "reasons": [
+      "base_pos_too_far"
+     ],
+     "start_err_m": 0.026748180389404297,
+     "ref_frame_last": 122,
+     "qpos_len": 123
+    }
+   }
+  }
+ ],
+ "panels": [
+  "Reference",
+  "1000",
+  "15000",
+  "30000"
+ ],
+ "stride": 5,
+ "video_fps": 10,
+ "source_fps": 50
+}

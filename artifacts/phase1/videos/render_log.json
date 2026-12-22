@@ -1,0 +1,452 @@
+[
+ {
+  "video": "artifacts/phase1/videos/descent_success_ep4.mp4",
+  "frames": 20,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "box_down__zc2_s1_000398",
+  "episode": 4,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/descent_success_ep4_k0.png",
+   "artifacts/phase1/videos/keyframes/descent_success_ep4_k1.png",
+   "artifacts/phase1/videos/keyframes/descent_success_ep4_k2.png",
+   "artifacts/phase1/videos/keyframes/descent_success_ep4_k3.png",
+   "artifacts/phase1/videos/keyframes/descent_success_ep4_k4.png",
+   "artifacts/phase1/videos/keyframes/descent_success_ep4_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "survive",
+   "30000": "survive"
+  },
+  "success": {
+   "1000": false,
+   "15000": true,
+   "30000": true
+  },
+  "steps": {
+   "1000": 26,
+   "15000": 99,
+   "30000": 99
+  },
+  "slug": "descent_success",
+  "topic": "下台阶",
+  "role": "success",
+  "category": "motions/steps/descent",
+  "terrain_id": 94,
+  "group": "下台阶"
+ },
+ {
+  "video": "artifacts/phase1/videos/descent_fail_ep0.mp4",
+  "frames": 20,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "box_down__zc2_s1_000398",
+  "episode": 0,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/descent_fail_ep0_k0.png",
+   "artifacts/phase1/videos/keyframes/descent_fail_ep0_k1.png",
+   "artifacts/phase1/videos/keyframes/descent_fail_ep0_k2.png",
+   "artifacts/phase1/videos/keyframes/descent_fail_ep0_k3.png",
+   "artifacts/phase1/videos/keyframes/descent_fail_ep0_k4.png",
+   "artifacts/phase1/videos/keyframes/descent_fail_ep0_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "early_terminated",
+   "30000": "early_terminated"
+  },
+  "success": {
+   "1000": false,
+   "15000": false,
+   "30000": false
+  },
+  "steps": {
+   "1000": 27,
+   "15000": 35,
+   "30000": 98
+  },
+  "slug": "descent_fail",
+  "topic": "下台阶",
+  "role": "failure",
+  "category": "motions/steps/descent",
+  "terrain_id": 94,
+  "group": "下台阶"
+ },
+ {
+  "video": "artifacts/phase1/videos/crawl_success_ep0.mp4",
+  "frames": 75,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "sideways_03",
+  "episode": 0,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/crawl_success_ep0_k0.png",
+   "artifacts/phase1/videos/keyframes/crawl_success_ep0_k1.png",
+   "artifacts/phase1/videos/keyframes/crawl_success_ep0_k2.png",
+   "artifacts/phase1/videos/keyframes/crawl_success_ep0_k3.png",
+   "artifacts/phase1/videos/keyframes/crawl_success_ep0_k4.png",
+   "artifacts/phase1/videos/keyframes/crawl_success_ep0_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "survive",
+   "30000": "survive"
+  },
+  "success": {
+   "1000": false,
+   "15000": true,
+   "30000": true
+  },
+  "steps": {
+   "1000": 73,
+   "15000": 373,
+   "30000": 373
+  },
+  "slug": "crawl_success",
+  "topic": "匍匐",
+  "role": "success",
+  "category": "motions/low_clearance/crawling",
+  "terrain_id": 715,
+  "group": "侧向匍匐"
+ },
+ {
+  "video": "artifacts/phase1/videos/gap_success_ep1.mp4",
+  "frames": 37,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "gap_single_38",
+  "episode": 1,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/gap_success_ep1_k0.png",
+   "artifacts/phase1/videos/keyframes/gap_success_ep1_k1.png",
+   "artifacts/phase1/videos/keyframes/gap_success_ep1_k2.png",
+   "artifacts/phase1/videos/keyframes/gap_success_ep1_k3.png",
+   "artifacts/phase1/videos/keyframes/gap_success_ep1_k4.png",
+   "artifacts/phase1/videos/keyframes/gap_success_ep1_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "survive",
+   "30000": "survive"
+  },
+  "success": {
+   "1000": false,
+   "15000": true,
+   "30000": true
+  },
+  "steps": {
+   "1000": 62,
+   "15000": 180,
+   "30000": 180
+  },
+  "slug": "gap_success",
+  "topic": "窄沟",
+  "role": "success",
+  "category": "motions/precision_stepping/gaps",
+  "terrain_id": 875,
+  "group": "AME2 · 单窄沟"
+ },
+ {
+  "video": "artifacts/phase1/videos/jump_fail_ep0.mp4",
+  "frames": 31,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "jump_on_50cm_R_002__A416",
+  "episode": 0,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/jump_fail_ep0_k0.png",
+   "artifacts/phase1/videos/keyframes/jump_fail_ep0_k1.png",
+   "artifacts/phase1/videos/keyframes/jump_fail_ep0_k2.png",
+   "artifacts/phase1/videos/keyframes/jump_fail_ep0_k3.png",
+   "artifacts/phase1/videos/keyframes/jump_fail_ep0_k4.png",
+   "artifacts/phase1/videos/keyframes/jump_fail_ep0_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "early_terminated",
+   "30000": "early_terminated"
+  },
+  "success": {
+   "1000": false,
+   "15000": false,
+   "30000": false
+  },
+  "steps": {
+   "1000": 63,
+   "15000": 68,
+   "30000": 65
+  },
+  "slug": "jump_fail",
+  "topic": "跳跃",
+  "role": "failure",
+  "category": "motions/jumping/onto_platform",
+  "terrain_id": 1043,
+  "group": "BONES-SEED · 低箱·单步起跳上箱"
+ },
+ {
+  "video": "artifacts/phase1/videos/obstacle_fail_ep0.mp4",
+  "frames": 43,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "neutral_avoid_obstacle_bend_down_jog_ff_180_R_001__A542",
+  "episode": 0,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/obstacle_fail_ep0_k0.png",
+   "artifacts/phase1/videos/keyframes/obstacle_fail_ep0_k1.png",
+   "artifacts/phase1/videos/keyframes/obstacle_fail_ep0_k2.png",
+   "artifacts/phase1/videos/keyframes/obstacle_fail_ep0_k3.png",
+   "artifacts/phase1/videos/keyframes/obstacle_fail_ep0_k4.png",
+   "artifacts/phase1/videos/keyframes/obstacle_fail_ep0_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "early_terminated",
+   "30000": "early_terminated"
+  },
+  "success": {
+   "1000": false,
+   "15000": false,
+   "30000": false
+  },
+  "steps": {
+   "1000": 56,
+   "15000": 77,
+   "30000": 64
+  },
+  "slug": "obstacle_fail",
+  "topic": "障碍",
+  "role": "failure",
+  "category": "motions/obstacle_crossing/obstacles",
+  "terrain_id": 1059,
+  "group": "BONES-SEED · 跑动俯身过低障"
+ },
+ {
+  "video": "artifacts/phase1/videos/stairs_fail_ep0.mp4",
+  "frames": 125,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "BEI_Going_Up_Stairs_Steps_00002",
+  "episode": 0,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/stairs_fail_ep0_k0.png",
+   "artifacts/phase1/videos/keyframes/stairs_fail_ep0_k1.png",
+   "artifacts/phase1/videos/keyframes/stairs_fail_ep0_k2.png",
+   "artifacts/phase1/videos/keyframes/stairs_fail_ep0_k3.png",
+   "artifacts/phase1/videos/keyframes/stairs_fail_ep0_k4.png",
+   "artifacts/phase1/videos/keyframes/stairs_fail_ep0_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "early_terminated",
+   "30000": "early_terminated"
+  },
+  "success": {
+   "1000": false,
+   "15000": false,
+   "30000": false
+  },
+  "steps": {
+   "1000": 49,
+   "15000": 219,
+   "30000": 147
+  },
+  "slug": "stairs_fail",
+  "topic": "楼梯",
+  "role": "failure",
+  "category": "motions/stairs",
+  "terrain_id": 344,
+  "group": "楼梯"
+ },
+ {
+  "video": "artifacts/phase1/videos/walk_fail_ep0.mp4",
+  "frames": 121,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "paired_stones__BG-Normal-Walking-00435_m06",
+  "episode": 0,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/walk_fail_ep0_k0.png",
+   "artifacts/phase1/videos/keyframes/walk_fail_ep0_k1.png",
+   "artifacts/phase1/videos/keyframes/walk_fail_ep0_k2.png",
+   "artifacts/phase1/videos/keyframes/walk_fail_ep0_k3.png",
+   "artifacts/phase1/videos/keyframes/walk_fail_ep0_k4.png",
+   "artifacts/phase1/videos/keyframes/walk_fail_ep0_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "early_terminated",
+   "30000": "early_terminated"
+  },
+  "success": {
+   "1000": false,
+   "15000": false,
+   "30000": false
+  },
+  "steps": {
+   "1000": 33,
+   "15000": 51,
+   "30000": 50
+  },
+  "slug": "walk_fail",
+  "topic": "行走",
+  "role": "failure",
+  "category": "motions/walking_running",
+  "terrain_id": 332,
+  "group": "行走与跑步"
+ },
+ {
+  "video": "artifacts/phase1/videos/climb_fail_ep0.mp4",
+  "frames": 121,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "run_left_45_1.0s_step0s",
+  "episode": 0,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/climb_fail_ep0_k0.png",
+   "artifacts/phase1/videos/keyframes/climb_fail_ep0_k1.png",
+   "artifacts/phase1/videos/keyframes/climb_fail_ep0_k2.png",
+   "artifacts/phase1/videos/keyframes/climb_fail_ep0_k3.png",
+   "artifacts/phase1/videos/keyframes/climb_fail_ep0_k4.png",
+   "artifacts/phase1/videos/keyframes/climb_fail_ep0_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "early_terminated",
+   "30000": "early_terminated"
+  },
+  "success": {
+   "1000": false,
+   "15000": false,
+   "30000": false
+  },
+  "steps": {
+   "1000": 56,
+   "15000": 143,
+   "30000": 201
+  },
+  "slug": "climb_fail",
+  "topic": "攀爬",
+  "role": "failure",
+  "category": "motions/climbing",
+  "terrain_id": 454,
+  "group": "攀爬"
+ },
+ {
+  "video": "artifacts/phase1/videos/getup_fail_ep0.mp4",
+  "frames": 83,
+  "stride": 5,
+  "video_fps": 10,
+  "source_fps": 50,
+  "clip": "flat_parkour__EEI_Kip_Up_00019",
+  "episode": 0,
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "keyframes": [
+   "artifacts/phase1/videos/keyframes/getup_fail_ep0_k0.png",
+   "artifacts/phase1/videos/keyframes/getup_fail_ep0_k1.png",
+   "artifacts/phase1/videos/keyframes/getup_fail_ep0_k2.png",
+   "artifacts/phase1/videos/keyframes/getup_fail_ep0_k3.png",
+   "artifacts/phase1/videos/keyframes/getup_fail_ep0_k4.png",
+   "artifacts/phase1/videos/keyframes/getup_fail_ep0_strip.png"
+  ],
+  "from_results": true,
+  "outcomes": {
+   "1000": "early_terminated",
+   "15000": "early_terminated",
+   "30000": "early_terminated"
+  },
+  "success": {
+   "1000": false,
+   "15000": false,
+   "30000": false
+  },
+  "steps": {
+   "1000": 44,
+   "15000": 199,
+   "30000": 122
+  },
+  "slug": "getup_fail",
+  "topic": "起身",
+  "role": "failure",
+  "category": "motions/ground_recovery",
+  "terrain_id": 307,
+  "group": "起身与恢复"
+ }
+]

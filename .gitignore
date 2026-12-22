@@ -15,3 +15,5 @@ __pycache__/
 *.pyc
 
 /MUJOCO_LOG.TXT
+
+/reports/*.zip
