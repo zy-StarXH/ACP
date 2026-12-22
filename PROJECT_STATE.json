@@ -40,11 +40,11 @@
     "25000轮权重、更新次数、图表和预算核验",
     "评估队列CPU自检及执行条件复核",
     "逐回合采集和视频脚本 CPU 核验",
-    "30000 轮训练正常退出，30组配套文件齐全，最终优化器计数及有限性通过"
+    "30000 轮训练正常退出，30组配套文件齐全，最终优化器计数及有限性通过",
+    "30000轮曲线与CSV逐点核验及打包"
   ],
   "running_tasks": [
-    "启动串行评估",
-    "最终曲线核验"
+    "B 串行评估准备与执行"
   ],
   "pending_tasks": [
     "固定与全量评估",
@@ -278,7 +278,9 @@
       "taskId": "task_d7ea1f435149",
       "task": "最终训练曲线",
       "spec": "configs/p1curves_final.md",
-      "status": "in_progress"
+      "status": "succeeded",
+      "result": "五张曲线及十项指标、235个真实奖励点核验通过",
+      "report": "artifacts/phase1/curves/30000/manifest.json"
     }
   ],
   "pause_reason": null,
@@ -405,12 +407,14 @@
     "artifacts/phase1/eval_queue/plan.json",
     "artifacts/phase1/video_plan/README.md",
     "artifacts/phase1/train/audit_30000.json",
-    "artifacts/phase1/train/reward_learn_end.json"
+    "artifacts/phase1/train/reward_learn_end.json",
+    "artifacts/phase1/curves/30000/manifest.json",
+    "artifacts/phase1/curves/H0_30000.zip"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "原 B 独占GPU串行评估，C 以CPU生成最终曲线。",
-  "updated_at": "2026-12-22T12:21:43.645044+08:00",
+  "next_action": "核验原B队列启动记录及首组采集，等待评估结果。",
+  "updated_at": "2026-12-22T12:23:38.245153+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",

@@ -85,3 +85,5 @@ B 队列 CPU 预检通过，训练退出前不运行。C 使用同模型 Cursor 
 C ctx_d5ead17074f6 采集与视频准备完成。A 已复核 CPU 编译和队列路由。训练退出并验收后由原 B 串行执行 P1CAPTURE=1 P1CAPTURE_TRAJ=1 python -u scripts/p1robust_queue.py --execute，不设置共享 P1CAPTURE_DIR。首组核验 manifest、逐动作结果和轨迹，C 后续按独立目录映射渲染。未启动评估。
 
 2026-12-22 12:20:25 训练正常结束，最终双文件哈希、更新数与30组文件核验通过。禁止重启训练。原 B ctx_a3e8b5b22ad9 串行评估及被动采集，原 C ctx_dc9ead6968be CPU 最终曲线。恢复先查队列进程和结果，禁止重复启动。收尾奖励用 reward_learn_end.json，仅累计口径。
+
+最终曲线和 H0_30000.zip 已复核。真实奖励曲线末点 29900，退出后显存 139 MiB 不纳入训练统计。B 预检已通过，等待原队列通知。

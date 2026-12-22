@@ -1,0 +1,125 @@
+{
+ "until": 30000,
+ "experiment": "experiments/phase1/H0_S1_HeightMap_Seed42",
+ "events": {
+  "event_dirs": [
+   "experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic"
+  ],
+  "points_after_until": {
+   "wm_loss": 0,
+   "wm_err_8step": 0,
+   "wm_contact_bce": 0,
+   "policy_loss": 0,
+   "critic_value_loss": 0,
+   "imagination_reward": 0,
+   "episode_length": 0,
+   "terminated_fraction": 0,
+   "it_per_s": 0,
+   "max_mem_gb": 0
+  }
+ },
+ "monitor": "artifacts/phase1/train/monitor.jsonl",
+ "monitor_bad_lines": 0,
+ "reward_info": {
+  "monitor_reward_rows": 235,
+  "reward_file": null,
+  "deduped": 235,
+  "collapsed": 0,
+  "conflicts": []
+ },
+ "gpu_info": {
+  "rows": 238,
+  "kept": 238,
+  "deduped": 237,
+  "collapsed_or_unlabeled": 1,
+  "env_steps_per_iter": 10240,
+  "env_steps_per_iter_values": [
+   10240
+  ],
+  "wm_only_iters": 500
+ },
+ "tb_rows": 3000,
+ "tb_steps": {
+  "first": 10,
+  "last": 30000,
+  "count": 3000
+ },
+ "counts": {
+  "wm_loss": 3000,
+  "wm_err_8step": 3000,
+  "wm_contact_bce": 3000,
+  "policy_loss": 2950,
+  "critic_value_loss": 2950,
+  "imagination_reward": 2950,
+  "episode_length": 3000,
+  "terminated_fraction": 3000,
+  "it_per_s": 3000,
+  "max_mem_gb": 3000
+ },
+ "endpoints": {
+  "wm_loss": 0.04660492762923241,
+  "wm_err_8step": 0.056133124977350235,
+  "wm_contact_bce": 1.1519765853881836,
+  "policy_loss": -16.020145416259766,
+  "critic_value_loss": 0.7944139242172241,
+  "imagination_reward": 9.088934898376465,
+  "episode_length": 83.88461303710938,
+  "terminated_fraction": 0.7158730030059814,
+  "it_per_s": 0.4307897388935089,
+  "max_mem_gb": 7.373027801513672
+ },
+ "policy_absent_before_first": 510,
+ "images": [
+  {
+   "file": "wm.png",
+   "shape": [
+    1036,
+    1148,
+    4
+   ],
+   "std": 0.12298465520143509,
+   "ok": true
+  },
+  {
+   "file": "reward.png",
+   "shape": [
+    532,
+    1288,
+    4
+   ],
+   "std": 0.13944384455680847,
+   "ok": true
+  },
+  {
+   "file": "actor_critic.png",
+   "shape": [
+    532,
+    1288,
+    4
+   ],
+   "std": 0.17275166511535645,
+   "ok": true
+  },
+  {
+   "file": "episode.png",
+   "shape": [
+    532,
+    1288,
+    4
+   ],
+   "std": 0.20879670977592468,
+   "ok": true
+  },
+  {
+   "file": "gpu_speed.png",
+   "shape": [
+    532,
+    1288,
+    4
+   ],
+   "std": 0.1497916728258133,
+   "ok": true
+  }
+ ],
+ "sampling": "TensorBoard points keep their logged steps. No step was interpolated. Monitor rows are keyed by log_it or last_it and the last copy is kept."
+}

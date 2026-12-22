@@ -261,3 +261,18 @@ CPU 检查已通过。串行评估将使用 `P1CAPTURE=1 P1CAPTURE_TRAJ=1 python
 第 30000 轮世界模型损失 0.04660，八步误差 0.05613，接触 BCE 1.1520，想象奖励 9.089。平均回合 83.88 步，训练中的提前终止比例 71.59%。与第 20000 轮相比，八步误差从 0.0578 降至 0.0561，回合长度只增加约 1.2 步。需要用同一批动作的独立评估判断是否改善了控制。
 
 [实际仿真奖励收尾记录](../artifacts/phase1/train/reward_learn_end.json)累计每步均值 0.173975，全部有限。收尾钩子的 log_it=30001 对应 runner_it_0based=30000，新增窗口步数为零，没有额外训练或独立奖励样本。含性能测试累计约 20.15 GPU 小时，余约 15.85 小时。
+
+### 最终训练曲线
+
+[下载五张图与原始 CSV](../artifacts/phase1/curves/H0_30000.zip)。运行 `python scripts/p1curves.py --until 30000` 生成，使用 `python scripts/p1verify_curves.py 30000` 核对 TensorBoard 十项指标、监控记录、图片和压缩包。
+
+![世界模型损失与预测误差](../artifacts/phase1/curves/30000/wm.png)
+![真实仿真与想象奖励](../artifacts/phase1/curves/30000/reward.png)
+
+真实仿真奖励曲线共 235 个采样点，末点为第 29900 轮，累计均值 0.173944。想象奖励记录至第 30000 轮。两者统计方式不同，不能直接比较数值大小。
+
+![策略和价值网络训练](../artifacts/phase1/curves/30000/actor_critic.png)
+![训练回合长度与终止比例](../artifacts/phase1/curves/30000/episode.png)
+![显存占用与速度](../artifacts/phase1/curves/30000/gpu_speed.png)
+
+第 1000 轮起至退出前的 227 个监控样本中，整卡显存中位数和采样峰值均为 21332 MiB，约占 86.8%，GPU 平均利用率 89.9%。图末的 139 MiB 采于退出后 14 秒，已排除在上述统计外。监控每五分钟采样，可能漏掉瞬时峰值。
