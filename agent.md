@@ -87,3 +87,5 @@ C ctx_d5ead17074f6 采集与视频准备完成。A 已复核 CPU 编译和队列
 2026-12-22 12:20:25 训练正常结束，最终双文件哈希、更新数与30组文件核验通过。禁止重启训练。原 B ctx_a3e8b5b22ad9 串行评估及被动采集，原 C ctx_dc9ead6968be CPU 最终曲线。恢复先查队列进程和结果，禁止重复启动。收尾奖励用 reward_learn_end.json，仅累计口径。
 
 最终曲线和 H0_30000.zip 已复核。真实奖励曲线末点 29900，退出后显存 139 MiB 不纳入训练统计。B 预检已通过，等待原队列通知。
+
+12:26:35 原 B 后台启动 8 组串行 robust 队列 PID 196626。首组子进程 196630，seed 42、model_1000.pt、轨迹开关与无损缓存已核实。恢复先读 artifacts/phase1/eval_queue/queue_state.json、queue_run.log 及当前组 eval.log，不重复启动。

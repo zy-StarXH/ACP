@@ -44,7 +44,7 @@
     "30000轮曲线与CSV逐点核验及打包"
   ],
   "running_tasks": [
-    "B 串行评估准备与执行"
+    "B 串行 robust 评估与被动采集，已启动 01_fixed_1000"
   ],
   "pending_tasks": [
     "固定与全量评估",
@@ -266,7 +266,9 @@
       "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
       "status": "in_progress",
       "spec": "configs/p1eval_run.md",
-      "task": "执行串行评估与采集"
+      "task": "执行串行评估与采集",
+      "queue_pid": 196626,
+      "launch": "artifacts/phase1/eval_queue/run_launch_meta.json"
     },
     {
       "role": "C",
@@ -409,12 +411,20 @@
     "artifacts/phase1/train/audit_30000.json",
     "artifacts/phase1/train/reward_learn_end.json",
     "artifacts/phase1/curves/30000/manifest.json",
-    "artifacts/phase1/curves/H0_30000.zip"
+    "artifacts/phase1/curves/H0_30000.zip",
+    "artifacts/phase1/eval_queue/run_launch_meta.json"
   ],
-  "active_processes": [],
+  "active_processes": [
+    {
+      "pid": 196626,
+      "role": "robust_queue",
+      "state": "artifacts/phase1/eval_queue/queue_state.json",
+      "log": "artifacts/phase1/eval_queue/queue_run.log"
+    }
+  ],
   "status": "RUNNING",
-  "next_action": "核验原B队列启动记录及首组采集，等待评估结果。",
-  "updated_at": "2026-12-22T12:23:38.245153+08:00",
+  "next_action": "等待首组结果，核对440回合、逐动作评分和轨迹完整性，禁止重复启动。",
+  "updated_at": "2026-12-22T12:28:02.824195+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -432,5 +442,6 @@
   "training_start": "2026-12-21T16:40:09+08:00",
   "training_log": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
   "last_verified_checkpoint": 30000,
-  "training_end": "2026-12-22T12:20:25+08:00"
+  "training_end": "2026-12-22T12:20:25+08:00",
+  "evaluation_start": "2026-12-22T12:26:35+08:00"
 }

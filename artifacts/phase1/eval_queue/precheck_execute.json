@@ -1,15 +1,10 @@
 {
   "mode": "check-execute-preconditions",
-  "ts": "2026-12-22T09:24:54+08:00",
-  "ready_for_execute": false,
-  "blocking_reasons": [
-    "training still running (meta_pid=130622, alive=True, procs=1)",
-    "training normal-exit evidence incomplete: exitcode=None, exitcode_file=False, last_it=25490, passive_final_status=None, passive_final_it=None",
-    "final paired weights model_30000.pt + acp_state_30000.pt incomplete/missing",
-    "paired checkpoints incomplete/missing (model+acp_state+params): ['30000']"
-  ],
+  "ts": "2026-12-22T12:24:40+08:00",
+  "ready_for_execute": true,
+  "blocking_reasons": [],
   "readiness": {
-    "checked_at": "2026-12-22T09:24:54+08:00",
+    "checked_at": "2026-12-22T12:24:40+08:00",
     "execute_mode": false,
     "project_state": {
       "ok": true,
@@ -17,40 +12,46 @@
       "pause_reason": null,
       "paused": false,
       "allows_running": true,
-      "updated_at": "2026-12-22T09:07:16.725540+08:00",
+      "updated_at": "2026-12-22T12:23:38.245153+08:00",
       "gpu_budget_seconds": 129600,
-      "gpu_used_seconds_estimate": 60955,
+      "gpu_used_seconds_estimate": 72545,
       "experiment": "H0_S1_HeightMap_Seed42",
       "state_path": "/root/gpufree-data/ACP/PROJECT_STATE.json"
     },
     "processes": {
-      "training_procs": [
-        {
-          "pid": 130622,
-          "cmdline": "/root/gpufree-data/ACP/.conda/acp/bin/python -u -m instinct_mj.scripts.acp.train_on_dataset Instinct-ACP-Track-G1-v1 --num-envs 2048 --device cuda:0 --agent.seed 42 --agent.max-iterations 30000 --agent.wm-only-iters 500 --agent.save-interval 1000 --agent.log-interval 10"
-        }
-      ],
+      "training_procs": [],
       "eval_procs": [],
       "p1robust_queue_other_procs": [],
       "meta_pid": 130622,
-      "meta_pid_alive": true,
+      "meta_pid_alive": false,
       "gpu_compute_apps": null
     },
     "train_log": {
       "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
       "exists": true,
-      "size_bytes": 986564387,
-      "last_it": 25490,
-      "last_it_line": "it 25490 | 16.689 h | wm 0.0476 e8 0.0566 bce 1.1846 | pi -15.575 v 0.7935 imag_r 9.011 surv 0.747 | ep_len 80.9 term 0.74 eta 0.00/0.00 pen 0.439/0.0722 | 0.42 it/s mem 7.4G"
+      "size_bytes": 1147216464,
+      "last_it": 30000,
+      "last_it_line": "it 30000 | 19.617 h | wm 0.0466 e8 0.0561 bce 1.1520 | pi -16.020 v 0.7944 imag_r 9.089 surv 0.750 | ep_len 83.9 term 0.72 eta 0.00/0.00 pen 0.434/0.0786 | 0.43 it/s mem 7.4G"
     },
     "train_exit": {
-      "exitcode": null,
+      "exitcode": 0,
       "exitcode_file": "/root/gpufree-data/ACP/artifacts/phase1/train/train.exitcode",
-      "exitcode_file_present": false,
-      "meta_exitcode": null,
-      "passive_final": null,
-      "normal_exit_ok": false,
-      "final_it": 25490
+      "exitcode_file_present": true,
+      "meta_exitcode": 0,
+      "passive_final": {
+        "tag": "H0_S1_HeightMap_Seed42",
+        "pid": 130622,
+        "ts": 1797913213.2880576,
+        "status": "completed",
+        "error": null,
+        "learn_wall_s": 70672.87062256038,
+        "final_it": 30000,
+        "wm_calls": 300000,
+        "policy_calls": 29500,
+        "collect_calls": 30001
+      },
+      "normal_exit_ok": true,
+      "final_it": 30000
     },
     "checkpoints": {
       "run_dir": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic",
@@ -165,24 +166,26 @@
         "30000": {
           "model": {
             "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
-            "exists": false,
-            "size_bytes": 0,
-            "nonzero": false
+            "exists": true,
+            "size_bytes": 5634532,
+            "mtime_iso": "2026-12-22T12:20:13+08:00",
+            "nonzero": true
           },
           "acp_state": {
             "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_30000.pt",
-            "exists": false,
-            "size_bytes": 0,
-            "nonzero": false
+            "exists": true,
+            "size_bytes": 81314057,
+            "mtime_iso": "2026-12-22T12:20:13+08:00",
+            "nonzero": true
           },
-          "pair_complete": false
+          "pair_complete": true
         }
       },
-      "all_pairs_complete": false,
-      "final_30000_pair_complete": false
+      "all_pairs_complete": true,
+      "final_30000_pair_complete": true
     },
-    "final_weights_complete": false,
-    "selected_checkpoints_complete": false,
+    "final_weights_complete": true,
+    "selected_checkpoints_complete": true,
     "outputs": {
       "01_fixed_1000": {
         "state": "absent"
@@ -218,17 +221,12 @@
     },
     "lock_path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/queue.lock",
     "disk": {
-      "free_gib": 33.54,
+      "free_gib": 32.98,
       "ok": true,
       "root": "/root/gpufree-data/ACP"
     },
-    "ready_for_execute": false,
-    "blocking_reasons": [
-      "training still running (meta_pid=130622, alive=True, procs=1)",
-      "training normal-exit evidence incomplete: exitcode=None, exitcode_file=False, last_it=25490, passive_final_status=None, passive_final_it=None",
-      "final paired weights model_30000.pt + acp_state_30000.pt incomplete/missing",
-      "paired checkpoints incomplete/missing (model+acp_state+params): ['30000']"
-    ],
+    "ready_for_execute": true,
+    "blocking_reasons": [],
     "note": "Dry-run preflight does not acquire the queue lock and never launches evaluation/GPU work. Execute re-checks all conditions and additionally requires an exclusive flock and no GPU compute process."
   },
   "estimate": {
@@ -312,9 +310,9 @@
     ],
     "budget_snapshot": {
       "gpu_budget_h": 36.0,
-      "gpu_used_seconds_estimate_at_dry_run": 60955.0,
-      "gpu_used_h_at_dry_run": 16.932,
-      "gpu_remaining_h_at_dry_run": 19.068,
+      "gpu_used_seconds_estimate_at_dry_run": 72545.0,
+      "gpu_used_h_at_dry_run": 20.151,
+      "gpu_remaining_h_at_dry_run": 15.849,
       "note": "snapshot from PROJECT_STATE.json at dry-run time; training still consumes budget until exit"
     },
     "video_time_note": "Even the conservative 150 ms/step upper bound for all 8 evals plus ~3.4 h training remaining at dry-run is well within the 36 GPU-hour budget snapshot; A can use the table to reserve video/analysis time."
