@@ -1,0 +1,1 @@
+原 C 在 /root/gpufree-data/ACP 加载 scripts/setup_project_env.sh，读状态，CUDA_VISIBLE_DEVICES='' 仅CPU执行 python scripts/p1curves.py --until 30000，核对最终曲线及CSV。learn_end 原件已保存 artifacts/phase1/train/reward_learn_end.json，log_it=30001 是收尾标签，非额外训练，不改写原始数据，不强行插点，说明曲线实际末点。禁止GPU、评估、修改共享状态、提交。结束即 worker_done。

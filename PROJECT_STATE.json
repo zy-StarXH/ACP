@@ -39,14 +39,14 @@
     "两万轮图表、CSV与监控哈希核验",
     "25000轮权重、更新次数、图表和预算核验",
     "评估队列CPU自检及执行条件复核",
-    "逐回合采集和视频脚本 CPU 核验"
+    "逐回合采集和视频脚本 CPU 核验",
+    "30000 轮训练正常退出，30组配套文件齐全，最终优化器计数及有限性通过"
   ],
   "running_tasks": [
-    "节点E 训练至30000轮",
-    "后台监控与里程碑通知"
+    "启动串行评估",
+    "最终曲线核验"
   ],
   "pending_tasks": [
-    "30000轮退出和权重核验",
     "固定与全量评估",
     "视频、独立审查及报告"
   ],
@@ -254,6 +254,31 @@
       "status": "succeeded",
       "result": "采集与离线视频 CPU 准备通过，实际轨迹待评估",
       "report": "artifacts/phase1/video_plan/README.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_ee963ec0f7b2",
+      "dispatchId": "ctx_a3e8b5b22ad9",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1m]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
+      "status": "in_progress",
+      "spec": "configs/p1eval_run.md",
+      "task": "执行串行评估与采集"
+    },
+    {
+      "role": "C",
+      "agent": "Cursor",
+      "model": "grok-4.7-high",
+      "permission": "Run Everything",
+      "terminal": "term_c7debb70-7670-483a-8ad0-6724b7d83101",
+      "dispatchId": "ctx_dc9ead6968be",
+      "taskId": "task_d7ea1f435149",
+      "task": "最终训练曲线",
+      "spec": "configs/p1curves_final.md",
+      "status": "in_progress"
     }
   ],
   "pause_reason": null,
@@ -378,29 +403,14 @@
     "artifacts/phase1/eval_queue/self_check.json",
     "artifacts/phase1/eval_queue/precheck_execute.json",
     "artifacts/phase1/eval_queue/plan.json",
-    "artifacts/phase1/video_plan/README.md"
+    "artifacts/phase1/video_plan/README.md",
+    "artifacts/phase1/train/audit_30000.json",
+    "artifacts/phase1/train/reward_learn_end.json"
   ],
-  "active_processes": [
-    {
-      "pid": 130615,
-      "role": "supervisor"
-    },
-    {
-      "pid": 130622,
-      "role": "train"
-    },
-    {
-      "pid": 132344,
-      "role": "monitor"
-    },
-    {
-      "pid": 133845,
-      "role": "notifier"
-    }
-  ],
+  "active_processes": [],
   "status": "RUNNING",
-  "next_action": "确认30000轮正常退出、成对权重及GPU空闲，派原B开启采集并串行评估。",
-  "updated_at": "2026-12-22T09:34:43.575985+08:00",
+  "next_action": "原 B 独占GPU串行评估，C 以CPU生成最终曲线。",
+  "updated_at": "2026-12-22T12:21:43.645044+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -412,10 +422,11 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 62602,
+  "gpu_used_seconds_estimate": 72545,
   "experiment": "H0_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-21T16:40:09+08:00",
   "training_log": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
-  "last_verified_checkpoint": 25000
+  "last_verified_checkpoint": 30000,
+  "training_end": "2026-12-22T12:20:25+08:00"
 }

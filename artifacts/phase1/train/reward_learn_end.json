@@ -1,0 +1,24 @@
+{
+  "tag": "H0_S1_HeightMap_Seed42",
+  "pid": 130622,
+  "ts": 1797913213.2875671,
+  "reason": "learn_end",
+  "runner_it_0based": 30000,
+  "log_it": 30001,
+  "phase": "end",
+  "env_steps_count": 307331072,
+  "reward_sum": 53467973.33945939,
+  "reward_mean_per_env_step": 0.173975162978182,
+  "reward_min_per_env_step": -0.8398744463920593,
+  "reward_max_per_env_step": 0.31927376985549927,
+  "done_flag_sum": 3605141.0,
+  "done_fraction": 0.011730480021232607,
+  "rewards_all_finite": true,
+  "window_since_last_flush": {
+    "env_steps_count": 0,
+    "reward_sum": 0.0,
+    "reward_mean_per_env_step": null,
+    "done_fraction": null
+  },
+  "note": "Real simulated environment rewards from InstinctRlVecEnvWrapper.step, summed over reward terms per env per env-step (runner r_sim = rew.sum(-1)); accumulated passively on GPU with no per-step host sync."
+}
