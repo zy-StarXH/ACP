@@ -1,0 +1,137 @@
+{
+ "enable_env": {
+  "P1CAPTURE": "1",
+  "P1CAPTURE_TRAJ": "1 to record compact trajectories on fixed 1000/15000/30000",
+  "P1CAPTURE_DIR": "optional output directory; default is <--out>.capture"
+ },
+ "default": "P1CAPTURE unset: p1eval_select.py calls the original eval_tracker.main after the existing seed wrap",
+ "queue_note": "scripts/p1robust_queue.py does not set P1CAPTURE. Enabling capture during the serial queue is a later scheduling decision for A; this preparation does not edit the queue.",
+ "forbidden": [
+  "extra RNG",
+  "extra reset or step",
+  "changing model, data, noise, termination, thresholds or scoring",
+  "global tracer"
+ ],
+ "stats_fields": [
+  "clip",
+  "motion_index",
+  "episode",
+  "env_id",
+  "steps",
+  "outcome",
+  "reasons",
+  "final_xy",
+  "max_xy",
+  "maxdev",
+  "survive",
+  "success",
+  "strict_success"
+ ],
+ "trajectory_fields": [
+  "qpos",
+  "ref_frame",
+  "ref_frame_local",
+  "origin",
+  "root_pos",
+  "root_quat",
+  "joint_pos"
+ ],
+ "steps": [
+  {
+   "id": "fixed_1000",
+   "cohort": "fixed",
+   "iteration": 1000,
+   "clips": 55,
+   "episodes_per_clip": 8,
+   "stats": true,
+   "trajectories": true
+  },
+  {
+   "id": "fixed_5000",
+   "cohort": "fixed",
+   "iteration": 5000,
+   "clips": 55,
+   "episodes_per_clip": 8,
+   "stats": true,
+   "trajectories": false
+  },
+  {
+   "id": "fixed_10000",
+   "cohort": "fixed",
+   "iteration": 10000,
+   "clips": 55,
+   "episodes_per_clip": 8,
+   "stats": true,
+   "trajectories": false
+  },
+  {
+   "id": "fixed_15000",
+   "cohort": "fixed",
+   "iteration": 15000,
+   "clips": 55,
+   "episodes_per_clip": 8,
+   "stats": true,
+   "trajectories": true
+  },
+  {
+   "id": "fixed_20000",
+   "cohort": "fixed",
+   "iteration": 20000,
+   "clips": 55,
+   "episodes_per_clip": 8,
+   "stats": true,
+   "trajectories": false
+  },
+  {
+   "id": "fixed_25000",
+   "cohort": "fixed",
+   "iteration": 25000,
+   "clips": 55,
+   "episodes_per_clip": 8,
+   "stats": true,
+   "trajectories": false
+  },
+  {
+   "id": "fixed_30000",
+   "cohort": "fixed",
+   "iteration": 30000,
+   "clips": 55,
+   "episodes_per_clip": 8,
+   "stats": true,
+   "trajectories": true
+  },
+  {
+   "id": "full_30000",
+   "cohort": "full",
+   "iteration": 30000,
+   "clips": 863,
+   "episodes_per_clip": 8,
+   "stats": true,
+   "trajectories": false
+  }
+ ],
+ "frames": {
+  "fixed_clips": 55,
+  "full_clips": 863,
+  "fixed_frames_sum": 25719,
+  "fixed_frames_max": 2128,
+  "full_frames_sum": 400135,
+  "full_frames_max": 2128
+ },
+ "budget": {
+  "traj_iters": [
+   1000,
+   15000,
+   30000
+  ],
+  "fixed_clips": 55,
+  "episodes": 8,
+  "samples_one_checkpoint": 205752,
+  "bytes_per_sample": 136,
+  "raw_bytes_three_checkpoints": 83946816,
+  "raw_gib_three_checkpoints": 0.07818156480789185,
+  "budget_bytes": 1073741824,
+  "under_1gib_raw": true,
+  "note": "Upper bound if every first episode runs to clip end. Early termination only reduces size. full cohort stores stats only."
+ }
+}

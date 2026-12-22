@@ -1,9 +1,11 @@
 """Print or launch the upstream robust evaluator on a prepared cohort.
 
-The default action prints a command. ``--execute`` replaces this process with
-``python -m instinct_mj.scripts.acp.eval_tracker`` and does not edit that
-module. Clip choice is only ``--clip-regex``; the dataset path stays the full
+The default action prints a command. ``--execute`` calls upstream
+``eval_tracker.main`` after the seed wrap and does not edit that module.
+Clip choice is only ``--clip-regex``; the dataset path stays the full
 863-motion package, so the scene is still the full terrain set.
+``P1CAPTURE=1`` optionally installs an in-memory passive reader; the default
+leaves capture off.
 """
 
 from __future__ import annotations
@@ -111,6 +113,10 @@ def execute(cohort: str, checkpoint: Path, out: Path) -> None:
     observed: dict = {}
     install_env_seed(eval_tracker, EVAL_SEED, observed)
     sys.argv = argv
+    if os.environ.get("P1CAPTURE") == "1":
+        from p1capture_hook import install_from_eval
+
+        install_from_eval(eval_tracker, cohort=cohort, checkpoint=checkpoint, out=out)
     try:
         eval_tracker.main()
     except BaseException as exc:

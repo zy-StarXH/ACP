@@ -38,11 +38,11 @@
     "第20000轮权重、更新次数与训练趋势复核",
     "两万轮图表、CSV与监控哈希核验",
     "25000轮权重、更新次数、图表和预算核验",
-    "评估队列CPU自检及执行条件复核"
+    "评估队列CPU自检及执行条件复核",
+    "逐回合采集和视频脚本 CPU 核验"
   ],
   "running_tasks": [
     "节点E 训练至30000轮",
-    "C 逐回合记录与视频准备",
     "后台监控与里程碑通知"
   ],
   "pending_tasks": [
@@ -251,7 +251,9 @@
       "taskId": "task_601d8f10fd65",
       "task": "逐回合指标与视频CPU准备",
       "spec": "configs/p1capture.md",
-      "status": "in_progress"
+      "status": "succeeded",
+      "result": "采集与离线视频 CPU 准备通过，实际轨迹待评估",
+      "report": "artifacts/phase1/video_plan/README.md"
     }
   ],
   "pause_reason": null,
@@ -375,7 +377,8 @@
     "artifacts/phase1/eval_queue/README.md",
     "artifacts/phase1/eval_queue/self_check.json",
     "artifacts/phase1/eval_queue/precheck_execute.json",
-    "artifacts/phase1/eval_queue/plan.json"
+    "artifacts/phase1/eval_queue/plan.json",
+    "artifacts/phase1/video_plan/README.md"
   ],
   "active_processes": [
     {
@@ -396,8 +399,8 @@
     }
   ],
   "status": "RUNNING",
-  "next_action": "复核被动记录脚本，等待训练正常退出及30000双文件，串行评估前重查状态。",
-  "updated_at": "2026-12-22T09:27:36.688978+08:00",
+  "next_action": "确认30000轮正常退出、成对权重及GPU空闲，派原B开启采集并串行评估。",
+  "updated_at": "2026-12-22T09:34:43.575985+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -409,7 +412,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 62175,
+  "gpu_used_seconds_estimate": 62602,
   "experiment": "H0_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-21T16:40:09+08:00",

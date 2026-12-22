@@ -1,0 +1,22 @@
+{
+ "panels": [
+  "Reference",
+  "1000",
+  "15000",
+  "30000"
+ ],
+ "same_action_same_episode": true,
+ "same_camera": "lookat/azimuth follow the reference pelvis, Phase 0 distance 2.5 elevation -12",
+ "playback": "source 50 fps, default stride 5, video 10 fps",
+ "labels": [
+  "motion",
+  "terrain_id",
+  "iteration",
+  "success/fail",
+  "early stop",
+  "unfinished"
+ ],
+ "fixed_clips": 55,
+ "render_requires_real_captures": true,
+ "fake_data_forbidden": true
+}

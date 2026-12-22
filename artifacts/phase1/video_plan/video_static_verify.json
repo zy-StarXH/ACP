@@ -1,0 +1,72 @@
+{
+ "ok": true,
+ "cpu_only": true,
+ "rendered": false,
+ "wrote_video": false,
+ "assets": {
+  "robot_xml": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/robot/g1_acp_23dof_simplified.xml",
+  "meshdir": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/robot/meshes",
+  "clips": 55,
+  "missing": [],
+  "ok": true
+ },
+ "compile": {
+  "ok": true,
+  "nq": 30,
+  "njnt": 24,
+  "hinges": [
+   "left_hip_pitch_joint",
+   "left_hip_roll_joint",
+   "left_hip_yaw_joint",
+   "left_knee_joint",
+   "left_ankle_pitch_joint",
+   "left_ankle_roll_joint",
+   "right_hip_pitch_joint",
+   "right_hip_roll_joint",
+   "right_hip_yaw_joint",
+   "right_knee_joint",
+   "right_ankle_pitch_joint",
+   "right_ankle_roll_joint",
+   "waist_yaw_joint",
+   "waist_roll_joint",
+   "waist_pitch_joint",
+   "left_shoulder_pitch_joint",
+   "left_shoulder_roll_joint",
+   "left_shoulder_yaw_joint",
+   "left_elbow_joint",
+   "right_shoulder_pitch_joint",
+   "right_shoulder_roll_joint",
+   "right_shoulder_yaw_joint",
+   "right_elbow_joint"
+  ],
+  "terrain_geoms": 4,
+  "clip": "right_45_walk0.6s_step1.2s",
+  "terrain_id": 8,
+  "stepped": false,
+  "rendered": false
+ },
+ "captures": {},
+ "plan": {
+  "panels": [
+   "Reference",
+   "1000",
+   "15000",
+   "30000"
+  ],
+  "same_action_same_episode": true,
+  "same_camera": "lookat/azimuth follow the reference pelvis, Phase 0 distance 2.5 elevation -12",
+  "playback": "source 50 fps, default stride 5, video 10 fps",
+  "labels": [
+   "motion",
+   "terrain_id",
+   "iteration",
+   "success/fail",
+   "early stop",
+   "unfinished"
+  ],
+  "fixed_clips": 55,
+  "render_requires_real_captures": true,
+  "fake_data_forbidden": true
+ },
+ "ffmpeg": "/usr/bin/ffmpeg"
+}

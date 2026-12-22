@@ -1,0 +1,170 @@
+{
+ "ok": true,
+ "cpu_only": true,
+ "cuda_visible_devices": "",
+ "ran_eval": false,
+ "ran_sim": false,
+ "generated_fake_trajectory": false,
+ "generated_fake_video": false,
+ "checked_at": "2026-12-22T09:31:53.268471+08:00",
+ "patch": {
+  "upstream_path": "InstinctMJ/src/instinct_mj/scripts/acp/eval_tracker.py",
+  "upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+  "original_main_sha256": "863dc0f58be7bec43425e7a6487e2d90bc7b0168c56506c015a9063b49afd65b",
+  "patched_main_sha256": "bd2460aedae0a2953b4735be633deb8b7dcec2a496a1b364240d0ea37adbbeae",
+  "strip_equals_original": true,
+  "insertions": 7,
+  "expected_insertions": 7,
+  "patched_compiles": true
+ },
+ "plan": {
+  "enable_env": {
+   "P1CAPTURE": "1",
+   "P1CAPTURE_TRAJ": "1 to record compact trajectories on fixed 1000/15000/30000",
+   "P1CAPTURE_DIR": "optional output directory; default is <--out>.capture"
+  },
+  "default": "P1CAPTURE unset: p1eval_select.py calls the original eval_tracker.main after the existing seed wrap",
+  "queue_note": "scripts/p1robust_queue.py does not set P1CAPTURE. Enabling capture during the serial queue is a later scheduling decision for A; this preparation does not edit the queue.",
+  "forbidden": [
+   "extra RNG",
+   "extra reset or step",
+   "changing model, data, noise, termination, thresholds or scoring",
+   "global tracer"
+  ],
+  "stats_fields": [
+   "clip",
+   "motion_index",
+   "episode",
+   "env_id",
+   "steps",
+   "outcome",
+   "reasons",
+   "final_xy",
+   "max_xy",
+   "maxdev",
+   "survive",
+   "success",
+   "strict_success"
+  ],
+  "trajectory_fields": [
+   "qpos",
+   "ref_frame",
+   "ref_frame_local",
+   "origin",
+   "root_pos",
+   "root_quat",
+   "joint_pos"
+  ],
+  "steps": [
+   {
+    "id": "fixed_1000",
+    "cohort": "fixed",
+    "iteration": 1000,
+    "clips": 55,
+    "episodes_per_clip": 8,
+    "stats": true,
+    "trajectories": true
+   },
+   {
+    "id": "fixed_5000",
+    "cohort": "fixed",
+    "iteration": 5000,
+    "clips": 55,
+    "episodes_per_clip": 8,
+    "stats": true,
+    "trajectories": false
+   },
+   {
+    "id": "fixed_10000",
+    "cohort": "fixed",
+    "iteration": 10000,
+    "clips": 55,
+    "episodes_per_clip": 8,
+    "stats": true,
+    "trajectories": false
+   },
+   {
+    "id": "fixed_15000",
+    "cohort": "fixed",
+    "iteration": 15000,
+    "clips": 55,
+    "episodes_per_clip": 8,
+    "stats": true,
+    "trajectories": true
+   },
+   {
+    "id": "fixed_20000",
+    "cohort": "fixed",
+    "iteration": 20000,
+    "clips": 55,
+    "episodes_per_clip": 8,
+    "stats": true,
+    "trajectories": false
+   },
+   {
+    "id": "fixed_25000",
+    "cohort": "fixed",
+    "iteration": 25000,
+    "clips": 55,
+    "episodes_per_clip": 8,
+    "stats": true,
+    "trajectories": false
+   },
+   {
+    "id": "fixed_30000",
+    "cohort": "fixed",
+    "iteration": 30000,
+    "clips": 55,
+    "episodes_per_clip": 8,
+    "stats": true,
+    "trajectories": true
+   },
+   {
+    "id": "full_30000",
+    "cohort": "full",
+    "iteration": 30000,
+    "clips": 863,
+    "episodes_per_clip": 8,
+    "stats": true,
+    "trajectories": false
+   }
+  ],
+  "frames": {
+   "fixed_clips": 55,
+   "full_clips": 863,
+   "fixed_frames_sum": 25719,
+   "fixed_frames_max": 2128,
+   "full_frames_sum": 400135,
+   "full_frames_max": 2128
+  },
+  "budget": {
+   "traj_iters": [
+    1000,
+    15000,
+    30000
+   ],
+   "fixed_clips": 55,
+   "episodes": 8,
+   "samples_one_checkpoint": 205752,
+   "bytes_per_sample": 136,
+   "raw_bytes_three_checkpoints": 83946816,
+   "raw_gib_three_checkpoints": 0.07818156480789185,
+   "budget_bytes": 1073741824,
+   "under_1gib_raw": true,
+   "note": "Upper bound if every first episode runs to clip end. Early termination only reduces size. full cohort stores stats only."
+  }
+ },
+ "select_hook": {
+  "path": "scripts/p1eval_select.py",
+  "sha256": "e0ad872eb428d99d31619ed955554cd8caff2d2a2838e57d75c64f62f445f1a5",
+  "has_p1capture_env_gate": true,
+  "installs_after_seed": true,
+  "still_calls_eval_tracker_main": true,
+  "default_off": true
+ },
+ "queue_hashes_readonly": {
+  "p1robust_queue.py": "25016f0ed973e3e1212b63ec4203e3ed6e4c69ad872981525c2c436f2892e701",
+  "eval_queue_README.md": "15735eed7c93f514a5064cdcc6f2e6267d93a67d6fa81822b007f618ad9be2e0"
+ },
+ "upstream_unmodified": true
+}

@@ -1,0 +1,16 @@
+{
+ "traj_iters": [
+  1000,
+  15000,
+  30000
+ ],
+ "fixed_clips": 55,
+ "episodes": 8,
+ "samples_one_checkpoint": 205752,
+ "bytes_per_sample": 136,
+ "raw_bytes_three_checkpoints": 83946816,
+ "raw_gib_three_checkpoints": 0.07818156480789185,
+ "budget_bytes": 1073741824,
+ "under_1gib_raw": true,
+ "note": "Upper bound if every first episode runs to clip end. Early termination only reduces size. full cohort stores stats only."
+}
