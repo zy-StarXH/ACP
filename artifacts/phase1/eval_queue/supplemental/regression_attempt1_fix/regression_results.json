@@ -1,0 +1,73 @@
+{
+  "ts": "2026-12-22T12:41:11+0800",
+  "purpose": "CPU-only regression for aggregate env isolation and hook no-activity guard",
+  "checks": {
+    "aggregate_env": {
+      "no_P1EVAL_keys": true,
+      "no_P1CAPTURE_keys": true,
+      "no_P1TRAIN_P1BENCH_keys": true,
+      "hook_removed_from_PYTHONPATH": true
+    },
+    "hook_no_activity_guard": {
+      "rc": 0,
+      "sentinel_unchanged": true,
+      "hash_before": "e3596f26842d1a9bacd67d65fe0b3ad7b92e46ac5f0decff27102a2a7cf6adee",
+      "hash_after": "e3596f26842d1a9bacd67d65fe0b3ad7b92e46ac5f0decff27102a2a7cf6adee"
+    },
+    "run_aggregate_with_leaked_env": {
+      "aggregate": {
+        "ran": true,
+        "command": [
+          "/root/gpufree-data/ACP/.conda/acp/bin/python",
+          "scripts/p1eval_aggregate.py",
+          "--eval",
+          "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/regression_attempt1_fix/raw_copy.json",
+          "--out",
+          "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/regression_attempt1_fix/bycat.json"
+        ],
+        "exitcode": 0,
+        "duration_s": 0.064,
+        "log": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/regression_attempt1_fix/agg.log",
+        "by_category_exists": true
+      },
+      "bycat_exists": true,
+      "sentinel_unchanged": true,
+      "sentinel_after": {
+        "sentinel": "original",
+        "hits": 814,
+        "misses": 1,
+        "verification": {
+          "lossless_verified": true
+        }
+      }
+    },
+    "hook_positive_cpu_only": {
+      "rc": 0,
+      "stdout": "pufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml size=227291 lossless_verified=True canonical_sha256=9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b\n863 815 True",
+      "stderr_tail": "/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\nWarp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)",
+      "cache": {
+        "log_path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/regression_attempt1_fix/positive_cache.json",
+        "pid": 199673,
+        "started_ts": 1797914472.0211356,
+        "updated_ts": 1797914479.831554,
+        "hits": 1,
+        "misses": 1,
+        "total_metadata_loads": 2,
+        "verification": {
+          "path": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+          "size_bytes": 227291,
+          "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+          "canonical_sha256_parse1": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+          "canonical_sha256_parse2": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+          "lossless_verified": true,
+          "ts": 1797914479.8188853
+        },
+        "files": [
+          "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml"
+        ]
+      },
+      "hits_misses_ok": true
+    }
+  },
+  "ok": true
+}

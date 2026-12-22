@@ -40,8 +40,13 @@ if _LOG:
         "verification": None,
         "files": [],
     }
+    _ATEXIT_STATE = {"registered": False}
 
     def _write_log() -> None:
+        # Non-evaluation processes that only import this module (e.g. an
+        # aggregate child) must never overwrite an evaluation's evidence.
+        if _STATE["verification"] is None:
+            return
         try:
             with _LOCK:
                 payload = {
@@ -63,8 +68,6 @@ if _LOG:
             os.replace(tmp, _LOG_PATH)
         except Exception:
             pass
-
-    atexit.register(_write_log)
 
     def _patch(mod) -> None:
         if getattr(mod, "_p1eval_meta_cache_patched", False):
@@ -114,6 +117,9 @@ if _LOG:
                                 _STATE["misses"] = int(_STATE["misses"]) + 1
                                 _STATE["verification"] = rec
                                 _STATE["files"].append(path)
+                                if not _ATEXIT_STATE["registered"]:
+                                    atexit.register(_write_log)
+                                    _ATEXIT_STATE["registered"] = True
                             _write_log()
                             print(
                                 f"[P1EVAL_META_CACHE] first_load path={path} size={len(raw)} "

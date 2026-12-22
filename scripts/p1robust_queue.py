@@ -1358,6 +1358,36 @@ def _child_env(step: dict) -> dict:
     return env
 
 
+def _aggregate_env() -> dict:
+    """Sanitized env for the non-evaluation aggregate process.
+
+    It must NOT inherit P1EVAL_META_CACHE_LOG / P1CAPTURE* / PYTHONPATH hook:
+    otherwise its Python startup imports sitecustomize and overwrites the
+    evaluation's metadata_cache_verification.json with zero reads at exit.
+    """
+    env = os.environ.copy()
+    for k in list(env.keys()):
+        if k.startswith(("P1TRAIN_", "P1BENCH_", "P1EVAL_", "P1CAPTURE")):
+            env.pop(k, None)
+    hook_abs = str(HOOK_DIR.resolve())
+    raw_pp = env.get("PYTHONPATH", "")
+    kept = []
+    for part in raw_pp.split(os.pathsep):
+        if not part:
+            continue
+        try:
+            if os.path.abspath(part) == hook_abs:
+                continue
+        except Exception:
+            pass
+        kept.append(part)
+    if kept:
+        env["PYTHONPATH"] = os.pathsep.join(kept)
+    else:
+        env.pop("PYTHONPATH", None)
+    return env
+
+
 def _run_aggregate(step: dict) -> dict:
     raw = Path(step["raw_json"])
     bycat = Path(step["by_category"])
@@ -1370,7 +1400,7 @@ def _run_aggregate(step: dict) -> dict:
             r = subprocess.run(
                 step["aggregate_command"],
                 cwd=ROOT,
-                env=_child_env(step),
+                env=_aggregate_env(),
                 stdin=subprocess.DEVNULL,
                 stdout=f,
                 stderr=subprocess.STDOUT,

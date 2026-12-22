@@ -1,0 +1,59 @@
+{
+  "source_evidence_untouched": [
+    "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/results/01_fixed_1000/eval.log",
+    "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/results/01_fixed_1000/timeline.json",
+    "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+    "/root/gpufree-data/ACP/artifacts/phase1/provenance/preflight.txt"
+  ],
+  "raw_log_first_load_lines": [
+    {
+      "path": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+      "size": "227291",
+      "lossless": "True",
+      "sha": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b"
+    }
+  ],
+  "raw_log_hook_marker_count": 1,
+  "independent_metadata_parse": {
+    "path": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+    "size_bytes": 227291,
+    "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+    "preflight_raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+    "canonical_sha256_parse1": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+    "canonical_sha256_parse2": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+    "lossless_parse_equal": true,
+    "canon": "json.dumps(obj, sort_keys=True, ensure_ascii=False, default=str)"
+  },
+  "overwritten_cache_file_forensics": {
+    "path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/results/01_fixed_1000/metadata_cache_verification.json",
+    "current_content": {
+      "log_path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/results/01_fixed_1000/metadata_cache_verification.json",
+      "pid": 198368,
+      "started_ts": 1797914079.7152934,
+      "updated_ts": 1797914079.7327356,
+      "hits": 0,
+      "misses": 0,
+      "total_metadata_loads": 0,
+      "verification": null,
+      "files": []
+    },
+    "note": "Original first-load/atexit file was overwritten by p1eval_aggregate.py subprocess PID 198368 inheriting P1EVAL_META_CACHE_LOG/PYTHONPATH; original file content not rewritten or forged."
+  },
+  "error_level_cache_conditions": {
+    "exactly_one_first_load_log_line": true,
+    "log_path_matches_metadata": true,
+    "log_size_matches_current_metadata": true,
+    "log_lossless_verified_true": true,
+    "log_canonical_sha_equals_independent_parse1": true,
+    "independent_parse1_equals_parse2": true,
+    "metadata_raw_sha_matches_preflight_before_training": true,
+    "timeline_cache_marker_present_and_matches": true,
+    "first_load_marker_emitted_in_miss_branch": true,
+    "overwritten_cache_matches_aggregate_pid198368_zero_reads": true
+  },
+  "error_level_cache_conditions_ok": true,
+  "limitations": [
+    "Final cache hit/miss counters from original eval PID 196630 were overwritten and are not in the untouched raw log; hit counts were warning-only in the original validator, not error-level.",
+    "The first_load line proves miss=1 and lossless_verified=True with canonical hash; independent recomputation matches it and metadata raw hash matches pre-launch preflight provenance."
+  ]
+}

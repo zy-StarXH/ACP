@@ -279,10 +279,16 @@ CPU 检查已通过。串行评估将使用 `P1CAPTURE=1 P1CAPTURE_TRAJ=1 python
 
 ## 串行评估启动
 
-12 月 22 日 12:26:35，训练退出后启动[独立评估队列](../artifacts/phase1/eval_queue/run_launch_meta.json)。首次预检将父进程命令文本识别为重复队列，在 GPU 评估前拒绝启动。B 改用独立启动脚本，保留防重复检查。首组使用第 1000 轮权重和种子 42，轨迹采集开启，元数据缓存一致性检查通过。评估结果待核验。
+12 月 22 日 12:26:35，训练退出后启动[独立评估队列](../artifacts/phase1/eval_queue/supplemental/01_fixed_1000/attempt1_archive/run_launch_meta.json)。首次预检将父进程命令文本识别为重复队列，在 GPU 评估前拒绝启动。B 改用独立启动脚本，保留防重复检查。首组使用第 1000 轮权重和种子 42，轨迹采集开启，元数据缓存一致性检查通过。评估结果待核验。
 
 ### 首组异常与原始结果
 
 第 1000 轮固定集耗时 484 秒，评估进程 196630 退出码为 0，队列在缓存校验失败后停止。[原始日志](../artifacts/phase1/eval_queue/results/01_fixed_1000/eval.log)记录首次载入哈希一致，但最终缓存文件来自 PID 198368，显示零次读取。聚合程序继承了相同的日志路径，退出钩子会写出本进程统计。该次[失败记录](../artifacts/phase1/eval_queue/results/01_fixed_1000/validation.json)保留，等待补充校验。
 
 初查 55 条动作各 8 回合，440 个唯一组合，逐动作完成、成功和严格成功数与上游一致。轨迹姿态均有限，长度均为回合步数加初始帧。原始成功数为 0，平均 54.42 步。223 个回合触发躯干水平偏差过大，110 个触发脚部偏差过大，同一回合可有多个原因。1 个非法初始接触回合既未正常完成也未标记为 failed，按上游 survive 和 success 计分。以上仅涉及早期权重。
+
+### 首组补充校验通过，继续第 2 至 8 组
+
+聚合子进程退出时覆盖了缓存记录。修复后，聚合进程不再继承评估缓存和轨迹采集配置，未读取元数据的进程也不会写缓存记录。[CPU 回归测试](../artifacts/phase1/eval_queue/supplemental/regression_attempt1_fix/regression_results.json)通过。A 重新解析原始 metadata.yaml，规范化哈希与原始首载日志一致。首组最终缓存命中次数无法恢复，保留原失败记录和[补充验收](../artifacts/phase1/eval_queue/supplemental/01_fixed_1000/README.md)。
+
+首组计入结果，不重复运行。第 1000 轮完成率和成功率均为 0/440，接触标签一致率 93.0%。标签一致也包括双方都没有接触的情况，不能用该数值代替动作成功率。12:42:44 [续跑队列](../artifacts/phase1/eval_queue/run_launch_meta.json)从第 5000 轮开始，包含余下六组固定集和最终全量评估。

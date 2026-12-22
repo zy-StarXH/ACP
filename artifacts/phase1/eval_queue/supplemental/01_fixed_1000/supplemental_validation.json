@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "scope": "A-authorized independent supplemental verification preserving original 01_fixed_1000 results; does not alter or relax original validation.json/step.json/code criteria.",
+  "first_group": {
+    "step_id": "01_fixed_1000",
+    "checkpoint_iteration": 1000,
+    "cohort": "fixed",
+    "episodes_expected": 440,
+    "episodes_captured": 440,
+    "clips": 55,
+    "episodes_per_clip": [
+      8
+    ],
+    "outcomes": {
+      "early_terminated": 440
+    },
+    "steps_min_median_mean_max": [
+      2,
+      49.0,
+      54.416,
+      236
+    ],
+    "upstream_overall": {
+      "survive": 0.0,
+      "success": 0.0,
+      "strict_success": 0.0,
+      "label_agreement": 0.9295077800750733
+    },
+    "capture_audit_ok": true,
+    "trajectory_audit_ok": true,
+    "trajectories": {
+      "expected_files": 55,
+      "files_present": 55,
+      "samples": 24383,
+      "bytes_on_disk": 6470226,
+      "raw_bytes_estimate": 3316088,
+      "raw_gib_estimate": 0.0031,
+      "under_1gib": true,
+      "bad_arrays_count": 0
+    }
+  },
+  "components": {
+    "cache_independent_ok": true,
+    "capture_audit_ok": true,
+    "trajectory_ok": true,
+    "upstream_raw_log_seed_aggregate_ok": true,
+    "original_files_untouched_by_supplement": true,
+    "original_validation_json_preserved_ok_false": true
+  },
+  "original_validation_errors_preserved": [
+    "cache lossless_verified=None",
+    "cache canonical parse hashes missing/different",
+    "cache misses<1 (first load not recorded)"
+  ],
+  "report_files": [
+    "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/01_fixed_1000/cache_independent_verification.json",
+    "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/01_fixed_1000/capture_audit.json",
+    "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/01_fixed_1000/capture_summary.json",
+    "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/01_fixed_1000/upstream_validation.json",
+    "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/01_fixed_1000/original_failed_state_manifest.json",
+    "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/01_fixed_1000/supplemental_validation.json"
+  ],
+  "decision": "Preserve original step-01 result and continue only steps 02-08 with fixed queue/hook; no overwrite/rerun of valid first evaluation."
+}

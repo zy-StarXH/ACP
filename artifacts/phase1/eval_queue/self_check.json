@@ -1,6 +1,6 @@
 {
   "mode": "self-check",
-  "ts": "2026-12-22T09:24:54+08:00",
+  "ts": "2026-12-22T12:42:23+08:00",
   "checks": {
     "manifest": {
       "fixed_clips": 55,
@@ -15,8 +15,8 @@
     },
     "hook": {
       "path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
-      "sha256": "92180e5c644061909cbabcd23da1692c5246c9ab06bc1cb91aa2e01828a20029",
-      "size_bytes": 7584,
+      "sha256": "b1642e61c8f2e552e0125f456fbadd578112870461fdef535d0bf594a9a557ae",
+      "size_bytes": 8005,
       "targets_only_mesh_terrains": true,
       "no_probe_refs": true
     },

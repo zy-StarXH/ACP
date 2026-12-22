@@ -1,24 +1,27 @@
 {
-  "queue_pid": 196626,
-  "pgid": 196626,
-  "start_time": "2026-12-22T12:26:35+08:00",
-  "start_epoch": 1797913595.3045394,
+  "queue_pid": 200303,
+  "pgid": 200303,
+  "start_time": "2026-12-22T12:42:44+08:00",
+  "start_epoch": 1797914564.3216572,
   "command": [
     "/root/gpufree-data/ACP/.conda/acp/bin/python",
     "-u",
     "scripts/p1robust_queue.py",
-    "--execute"
+    "--execute",
+    "--only",
+    "02_fixed_5000,03_fixed_10000,04_fixed_15000,05_fixed_20000,06_fixed_25000,07_fixed_30000,08_full_30000"
   ],
-  "command_string": "env -u P1CAPTURE_DIR P1CAPTURE=1 P1CAPTURE_TRAJ=1 /root/gpufree-data/ACP/.conda/acp/bin/python -u scripts/p1robust_queue.py --execute",
+  "only": "02_fixed_5000,03_fixed_10000,04_fixed_15000,05_fixed_20000,06_fixed_25000,07_fixed_30000,08_full_30000",
+  "command_string": "env -u P1CAPTURE_DIR P1CAPTURE=1 P1CAPTURE_TRAJ=1 /root/gpufree-data/ACP/.conda/acp/bin/python -u scripts/p1robust_queue.py --execute --only 02_fixed_5000,03_fixed_10000,04_fixed_15000,05_fixed_20000,06_fixed_25000,07_fixed_30000,08_full_30000",
   "env_overrides_explicit": {
     "P1CAPTURE": "1",
     "P1CAPTURE_TRAJ": "1",
     "P1CAPTURE_DIR": "<unset>"
   },
   "cwd": "/root/gpufree-data/ACP",
-  "stdout_log": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/queue_run.log",
+  "stdout_log": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/queue_run_02_08.log",
   "queue_state": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/queue_state.json",
   "results_root": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/results",
   "pid_file": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/queue_run.pid",
-  "launched_by_pid": 196625
+  "launched_by_pid": 200302
 }

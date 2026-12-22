@@ -41,18 +41,17 @@
     "评估队列CPU自检及执行条件复核",
     "逐回合采集和视频脚本 CPU 核验",
     "30000 轮训练正常退出，30组配套文件齐全，最终优化器计数及有限性通过",
-    "30000轮曲线与CSV逐点核验及打包"
+    "30000轮曲线与CSV逐点核验及打包",
+    "首组440回合补充校验通过，缓存记录隔离修复及CPU回归通过"
   ],
   "running_tasks": [
-    "原B排查聚合进程覆盖缓存记录并隔离验证"
+    "串行评估02至08与被动采集"
   ],
   "pending_tasks": [
     "固定与全量评估",
     "视频、独立审查及报告"
   ],
-  "failed_tasks": [
-    "01_fixed_1000 首次队列验收失败，缓存记录被另一进程写成零读取。详见 artifacts/phase1/eval_queue/results/01_fixed_1000/validation.json"
-  ],
+  "failed_tasks": [],
   "workers": [
     {
       "role": "B",
@@ -266,11 +265,14 @@
       "effort": "max",
       "permission": "auto",
       "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
-      "status": "in_progress",
+      "status": "succeeded",
       "spec": "configs/p1eval_run.md",
       "task": "执行串行评估与采集",
-      "queue_pid": 196626,
-      "launch": "artifacts/phase1/eval_queue/run_launch_meta.json"
+      "queue_pid": 200303,
+      "launch": "artifacts/phase1/eval_queue/run_launch_meta.json",
+      "result": "首次队列196626停于首组缓存记录覆盖；补充验证通过。已启动余下7组，评估未结束。",
+      "report": "artifacts/phase1/eval_queue/supplemental/01_fixed_1000/README.md",
+      "first_queue_pid": 196626
     },
     {
       "role": "C",
@@ -417,12 +419,26 @@
     "artifacts/phase1/eval_queue/run_launch_meta.json",
     "artifacts/phase1/eval_queue/results/01_fixed_1000/validation.json",
     "artifacts/phase1/eval_queue/results/01_fixed_1000/eval.log",
-    "artifacts/phase1/eval_queue/results/01_fixed_1000/robust_fixed_seed42.json.capture/manifest.json"
+    "artifacts/phase1/eval_queue/results/01_fixed_1000/robust_fixed_seed42.json.capture/manifest.json",
+    "artifacts/phase1/eval_queue/supplemental/01_fixed_1000/supplemental_validation.json",
+    "artifacts/phase1/eval_queue/supplemental/regression_attempt1_fix/regression_results.json",
+    "artifacts/phase1/eval_queue/supplemental/01_fixed_1000/attempt1_archive/run_launch_meta.json"
   ],
-  "active_processes": [],
+  "active_processes": [
+    {
+      "pid": 200303,
+      "role": "robust_queue_02_08",
+      "state": "artifacts/phase1/eval_queue/queue_state.json",
+      "log": "artifacts/phase1/eval_queue/queue_run_02_08.log"
+    },
+    {
+      "pid": 200778,
+      "role": "eval_notifier"
+    }
+  ],
   "status": "RUNNING",
-  "next_action": "首组退出0但缓存记录校验失败，保留原件，核实补充证据后由原B串行继续。",
-  "updated_at": "2026-12-22T12:35:48.757293+08:00",
+  "next_action": "读取队列最终状态，合并首组补充校验结果，核对各组评分及轨迹后安排视频。",
+  "updated_at": "2026-12-22T12:45:15.860343+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -434,7 +450,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 73030,
+  "gpu_used_seconds_estimate": 73181,
   "experiment": "H0_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-21T16:40:09+08:00",
