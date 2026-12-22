@@ -1,0 +1,322 @@
+{
+  "mode": "check-execute-preconditions",
+  "ts": "2026-12-22T09:24:54+08:00",
+  "ready_for_execute": false,
+  "blocking_reasons": [
+    "training still running (meta_pid=130622, alive=True, procs=1)",
+    "training normal-exit evidence incomplete: exitcode=None, exitcode_file=False, last_it=25490, passive_final_status=None, passive_final_it=None",
+    "final paired weights model_30000.pt + acp_state_30000.pt incomplete/missing",
+    "paired checkpoints incomplete/missing (model+acp_state+params): ['30000']"
+  ],
+  "readiness": {
+    "checked_at": "2026-12-22T09:24:54+08:00",
+    "execute_mode": false,
+    "project_state": {
+      "ok": true,
+      "status": "RUNNING",
+      "pause_reason": null,
+      "paused": false,
+      "allows_running": true,
+      "updated_at": "2026-12-22T09:07:16.725540+08:00",
+      "gpu_budget_seconds": 129600,
+      "gpu_used_seconds_estimate": 60955,
+      "experiment": "H0_S1_HeightMap_Seed42",
+      "state_path": "/root/gpufree-data/ACP/PROJECT_STATE.json"
+    },
+    "processes": {
+      "training_procs": [
+        {
+          "pid": 130622,
+          "cmdline": "/root/gpufree-data/ACP/.conda/acp/bin/python -u -m instinct_mj.scripts.acp.train_on_dataset Instinct-ACP-Track-G1-v1 --num-envs 2048 --device cuda:0 --agent.seed 42 --agent.max-iterations 30000 --agent.wm-only-iters 500 --agent.save-interval 1000 --agent.log-interval 10"
+        }
+      ],
+      "eval_procs": [],
+      "p1robust_queue_other_procs": [],
+      "meta_pid": 130622,
+      "meta_pid_alive": true,
+      "gpu_compute_apps": null
+    },
+    "train_log": {
+      "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
+      "exists": true,
+      "size_bytes": 986564387,
+      "last_it": 25490,
+      "last_it_line": "it 25490 | 16.689 h | wm 0.0476 e8 0.0566 bce 1.1846 | pi -15.575 v 0.7935 imag_r 9.011 surv 0.747 | ep_len 80.9 term 0.74 eta 0.00/0.00 pen 0.439/0.0722 | 0.42 it/s mem 7.4G"
+    },
+    "train_exit": {
+      "exitcode": null,
+      "exitcode_file": "/root/gpufree-data/ACP/artifacts/phase1/train/train.exitcode",
+      "exitcode_file_present": false,
+      "meta_exitcode": null,
+      "passive_final": null,
+      "normal_exit_ok": false,
+      "final_it": 25490
+    },
+    "checkpoints": {
+      "run_dir": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic",
+      "params_yaml": {
+        "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/agent.yaml",
+        "exists": true,
+        "size_bytes": 2877
+      },
+      "iterations": {
+        "1000": {
+          "model": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_1000.pt",
+            "exists": true,
+            "size_bytes": 5634485,
+            "mtime_iso": "2026-12-21T17:23:20+08:00",
+            "nonzero": true
+          },
+          "acp_state": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_1000.pt",
+            "exists": true,
+            "size_bytes": 81313940,
+            "mtime_iso": "2026-12-21T17:23:20+08:00",
+            "nonzero": true
+          },
+          "pair_complete": true
+        },
+        "5000": {
+          "model": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_5000.pt",
+            "exists": true,
+            "size_bytes": 5634485,
+            "mtime_iso": "2026-12-21T20:02:16+08:00",
+            "nonzero": true
+          },
+          "acp_state": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_5000.pt",
+            "exists": true,
+            "size_bytes": 81313940,
+            "mtime_iso": "2026-12-21T20:02:16+08:00",
+            "nonzero": true
+          },
+          "pair_complete": true
+        },
+        "10000": {
+          "model": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_10000.pt",
+            "exists": true,
+            "size_bytes": 5634532,
+            "mtime_iso": "2026-12-21T23:18:52+08:00",
+            "nonzero": true
+          },
+          "acp_state": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_10000.pt",
+            "exists": true,
+            "size_bytes": 81314057,
+            "mtime_iso": "2026-12-21T23:18:52+08:00",
+            "nonzero": true
+          },
+          "pair_complete": true
+        },
+        "15000": {
+          "model": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_15000.pt",
+            "exists": true,
+            "size_bytes": 5634532,
+            "mtime_iso": "2026-12-22T02:34:19+08:00",
+            "nonzero": true
+          },
+          "acp_state": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_15000.pt",
+            "exists": true,
+            "size_bytes": 81314057,
+            "mtime_iso": "2026-12-22T02:34:19+08:00",
+            "nonzero": true
+          },
+          "pair_complete": true
+        },
+        "20000": {
+          "model": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_20000.pt",
+            "exists": true,
+            "size_bytes": 5634532,
+            "mtime_iso": "2026-12-22T05:49:43+08:00",
+            "nonzero": true
+          },
+          "acp_state": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_20000.pt",
+            "exists": true,
+            "size_bytes": 81314057,
+            "mtime_iso": "2026-12-22T05:49:43+08:00",
+            "nonzero": true
+          },
+          "pair_complete": true
+        },
+        "25000": {
+          "model": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_25000.pt",
+            "exists": true,
+            "size_bytes": 5634532,
+            "mtime_iso": "2026-12-22T09:05:13+08:00",
+            "nonzero": true
+          },
+          "acp_state": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_25000.pt",
+            "exists": true,
+            "size_bytes": 81314057,
+            "mtime_iso": "2026-12-22T09:05:13+08:00",
+            "nonzero": true
+          },
+          "pair_complete": true
+        },
+        "30000": {
+          "model": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+            "exists": false,
+            "size_bytes": 0,
+            "nonzero": false
+          },
+          "acp_state": {
+            "path": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_30000.pt",
+            "exists": false,
+            "size_bytes": 0,
+            "nonzero": false
+          },
+          "pair_complete": false
+        }
+      },
+      "all_pairs_complete": false,
+      "final_30000_pair_complete": false
+    },
+    "final_weights_complete": false,
+    "selected_checkpoints_complete": false,
+    "outputs": {
+      "01_fixed_1000": {
+        "state": "absent"
+      },
+      "02_fixed_5000": {
+        "state": "absent"
+      },
+      "03_fixed_10000": {
+        "state": "absent"
+      },
+      "04_fixed_15000": {
+        "state": "absent"
+      },
+      "05_fixed_20000": {
+        "state": "absent"
+      },
+      "06_fixed_25000": {
+        "state": "absent"
+      },
+      "07_fixed_30000": {
+        "state": "absent"
+      },
+      "08_full_30000": {
+        "state": "absent"
+      }
+    },
+    "complete_existing_steps": [],
+    "conflict_steps": [],
+    "hook": {
+      "path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+      "sha256": "92180e5c644061909cbabcd23da1692c5246c9ab06bc1cb91aa2e01828a20029",
+      "size_bytes": 7584
+    },
+    "lock_path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/queue.lock",
+    "disk": {
+      "free_gib": 33.54,
+      "ok": true,
+      "root": "/root/gpufree-data/ACP"
+    },
+    "ready_for_execute": false,
+    "blocking_reasons": [
+      "training still running (meta_pid=130622, alive=True, procs=1)",
+      "training normal-exit evidence incomplete: exitcode=None, exitcode_file=False, last_it=25490, passive_final_status=None, passive_final_it=None",
+      "final paired weights model_30000.pt + acp_state_30000.pt incomplete/missing",
+      "paired checkpoints incomplete/missing (model+acp_state+params): ['30000']"
+    ],
+    "note": "Dry-run preflight does not acquire the queue lock and never launches evaluation/GPU work. Execute re-checks all conditions and additionally requires an exclusive flock and no GPU compute process."
+  },
+  "estimate": {
+    "basis": {
+      "init_s_per_eval_assumption": 150.0,
+      "init_basis": "Formal run launch 16:40:09 -> setup record 16:42:38 (~149 s) with verified metadata cache; used as conservative ~150 s per eval process init estimate. Without metadata cache, 815 repeated metadata.yaml parses ~0.49 s each (~400 s) would add ~7 min per eval.",
+      "rollout_steps_basis": "Upper bound per internal 16-clip batch = min(--max-steps 2500, max clip frames); assumes every cohort member runs to clip end (early failures only reduce steps). Actual steps are logged per batch by eval_tracker.",
+      "per_step_sensitivity_note": "No GPU evaluation was run during CPU preparation, so 128-env eval step cost is not directly measured; table gives sensitivity 20-150 ms/step. Benchmark measured ~140 ms/vec-step at 512 envs and ~414 ms/vec-step at 2048 envs for training collect (including post-processing); evals at 128 envs are expected below that. The queue records measured batch timestamps/durations and refines estimates after each step."
+    },
+    "fixed": {
+      "clips": 55,
+      "episodes_expected": 440,
+      "num_batches": 4,
+      "upper_bound_rollout_steps": 4542,
+      "frames_selected_sum": 25719
+    },
+    "full": {
+      "clips": 863,
+      "episodes_expected": 6904,
+      "num_batches": 54,
+      "upper_bound_rollout_steps": 42105,
+      "frames_selected_sum": 400135
+    },
+    "sensitivity_upper_bound": [
+      {
+        "per_step_ms": 20,
+        "fixed_one_rollout_h": 0.025,
+        "fixed_one_total_h": 0.067,
+        "full_rollout_h": 0.234,
+        "full_total_h": 0.276,
+        "all_8_total_h": 0.744
+      },
+      {
+        "per_step_ms": 30,
+        "fixed_one_rollout_h": 0.038,
+        "fixed_one_total_h": 0.08,
+        "full_rollout_h": 0.351,
+        "full_total_h": 0.393,
+        "all_8_total_h": 0.949
+      },
+      {
+        "per_step_ms": 50,
+        "fixed_one_rollout_h": 0.063,
+        "fixed_one_total_h": 0.105,
+        "full_rollout_h": 0.585,
+        "full_total_h": 0.626,
+        "all_8_total_h": 1.36
+      },
+      {
+        "per_step_ms": 80,
+        "fixed_one_rollout_h": 0.101,
+        "fixed_one_total_h": 0.143,
+        "full_rollout_h": 0.936,
+        "full_total_h": 0.977,
+        "all_8_total_h": 1.976
+      },
+      {
+        "per_step_ms": 100,
+        "fixed_one_rollout_h": 0.126,
+        "fixed_one_total_h": 0.168,
+        "full_rollout_h": 1.17,
+        "full_total_h": 1.211,
+        "all_8_total_h": 2.386
+      },
+      {
+        "per_step_ms": 120,
+        "fixed_one_rollout_h": 0.151,
+        "fixed_one_total_h": 0.193,
+        "full_rollout_h": 1.404,
+        "full_total_h": 1.445,
+        "all_8_total_h": 2.797
+      },
+      {
+        "per_step_ms": 150,
+        "fixed_one_rollout_h": 0.189,
+        "fixed_one_total_h": 0.231,
+        "full_rollout_h": 1.754,
+        "full_total_h": 1.796,
+        "all_8_total_h": 3.412
+      }
+    ],
+    "budget_snapshot": {
+      "gpu_budget_h": 36.0,
+      "gpu_used_seconds_estimate_at_dry_run": 60955.0,
+      "gpu_used_h_at_dry_run": 16.932,
+      "gpu_remaining_h_at_dry_run": 19.068,
+      "note": "snapshot from PROJECT_STATE.json at dry-run time; training still consumes budget until exit"
+    },
+    "video_time_note": "Even the conservative 150 ms/step upper bound for all 8 evals plus ~3.4 h training remaining at dry-run is well within the 36 GPU-hour budget snapshot; A can use the table to reserve video/analysis time."
+  }
+}

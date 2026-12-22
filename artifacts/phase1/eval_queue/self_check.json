@@ -1,0 +1,120 @@
+{
+  "mode": "self-check",
+  "ts": "2026-12-22T09:24:54+08:00",
+  "checks": {
+    "manifest": {
+      "fixed_clips": 55,
+      "full_clips": 863,
+      "fixed_categories": 28,
+      "all_categories": 28,
+      "manifest_sha256": {
+        "fixed_seed42.json": "7ac33710c383727ee76e135a22a108aa8493869d1e924b19755ef161bc5ca8c2",
+        "pairings_863.json": "377b4714c792389381c70bb290bfc3eed81d4d51d691f0ab3c2fefca38d5f19f"
+      },
+      "ok": true
+    },
+    "hook": {
+      "path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+      "sha256": "92180e5c644061909cbabcd23da1692c5246c9ab06bc1cb91aa2e01828a20029",
+      "size_bytes": 7584,
+      "targets_only_mesh_terrains": true,
+      "no_probe_refs": true
+    },
+    "p1eval_select_check": {
+      "exitcode": 0,
+      "ok": true,
+      "stdout_head": "{\n \"matched\": 55,\n \"unique_matched\": 55,\n \"missing\": [],\n \"extra\": [],\n \"duplicate_hits\": 0,\n \"dot_literal\": {\n  \"name\": \"right_45_walk0.6s_step1.2s\",\n  \"self_matches\": true,\n  \"mutated_matches_fixed_regex\": false,\n  \"unescaped_dot_would_match_mutated\": true\n },\n \"ok\": true\n}\n",
+      "stderr": ""
+    },
+    "p1eval_aggregate_self_check": {
+      "exitcode": 0,
+      "ok": true,
+      "stdout_head": "{\n \"fixture\": {\n  \"ok\": true,\n  \"rates_ok\": true,\n  \"family_kept\": true,\n  \"duplicate_basename_refused\": true,\n  \"categories\": [\n   \"motions/climbing\",\n   \"motions/ground_recovery\"\n  ]\n },\n \"pairings\": {\n  \"clips\": 863,\n  \"unique_motion_name\": true,\n  \"unique_motion_file\": true,\n  \"eval_family_count",
+      "stderr": ""
+    },
+    "queue_plan": {
+      "steps": [
+        [
+          "01_fixed_1000",
+          "fixed",
+          1000
+        ],
+        [
+          "02_fixed_5000",
+          "fixed",
+          5000
+        ],
+        [
+          "03_fixed_10000",
+          "fixed",
+          10000
+        ],
+        [
+          "04_fixed_15000",
+          "fixed",
+          15000
+        ],
+        [
+          "05_fixed_20000",
+          "fixed",
+          20000
+        ],
+        [
+          "06_fixed_25000",
+          "fixed",
+          25000
+        ],
+        [
+          "07_fixed_30000",
+          "fixed",
+          30000
+        ],
+        [
+          "08_full_30000",
+          "full",
+          30000
+        ]
+      ],
+      "fixed_batches": 4,
+      "full_batches": 54,
+      "fixed_episodes": 440,
+      "full_episodes": 6904,
+      "ok": true
+    },
+    "synthetic_validator_pass": {
+      "ok": true,
+      "errors": [],
+      "coverage": {
+        "expected_clips": 55,
+        "observed_clips": 55,
+        "clip_ids_match_expected_order": true,
+        "expected_episodes_denominator": 440,
+        "observed_episodes_sum": 440,
+        "finished_episodes_sum": 440,
+        "unfinished_sum": 0,
+        "batch_lines_found": 4,
+        "expected_batches": 4
+      }
+    },
+    "synthetic_validator_detects_bad_denominator": {
+      "ok": true,
+      "error_count": 6,
+      "first_errors": [
+        "right_45_walk0.6s_step1.2s: episodes=7 != 8",
+        "right_45_walk0.6s_step1.2s: max_xy_episodes length 8 != finished 7",
+        "total episodes 439 != expected 440"
+      ]
+    }
+  },
+  "errors": [],
+  "ok": true,
+  "ok_checks": {
+    "manifest": true,
+    "hook": true,
+    "p1eval_select_check": true,
+    "p1eval_aggregate_self_check": true,
+    "queue_plan": true,
+    "synthetic_validator_pass": true,
+    "synthetic_validator_detects_bad_denominator": true
+  }
+}
