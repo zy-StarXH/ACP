@@ -95,3 +95,7 @@ C ctx_d5ead17074f6 采集与视频准备完成。A 已复核 CPU 编译和队列
 首组缓存覆盖已修复，补充核验通过，最终缓存命中数未知。保留01，12:42:44 仅续跑02–08。队列200303，通知200778，查 artifacts/phase1/eval_queue/queue_state.json 和 queue_run_02_08.log。B 任务完成仅指修复和启动。最终汇总须结合 supplemental/01_fixed_1000/supplemental_validation.json，勿重复跑01。
 
 2026-12-22 13:39:05 续跑七组 exit 0。通知器汇总误报，A 使用 scripts/p1summary.py 核对全 9984 回合，固定最高 73/440，全量 825/6904。C 渲染，D 复核，B 离线修复通知。无需再运行 GPU 评估。
+
+## Phase 1 最终快照
+
+H0_S1_HeightMap_Seed42 已完成。入口 docs/phase1_report.md 与 reports/ACP_Phase1.pdf。7 个固定检查点中第 30000 轮得分最高，73/440。最终全量 825/6904，提前终止 88.05%。保留成对权重、报告、十段真实视频及证据包。首组补充验收与通知器离线修复通过，独立复核通过。后续优先排查前几秒脚部偏差。暂缓 Stage 2，等待新授权，禁止自动重跑。

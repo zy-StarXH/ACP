@@ -13,7 +13,8 @@
     "mjlab_e10": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
     "phase0_report": "a1f915b06b41e25a5815ff9dea58ae57fa516d95",
     "supplement_report": "8ed8efbcbdb5f734f5f5778b38a87e848ec4462e",
-    "InstinctMJ_phase1": "bfe11a7e8c6200d67b936192b1fa52320a105326"
+    "InstinctMJ_phase1": "bfe11a7e8c6200d67b936192b1fa52320a105326",
+    "phase1_delivery": "9b2f0aedcdb149dba1db3351efe2074e568157aa"
   },
   "completed_tasks": [
     "恢复检查",
@@ -45,16 +46,13 @@
     "首组440回合补充校验通过，缓存记录隔离修复及CPU回归通过",
     "续跑7组全部正常结束，通知器误报待离线修复",
     "逐动作核验9984回合并汇总图表，最终全量825/6904",
-    "通知器补充验收误报离线修复"
+    "通知器补充验收误报离线修复",
+    "D独立审查及数字复核",
+    "10段视频与7页报告归档",
+    "交付压缩包校验通过"
   ],
-  "running_tasks": [
-    "视频验收",
-    "独立审查勘误",
-    "最终报告"
-  ],
-  "pending_tasks": [
-    "报告与交付"
-  ],
+  "running_tasks": [],
+  "pending_tasks": [],
   "failed_tasks": [],
   "workers": [
     {
@@ -300,9 +298,11 @@
       "terminal": "term_c7debb70-7670-483a-8ad0-6724b7d83101",
       "dispatchId": "ctx_923e49bb7e14",
       "taskId": "task_f23f2f17734b",
-      "status": "in_progress",
+      "status": "succeeded",
       "task": "视频",
-      "spec": "configs/p1video_run.md"
+      "spec": "configs/p1video_run.md",
+      "result": "10段四画面视频通过解码、评分和步数核对",
+      "report": "artifacts/phase1/videos/README.md"
     },
     {
       "role": "D",
@@ -339,9 +339,11 @@
       "terminal": "term_2b692790-c4ca-444a-94ee-f929b642da44",
       "dispatchId": "ctx_f6dee5c65343",
       "taskId": "task_cbbc0781b1d0",
-      "status": "in_progress",
+      "status": "succeeded",
       "task": "审查数字勘误",
-      "spec": "configs/p1review_final.md"
+      "spec": "configs/p1review_final.md",
+      "result": "逐回合复核成功数1152，固定集初始接触9次，全量0次",
+      "report": "artifacts/phase1/review/final.md"
     }
   ],
   "pause_reason": null,
@@ -482,12 +484,19 @@
     "artifacts/phase1/summary/categories.csv",
     "artifacts/phase1/summary/categories.png",
     "artifacts/phase1/summary/fixed.png",
-    "artifacts/phase1/eval_queue/supplemental/notify_fix/offline_regression_results.json"
+    "artifacts/phase1/eval_queue/supplemental/notify_fix/offline_regression_results.json",
+    "artifacts/phase1/review/final.md",
+    "reports/ACP_Phase1.pdf",
+    "reports/ACP_Phase1_evidence.zip",
+    "reports/ACP_Phase1_videos.zip",
+    "reports/H0_30000_checkpoint.zip",
+    "docs/phase1_report.md",
+    "artifacts/phase1/videos/capture_verify.json"
   ],
   "active_processes": [],
-  "status": "RUNNING",
-  "next_action": "复核8组评估及视频，完成报告。",
-  "updated_at": "2026-12-22T13:46:17.217570+08:00",
+  "status": "COMPLETED",
+  "next_action": "Phase 1 已完成。等待用户新指令，不自动重训或进入下一阶段。",
+  "updated_at": "2026-12-22T13:51:01.700468+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -506,5 +515,14 @@
   "training_log": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
   "last_verified_checkpoint": 30000,
   "training_end": "2026-12-22T12:20:25+08:00",
-  "evaluation_start": "2026-12-22T12:26:35+08:00"
+  "evaluation_start": "2026-12-22T12:26:35+08:00",
+  "phase1_results": {
+    "best_fixed_iteration": 30000,
+    "fixed_successes": 73,
+    "fixed_trials": 440,
+    "full_successes": 825,
+    "full_trials": 6904,
+    "stage2_recommended": false,
+    "report": "reports/ACP_Phase1.pdf"
+  }
 }

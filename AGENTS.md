@@ -7,3 +7,5 @@ A 负责 Git、状态、调度和报告。B 独占 .conda/acp 依赖写入，负
 用户指定 Cursor Opus 5.5 使用 Medium（claude-opus-5-5-medium），Grok 4.7 仍为 High。
 
 Phase 1 由 B 独占 GPU 执行性能测试、训练与监控。A 不接手 Worker 任务，负责决策、核验、状态与报告。Claude 必须以 --permission-mode auto --model 'deepseek-v4.1-flash[1m]' --effort max 在 Orca 终端启动，再用 worker-start --terminal 派发，核实 auto mode on。Cursor 使用已登录原版及 Run Everything。
+
+Phase 1 已验收归档。仅授权的一次 30000 轮训练和 8 组评估均已完成。已有结果见 docs/phase1_report.md。不得由恢复流程再次启动训练、评估、Stage 2 或深度改造。等待用户下一阶段指令。
