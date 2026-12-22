@@ -1,0 +1,1 @@
+原D Opus Medium，cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh 读AGENTS.md和状态，仅CPU只读独立审查最终训练与评估，禁止跑仿真或重训。核对优化器计数、robust判据、固定7组全量1组、首组补充校验与通知器误报、采集质量、比较限制、失败原因和Stage2建议。查有无足以推翻结果的错误。只写 artifacts/phase1/review/final.md，勿改Git状态或其他文件，尽快回报。
