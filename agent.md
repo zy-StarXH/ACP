@@ -89,3 +89,5 @@ C ctx_d5ead17074f6 采集与视频准备完成。A 已复核 CPU 编译和队列
 最终曲线和 H0_30000.zip 已复核。真实奖励曲线末点 29900，退出后显存 139 MiB 不纳入训练统计。B 预检已通过，等待原队列通知。
 
 12:26:35 原 B 后台启动 8 组串行 robust 队列 PID 196626。首组子进程 196630，seed 42、model_1000.pt、轨迹开关与无损缓存已核实。恢复先读 artifacts/phase1/eval_queue/queue_state.json、queue_run.log 及当前组 eval.log，不重复启动。
+
+12:34:39 队列196626停止，首组 exit0，校验失败。缓存日志 PID198368 不同于评估 PID196630。已发 msg_33090b3d8066 由原B处理并串行恢复。A核对440条轨迹及上游评分一致，保留原件。不要把 failed=False 单独当成通过，illegal_reset_contact 有一例未正常完成且 failed=False。

@@ -44,13 +44,15 @@
     "30000轮曲线与CSV逐点核验及打包"
   ],
   "running_tasks": [
-    "B 串行 robust 评估与被动采集，已启动 01_fixed_1000"
+    "原B排查聚合进程覆盖缓存记录并隔离验证"
   ],
   "pending_tasks": [
     "固定与全量评估",
     "视频、独立审查及报告"
   ],
-  "failed_tasks": [],
+  "failed_tasks": [
+    "01_fixed_1000 首次队列验收失败，缓存记录被另一进程写成零读取。详见 artifacts/phase1/eval_queue/results/01_fixed_1000/validation.json"
+  ],
   "workers": [
     {
       "role": "B",
@@ -412,19 +414,15 @@
     "artifacts/phase1/train/reward_learn_end.json",
     "artifacts/phase1/curves/30000/manifest.json",
     "artifacts/phase1/curves/H0_30000.zip",
-    "artifacts/phase1/eval_queue/run_launch_meta.json"
+    "artifacts/phase1/eval_queue/run_launch_meta.json",
+    "artifacts/phase1/eval_queue/results/01_fixed_1000/validation.json",
+    "artifacts/phase1/eval_queue/results/01_fixed_1000/eval.log",
+    "artifacts/phase1/eval_queue/results/01_fixed_1000/robust_fixed_seed42.json.capture/manifest.json"
   ],
-  "active_processes": [
-    {
-      "pid": 196626,
-      "role": "robust_queue",
-      "state": "artifacts/phase1/eval_queue/queue_state.json",
-      "log": "artifacts/phase1/eval_queue/queue_run.log"
-    }
-  ],
+  "active_processes": [],
   "status": "RUNNING",
-  "next_action": "等待首组结果，核对440回合、逐动作评分和轨迹完整性，禁止重复启动。",
-  "updated_at": "2026-12-22T12:28:02.824195+08:00",
+  "next_action": "首组退出0但缓存记录校验失败，保留原件，核实补充证据后由原B串行继续。",
+  "updated_at": "2026-12-22T12:35:48.757293+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -436,7 +434,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 72545,
+  "gpu_used_seconds_estimate": 73030,
   "experiment": "H0_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-21T16:40:09+08:00",
