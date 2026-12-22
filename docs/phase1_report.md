@@ -230,3 +230,11 @@ flowchart LR
 ![训练回合与提前终止](../artifacts/phase1/curves/25000/episode.png)
 
 [世界模型](../artifacts/phase1/curves/25000/wm.png) · [奖励](../artifacts/phase1/curves/25000/reward.png) · [策略与价值](../artifacts/phase1/curves/25000/actor_critic.png) · [显存与速度](../artifacts/phase1/curves/25000/gpu_speed.png)
+
+### 训练结束后的评估计划
+
+[串行队列说明](../artifacts/phase1/eval_queue/README.md)与[检查结果](../artifacts/phase1/eval_queue/self_check.json)已归档。12 月 22 日 09:26 用 `python scripts/p1robust_queue.py --no-write-plan` 复核时，训练仍在运行，尚无第 30000 轮权重，执行条件未满足。未启动评估。
+
+按 7 组固定 55 条动作和 1 组全量 863 条动作，每条独立评估 8 次，总计 9984 回合。固定集合在全量中有重叠，两种口径分开报告。以固定集合逐动作等权 robust 成功率比较七个检查点，全量结果仅用于最终检查点。未完成回合保留在分母。按每次启动 150 秒、每个向量步 20–150 毫秒、82 批每批最多 2500 步，假设每批跑满，估算为 1.47–8.88 小时，具体以执行记录为准。
+
+按各批最长参考动作帧数估算更贴近本数据集，共 7 × 4542 + 42105 = 73899 个向量步。沿用上述单步假设，得到约 0.74–3.41 小时。此数不含视频渲染，评估尚无 GPU 实测速度。

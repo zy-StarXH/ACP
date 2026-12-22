@@ -37,11 +37,12 @@
     "15000轮曲线和原始数据复核",
     "第20000轮权重、更新次数与训练趋势复核",
     "两万轮图表、CSV与监控哈希核验",
-    "25000轮权重、更新次数、图表和预算核验"
+    "25000轮权重、更新次数、图表和预算核验",
+    "评估队列CPU自检及执行条件复核"
   ],
   "running_tasks": [
     "节点E 训练至30000轮",
-    "B 串行评估队列CPU准备",
+    "C 逐回合记录与视频准备",
     "后台监控与里程碑通知"
   ],
   "pending_tasks": [
@@ -234,11 +235,23 @@
       "effort": "max",
       "permission": "auto",
       "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
-      "status": "in_progress",
+      "status": "succeeded",
       "spec": "configs/p1eval_queue.md",
-      "result": null,
-      "report": null,
+      "result": "CPU预检通过，训练未退出，未执行评估",
+      "report": "artifacts/phase1/eval_queue/README.md",
       "task": "评估队列CPU准备"
+    },
+    {
+      "role": "C",
+      "agent": "Cursor",
+      "model": "grok-4.7-high",
+      "permission": "Run Everything",
+      "terminal": "term_c7debb70-7670-483a-8ad0-6724b7d83101",
+      "dispatchId": "ctx_d5ead17074f6",
+      "taskId": "task_601d8f10fd65",
+      "task": "逐回合指标与视频CPU准备",
+      "spec": "configs/p1capture.md",
+      "status": "in_progress"
     }
   ],
   "pause_reason": null,
@@ -358,7 +371,11 @@
     "artifacts/phase1/train/audit_25000.json",
     "artifacts/phase1/train/reward_25000.json",
     "experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_25000.pt",
-    "experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_25000.pt"
+    "experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_25000.pt",
+    "artifacts/phase1/eval_queue/README.md",
+    "artifacts/phase1/eval_queue/self_check.json",
+    "artifacts/phase1/eval_queue/precheck_execute.json",
+    "artifacts/phase1/eval_queue/plan.json"
   ],
   "active_processes": [
     {
@@ -379,8 +396,8 @@
     }
   ],
   "status": "RUNNING",
-  "next_action": "复核评估脚本，确认正式训练完成后再串行评估，禁止重复启动。",
-  "updated_at": "2026-12-22T09:07:16.725540+08:00",
+  "next_action": "复核被动记录脚本，等待训练正常退出及30000双文件，串行评估前重查状态。",
+  "updated_at": "2026-12-22T09:27:36.688978+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -392,7 +409,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 60955,
+  "gpu_used_seconds_estimate": 62175,
   "experiment": "H0_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-21T16:40:09+08:00",
