@@ -117,6 +117,261 @@ def pid_alive(pid: int) -> bool:
         return False
 
 
+KNOWN_CACHE_OVERWRITE_ERRORS = frozenset(
+    {
+        "cache lossless_verified=None",
+        "cache canonical parse hashes missing/different",
+        "cache misses<1 (first load not recorded)",
+    }
+)
+SUPPLEMENT_REQUIRED_FILES = (
+    "supplemental_validation.json",
+    "cache_independent_verification.json",
+    "capture_audit.json",
+    "capture_summary.json",
+    "upstream_validation.json",
+    "original_failed_state_manifest.json",
+)
+SUPPLEMENT_REQUIRED_COMPONENTS = (
+    "cache_independent_ok",
+    "capture_audit_ok",
+    "trajectory_ok",
+    "upstream_raw_log_seed_aggregate_ok",
+    "original_files_untouched_by_supplement",
+    "original_validation_json_preserved_ok_false",
+)
+SUPPLEMENT_REQUIRED_CACHE_CHECKS = (
+    "exactly_one_first_load_log_line",
+    "log_path_matches_metadata",
+    "log_size_matches_current_metadata",
+    "log_lossless_verified_true",
+    "log_canonical_sha_equals_independent_parse1",
+    "independent_parse1_equals_parse2",
+    "metadata_raw_sha_matches_preflight_before_training",
+    "timeline_cache_marker_present_and_matches",
+    "first_load_marker_emitted_in_miss_branch",
+    "overwritten_cache_matches_aggregate_pid198368_zero_reads",
+)
+SUPPLEMENT_REQUIRED_ORIGINAL_FILES = (
+    "robust_fixed_seed42.json",
+    "robust_fixed_seed42.json.seed.json",
+    "robust_fixed_seed42.json.by_category.json",
+    "eval.log",
+    "validation.json",
+    "step.json",
+    "metadata_cache_verification.json",
+    "timeline.json",
+    "robust_fixed_seed42.json.capture/manifest.json",
+    "robust_fixed_seed42.json.capture/episodes.json",
+)
+
+
+def validate_supplement_bundle(supp_dir: Path, step_dir: Path) -> tuple[bool, dict]:
+    """Strictly validate completeness/integrity of the 01_fixed_1000 supplement."""
+    checks: dict[str, bool] = {}
+    errors: list[str] = []
+
+    def chk(name: str, cond) -> bool:
+        val = bool(cond)
+        checks[name] = val
+        if not val:
+            errors.append(name)
+        return val
+
+    for name in SUPPLEMENT_REQUIRED_FILES:
+        chk(f"file_exists:{name}", (supp_dir / name).is_file())
+    supp = load_json(supp_dir / "supplemental_validation.json")
+    if not isinstance(supp, dict):
+        return False, {"checks": checks, "errors": errors + ["supplemental_validation missing/not dict"]}
+    chk("supplement_ok_true", supp.get("ok") is True)
+    comp = supp.get("components") if isinstance(supp.get("components"), dict) else {}
+    for k in SUPPLEMENT_REQUIRED_COMPONENTS:
+        chk(f"component:{k}", comp.get(k) is True)
+    fg = supp.get("first_group") if isinstance(supp.get("first_group"), dict) else {}
+    chk("fg_step_id", fg.get("step_id") == "01_fixed_1000")
+    chk("fg_checkpoint_iteration", fg.get("checkpoint_iteration") == 1000)
+    chk("fg_cohort", fg.get("cohort") == "fixed")
+    chk("fg_episodes_expected_440", fg.get("episodes_expected") == 440)
+    chk("fg_episodes_captured_440", fg.get("episodes_captured") == 440)
+    chk("fg_clips_55", fg.get("clips") == 55)
+    chk("fg_episodes_per_clip_8", fg.get("episodes_per_clip") == [8])
+    chk("fg_capture_audit_ok", fg.get("capture_audit_ok") is True)
+    chk("fg_trajectory_audit_ok", fg.get("trajectory_audit_ok") is True)
+    traj = fg.get("trajectories") if isinstance(fg.get("trajectories"), dict) else {}
+    chk("fg_traj_expected_55", traj.get("expected_files") == 55)
+    chk("fg_traj_present_55", traj.get("files_present") == 55)
+    chk("fg_traj_samples_positive", type(traj.get("samples")) is int and traj.get("samples") > 0)
+    chk("fg_traj_bad_arrays_zero", traj.get("bad_arrays_count") == 0)
+    chk("fg_traj_under_1gib", traj.get("under_1gib") is True)
+    outcomes = fg.get("outcomes") if isinstance(fg.get("outcomes"), dict) else {}
+    chk("fg_outcomes_sum_440", sum(int(v) for v in outcomes.values() if isinstance(v, int) and not isinstance(v, bool)) == 440 and bool(outcomes))
+    overall = fg.get("upstream_overall") if isinstance(fg.get("upstream_overall"), dict) else {}
+    chk("fg_overall_four_rates_finite", all(isinstance(overall.get(k), (int, float)) and not isinstance(overall.get(k), bool) and math.isfinite(float(overall[k])) and 0.0 <= float(overall[k]) <= 1.0 for k in ("survive", "success", "strict_success", "label_agreement")))
+    report_files = supp.get("report_files") if isinstance(supp.get("report_files"), list) else []
+    rbasenames = {Path(str(x)).name for x in report_files if isinstance(x, str)}
+    for name in SUPPLEMENT_REQUIRED_FILES:
+        chk(f"report_listed:{name}", name in rbasenames and (supp_dir / name).is_file())
+
+    cache_v = load_json(supp_dir / "cache_independent_verification.json")
+    chk("cache_report_dict", isinstance(cache_v, dict))
+    if isinstance(cache_v, dict):
+        chk("cache_error_level_ok", cache_v.get("error_level_cache_conditions_ok") is True)
+        cc = cache_v.get("error_level_cache_conditions") if isinstance(cache_v.get("error_level_cache_conditions"), dict) else {}
+        for k in SUPPLEMENT_REQUIRED_CACHE_CHECKS:
+            chk(f"cache_cond:{k}", cc.get(k) is True)
+        ow = ((cache_v.get("overwritten_cache_file_forensics") or {}).get("current_content") or {}) if isinstance(cache_v.get("overwritten_cache_file_forensics"), dict) else {}
+        chk("cache_overwrite_pid198368_zero_reads", ow.get("pid") == 198368 and ow.get("hits") == 0 and ow.get("misses") == 0 and ow.get("verification") is None)
+        lines = cache_v.get("raw_log_first_load_lines") if isinstance(cache_v.get("raw_log_first_load_lines"), list) else []
+        indep = cache_v.get("independent_metadata_parse") if isinstance(cache_v.get("independent_metadata_parse"), dict) else {}
+        chk("cache_log_line_single_lossless", len(lines) == 1 and lines[0].get("lossless") == "True" and lines[0].get("sha") == indep.get("canonical_sha256_parse1") == indep.get("canonical_sha256_parse2"))
+        chk("cache_independent_double_parse_equal", indep.get("lossless_parse_equal") is True and indep.get("raw_sha256") == indep.get("preflight_raw_sha256"))
+
+    cap_audit = load_json(supp_dir / "capture_audit.json")
+    chk("capture_audit_report_dict", isinstance(cap_audit, dict))
+    if isinstance(cap_audit, dict):
+        audit = cap_audit.get("audit") if isinstance(cap_audit.get("audit"), dict) else {}
+        chk("capture_audit_rc0", cap_audit.get("returncode") == 0)
+        chk("capture_audit_ok", audit.get("ok") is True)
+        chk("capture_audit_errors_empty", audit.get("errors") == [] and audit.get("error_count", 0) == 0)
+        man = audit.get("manifest") if isinstance(audit.get("manifest"), dict) else {}
+        chk("capture_manifest_complete_no_errors", man.get("complete") is True and man.get("errors") == [])
+        chk("capture_audit_episodes_440", audit.get("episodes_count") == 440 and audit.get("expected_episodes") == 440)
+        chk("capture_audit_clips_55", audit.get("clips_checked") == 55 and audit.get("per_clip_counts_all_matched") is True)
+        atraj = audit.get("trajectories") if isinstance(audit.get("trajectories"), dict) else {}
+        chk("capture_audit_traj_ok", atraj.get("files_present") == 55 and atraj.get("expected_files") == 55 and atraj.get("bad_arrays_count") == 0 and atraj.get("under_1gib") is True)
+
+    cap_sum = load_json(supp_dir / "capture_summary.json")
+    chk("capture_summary_dict", isinstance(cap_sum, dict))
+    if isinstance(cap_sum, dict):
+        chk("capture_summary_440_55", cap_sum.get("episodes") == 440 and cap_sum.get("clips") == 55 and cap_sum.get("episodes_per_clip_values") == [8])
+
+    upstream = load_json(supp_dir / "upstream_validation.json")
+    chk("upstream_validation_dict", isinstance(upstream, dict))
+    if isinstance(upstream, dict):
+        chk("upstream_validation_ok", upstream.get("ok") is True)
+        for sec in ("raw_json", "log", "seed_sidecar", "aggregate"):
+            s = upstream.get(sec) if isinstance(upstream.get(sec), dict) else {}
+            chk(f"upstream_{sec}_ok", s.get("ok") is True)
+
+    manifest = load_json(supp_dir / "original_failed_state_manifest.json")
+    chk("manifest_dict", isinstance(manifest, dict))
+    if isinstance(manifest, dict):
+        files = manifest.get("files") if isinstance(manifest.get("files"), dict) else {}
+        chk("manifest_file_count_consistent", manifest.get("file_count") == len(files) and len(files) > 0)
+        for rel in SUPPLEMENT_REQUIRED_ORIGINAL_FILES:
+            chk(f"manifest_required:{rel}", rel in files)
+        mismatch: list[str] = []
+        for rel, info in files.items():
+            p = step_dir / rel
+            try:
+                if not p.is_file():
+                    mismatch.append(f"missing:{rel}")
+                    continue
+                if p.stat().st_size != info.get("size_bytes") or sha256_file(p) != info.get("sha256"):
+                    mismatch.append(f"changed:{rel}")
+            except Exception as exc:  # noqa: BLE001
+                mismatch.append(f"error:{rel}:{exc}")
+        chk("manifest_original_files_match_current_hashes", len(mismatch) == 0)
+        if mismatch:
+            errors.append(f"manifest mismatches: {mismatch[:5]}")
+
+    detail = {
+        "checks": checks,
+        "errors": errors,
+        "supplemental_validation_sha256": sha256_file(supp_dir / "supplemental_validation.json") if (supp_dir / "supplemental_validation.json").is_file() else None,
+    }
+    return all(checks.values()), detail
+
+
+def first_group_supplement_eligible(
+    supp_dir: Path, step_dir: Path, meta, val
+) -> tuple[bool, dict]:
+    """Strict gate for the preserved 01_fixed_1000 cache-overwrite failure only.
+
+    Allows original meta.status == 'failed' (not only 'completed') ONLY when:
+    - original validation failed solely by the three known overwritten-cache
+      errors, all non-cache sections are ok, metadata_cache is the zero-read
+      overwrite record with log marker, coverage is complete;
+    - original meta has exitcode 0, timed_out False, no pause/signal, validation_ok False;
+    - supplement bundle is complete/integrity-valid with capture+traj pass.
+    Any other failure/timeout/signal/missing evidence is rejected.
+    """
+    checks: dict[str, bool] = {}
+    errors: list[str] = []
+
+    def chk(name: str, cond) -> bool:
+        val_ = bool(cond)
+        checks[name] = val_
+        if not val_:
+            errors.append(name)
+        return val_
+
+    bundle_ok, bundle_detail = validate_supplement_bundle(supp_dir, step_dir)
+    chk("supplement_bundle_valid", bundle_ok)
+    if not bundle_ok:
+        errors.extend([f"bundle:{e}" for e in bundle_detail.get("errors", [])])
+    if not isinstance(meta, dict) or not isinstance(val, dict):
+        return False, {"checks": checks, "errors": errors + ["missing original meta/validation"], "bundle_detail": bundle_detail}
+    chk("meta_step_id", meta.get("step_id") == "01_fixed_1000")
+    chk("meta_cohort", meta.get("cohort") == "fixed")
+    chk("meta_iteration", meta.get("iteration") == 1000)
+    chk("meta_status_failed_known_case", meta.get("status") == "failed")
+    chk("meta_exitcode_zero_int", type(meta.get("exitcode")) is int and meta.get("exitcode") == 0)
+    chk("meta_timed_out_false", meta.get("timed_out") is False)
+    chk("meta_pause_detected_none", meta.get("pause_detected") is None)
+    chk("meta_queue_signal_none", meta.get("queue_signal") is None)
+    chk("meta_validation_ok_false", meta.get("validation_ok") is False)
+    chk("meta_no_error_field", not meta.get("error"))
+    m_errs = meta.get("validation_errors")
+    chk(
+        "meta_validation_errors_exact_known_cache_only",
+        isinstance(m_errs, list)
+        and len(m_errs) == len(KNOWN_CACHE_OVERWRITE_ERRORS)
+        and all(isinstance(x, str) for x in m_errs)
+        and set(m_errs) == KNOWN_CACHE_OVERWRITE_ERRORS,
+    )
+    chk("meta_validation_error_count", meta.get("validation_error_count") == len(KNOWN_CACHE_OVERWRITE_ERRORS))
+    chk("validation_ok_false", val.get("ok") is False)
+    v_errs = val.get("errors")
+    chk(
+        "validation_errors_exact_known_cache_only",
+        isinstance(v_errs, list)
+        and len(v_errs) == len(KNOWN_CACHE_OVERWRITE_ERRORS)
+        and all(isinstance(x, str) for x in v_errs)
+        and set(v_errs) == KNOWN_CACHE_OVERWRITE_ERRORS,
+    )
+    chk("validation_error_count_matches", isinstance(v_errs, list) and val.get("error_count") == len(v_errs))
+    for sec in ("raw_json", "log", "seed_sidecar", "aggregate"):
+        s = val.get(sec) if isinstance(val.get(sec), dict) else {}
+        chk(f"validation_{sec}_ok_true", s.get("ok") is True)
+    mc = val.get("metadata_cache") if isinstance(val.get("metadata_cache"), dict) else {}
+    chk("validation_cache_ok_false", mc.get("ok") is False)
+    chk(
+        "validation_cache_zero_read_overwrite_forensics",
+        mc.get("exists") is True
+        and mc.get("hits") == 0
+        and mc.get("misses") == 0
+        and mc.get("total_metadata_loads") == 0
+        and mc.get("lossless_verified") is None
+        and mc.get("log_marker") is True,
+    )
+    cov = val.get("coverage") if isinstance(val.get("coverage"), dict) else {}
+    chk(
+        "validation_coverage_complete",
+        cov.get("expected_clips") == 55
+        and cov.get("observed_clips") == 55
+        and cov.get("clip_ids_match_expected_order") is True
+        and cov.get("expected_episodes_denominator") == 440
+        and cov.get("observed_episodes_sum") == 440
+        and cov.get("finished_episodes_sum") == 440
+        and cov.get("unfinished_sum") == 0
+        and cov.get("batch_lines_found") == 4
+        and cov.get("expected_batches") == 4,
+    )
+    detail = {"checks": checks, "errors": errors, "bundle_detail": bundle_detail}
+    return all(checks.values()), detail
+
+
 class Notifier:
     def __init__(self, args):
         self.interval = float(args.interval)
@@ -141,31 +396,39 @@ class Notifier:
         self.state.setdefault("last_progress_signature", None)
         self.state.setdefault("startup_handoff_receipt", None)
         self.supp_dir = QUEUE_DIR / "supplemental" / "01_fixed_1000"
+        self.step01_dir = RESULTS / "01_fixed_1000"
         self.supplement = load_json(self.supp_dir / "supplemental_validation.json")
-        self.supp_ok = bool(isinstance(self.supplement, dict) and self.supplement.get("ok") is True)
+        self.supp_ok, self.supp_detail = validate_supplement_bundle(self.supp_dir, self.step01_dir)
         self.manifests = self._load_manifests()
         self.stopped = False
         # A-authorized supplemental verification of preserved attempt1 first group:
-        # mark step 01 complete so a continuation queue (steps 02-08) can finalize.
+        # mark step 01 complete ONLY under the strict known cache-overwrite gate
+        # (original meta.status failed with exitcode 0, only known cache errors,
+        # complete/integrity-valid supplement, capture/trajectory pass).
         if self.supp_ok and "01_fixed_1000" not in self.state["processed_steps"]:
-            fg = self.supplement.get("first_group") or {}
-            self.state["processed_steps"]["01_fixed_1000"] = {
-                "status": "completed",
-                "validation_ok": None,
-                "supplemental_validation_ok": True,
-                "capture_ok": bool(fg.get("capture_audit_ok")),
-                "duration_s": None,
-                "exitcode": 0,
-                "capture_episodes_count": fg.get("episodes_captured"),
-                "capture_clips_checked": fg.get("clips"),
-                "capture_trajectories": fg.get("trajectories"),
-                "errors": [],
-                "note": "Attempt1 first-group raw result preserved; original validation.json ok=false for overwritten cache file retained; supplemental independent verification ok=true (A-authorized).",
-            }
-            self.state["first_group_done"] = True
-            self.state["first_group_ok"] = True
-            self.state["first_group_supplemental"] = True
-            self.save()
+            meta1 = load_json(self.step01_dir / "step.json")
+            val1 = load_json(self.step01_dir / "validation.json")
+            elig1, elig_detail = first_group_supplement_eligible(self.supp_dir, self.step01_dir, meta1, val1)
+            self.supp_eligibility_initial = {"ok": elig1, "detail": elig_detail}
+            if elig1:
+                fg = self.supplement.get("first_group") or {}
+                self.state["processed_steps"]["01_fixed_1000"] = {
+                    "status": "failed_known_cache_overwrite_supplemented",
+                    "validation_ok": False,
+                    "supplemental_validation_ok": True,
+                    "capture_ok": bool(fg.get("capture_audit_ok") and fg.get("trajectory_audit_ok")),
+                    "duration_s": (meta1 or {}).get("duration_s"),
+                    "exitcode": (meta1 or {}).get("exitcode"),
+                    "capture_episodes_count": fg.get("episodes_captured"),
+                    "capture_clips_checked": fg.get("clips"),
+                    "capture_trajectories": fg.get("trajectories"),
+                    "errors": [],
+                    "note": "Original step status failed due only to known cache-overwrite errors; exit0; supplemental complete capture/trajectory/upstream/cache verification ok (A-authorized).",
+                }
+                self.state["first_group_done"] = True
+                self.state["first_group_ok"] = True
+                self.state["first_group_supplemental"] = True
+                self.save()
 
     def _load_manifests(self):
         fixed = json.loads((EVAL_DIR / "fixed_seed42.json").read_text())
@@ -575,59 +838,91 @@ class Notifier:
         self.log("anomaly", step=sid, ok=False, errors=body[:300])
         self.send_orca(key, "handoff", subject, body)
 
-    def _final_handoff(self, qs: dict) -> None:
-        if "queue_final" in self.state["sent_events"] or any(k.startswith("queue_final") for k in self.state["sent_events"]):
-            return
+    def _compute_final_summary(self, qs: dict) -> tuple[dict, bool, bool, bool]:
+        """Pure final status computation (no notifications/file writes).
+
+        Step 01 may pass ONLY via the strict known-cache-overwrite supplement
+        gate (original meta.status='failed', exitcode 0, only known cache
+        validation errors, complete/integrity-valid supplement, capture+traj
+        pass). Any other status/error is rejected; normal steps require
+        meta.status=completed + validation.ok + capture_validation.ok.
+        """
         steps_processed = self.state.get("processed_steps", {})
         all_steps = {}
         all_ok = True
+        supp_used = False
         for sid, cohort, it in STEPS:
             p = self._step_paths(sid, cohort)
             meta = load_json(p["step_json"]) or {}
             val = load_json(p["validation"]) or {}
             cap = load_json(p["out_dir"] / "capture_validation.json") or {}
-            supp_case = bool(sid == "01_fixed_1000" and self.supp_ok)
-            if supp_case:
-                # Original step files preserved (original validation.json remains false);
-                # A-authorized supplemental validation covers the overwritten cache file.
-                fg = self.supplement.get("first_group") or {}
-                ok = bool(meta.get("status") == "completed" and meta.get("exitcode") == 0 and fg.get("capture_audit_ok") and self.supp_ok)
-                capture_ok = fg.get("capture_audit_ok")
-                capture_episodes = fg.get("episodes_captured")
-                trajectories = fg.get("trajectories")
+            step_ok = False
+            capture_ok = cap.get("ok") if cap else None
+            capture_episodes = cap.get("episodes_count")
+            trajectories = cap.get("trajectories")
+            supp_used_this = False
+            supp_detail = None
+            if sid == "01_fixed_1000":
+                if self.supp_ok:
+                    elig, supp_detail = first_group_supplement_eligible(self.supp_dir, self.step01_dir, meta, val)
+                else:
+                    elig = False
+                    supp_detail = {"errors": ["supplement_bundle_invalid"], "checks": {}}
+                if elig:
+                    supp_used_this = True
+                    supp_used = True
+                    step_ok = True
+                    fg = self.supplement.get("first_group") or {}
+                    capture_ok = bool(fg.get("capture_audit_ok") is True and fg.get("trajectory_audit_ok") is True)
+                    capture_episodes = fg.get("episodes_captured")
+                    trajectories = fg.get("trajectories")
+                else:
+                    step_ok = bool(meta.get("status") == "completed" and val.get("ok") is True and cap.get("ok", True))
             else:
-                ok = bool(meta.get("status") == "completed" and val.get("ok") and cap.get("ok", True))
-                capture_ok = cap.get("ok") if cap else None
-                capture_episodes = cap.get("episodes_count")
-                trajectories = cap.get("trajectories")
+                step_ok = bool(meta.get("status") == "completed" and val.get("ok") is True and cap.get("ok", True))
             # If a step was never processed by notifier (e.g. queue died), mark not ok.
             if sid not in steps_processed:
-                ok = False
-            all_ok = all_ok and ok
+                step_ok = False
+            all_ok = all_ok and step_ok
             all_steps[sid] = {
-                "ok": ok, "status": meta.get("status"), "validation_ok": val.get("ok"),
-                "supplemental_validation_ok": True if supp_case else None,
-                "capture_ok": capture_ok, "duration_s": meta.get("duration_s"),
-                "exitcode": meta.get("exitcode"), "raw": str(p["raw"]), "capture_dir": str(p["capture"]),
-                "capture_episodes": capture_episodes, "trajectories": trajectories,
+                "ok": step_ok,
+                "status": meta.get("status"),
+                "validation_ok": val.get("ok"),
+                "supplemental_validation_ok": True if supp_used_this else None,
+                "capture_ok": capture_ok,
+                "duration_s": meta.get("duration_s"),
+                "exitcode": meta.get("exitcode"),
+                "raw": str(p["raw"]),
+                "capture_dir": str(p["capture"]),
+                "capture_episodes": capture_episodes,
+                "trajectories": trajectories,
             }
+            if sid == "01_fixed_1000" and supp_detail is not None:
+                all_steps[sid]["supplement_gate_errors"] = supp_detail.get("errors", [])[:12]
         qstatus = qs.get("status")
         completed = bool(qstatus == "completed" and all_ok)
+        return all_steps, all_ok, completed, supp_used
+
+    def _final_handoff(self, qs: dict) -> None:
+        if "queue_final" in self.state["sent_events"] or any(k.startswith("queue_final") for k in self.state["sent_events"]):
+            return
+        all_steps, all_ok, completed, supp_used = self._compute_final_summary(qs)
+        qstatus = qs.get("status")
         key = "queue_final_completed" if completed else "queue_final_failed"
         if completed:
             subject = "P1 eval queue COMPLETED: all 8 robust steps validated"
             total_dur = sum(float((v or {}).get("duration_s") or 0) for v in all_steps.values())
             supp_note = ""
-            if self.supp_ok:
+            if supp_used:
                 supp_note = (
                     f" First group 01_fixed_1000 preserved from attempt1 with supplemental independent verification "
-                    f"(original validation.json ok=false retained for overwritten cache file; supplemental={self.supp_dir / 'supplemental_validation.json'} ok=true); "
+                    f"(original status failed solely for overwritten cache file, exit0, capture/trajectory pass; supplemental={self.supp_dir / 'supplemental_validation.json'} ok=true); "
                     f"continuation ran steps 02-08. "
                 )
             body = (
                 f"Serial robust evaluation queue completed all 8 steps (queue status=completed; steps_completed={qs.get('steps_completed')}).{supp_note}"
                 f" queue_pid={self.queue_pid}, total_step_duration_s~{total_dur:.1f}, "
-                f"validations all ok (step1 supplemental), capture audit all ok. Steps summary={json.dumps(all_steps, ensure_ascii=False)}. "
+                f"validations all ok (step1 known-cache-overwrite supplement), capture audit all ok. Steps summary={json.dumps(all_steps, ensure_ascii=False)}. "
                 f"Results root={RESULTS}, queue_state={QUEUE_DIR / 'queue_state.json'}, "
                 f"notifier_log={self.log_jsonl}."
             )

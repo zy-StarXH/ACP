@@ -1,0 +1,728 @@
+{
+  "ts": "2026-12-22T13:45:14+0800",
+  "script": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/supplemental/notify_fix/run_offline_regression.py",
+  "target": "/root/gpufree-data/ACP/scripts/p1robust_notify.py",
+  "target_sha256": "f390d1957e909eaba7b431c70000998c83c9c968c402c75bfd4351d6c275dc3d",
+  "cpu_only": true,
+  "notifications_sent": false,
+  "subprocess_calls": false,
+  "evaluation_or_training_started": false,
+  "positive_cases": [
+    {
+      "name": "real_preserved_01_with_meta_status_failed_known_cache_overwrite",
+      "bundle_ok": true,
+      "eligible": true,
+      "original_meta_status": "failed",
+      "original_meta_exitcode": 0,
+      "original_validation_ok": false,
+      "validation_errors": [
+        "cache lossless_verified=None",
+        "cache canonical parse hashes missing/different",
+        "cache misses<1 (first load not recorded)"
+      ],
+      "failed_gate_checks": [],
+      "failed_bundle_checks": [],
+      "ok": true
+    },
+    {
+      "name": "real_final_summary_all8_completed_with_strict_supplement_gate",
+      "queue_status": "completed",
+      "steps_completed": [
+        "02_fixed_5000",
+        "03_fixed_10000",
+        "04_fixed_15000",
+        "05_fixed_20000",
+        "06_fixed_25000",
+        "07_fixed_30000",
+        "08_full_30000"
+      ],
+      "all_ok": true,
+      "completed": true,
+      "supplement_used": true,
+      "step01": {
+        "ok": true,
+        "status": "failed",
+        "validation_ok": false,
+        "supplemental_validation_ok": true,
+        "capture_ok": true,
+        "duration_s": 484.218,
+        "exitcode": 0,
+        "raw": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/results/01_fixed_1000/robust_fixed_seed42.json",
+        "capture_dir": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/results/01_fixed_1000/robust_fixed_seed42.json.capture",
+        "capture_episodes": 440,
+        "trajectories": {
+          "expected_files": 55,
+          "files_present": 55,
+          "samples": 24383,
+          "bytes_on_disk": 6470226,
+          "raw_bytes_estimate": 3316088,
+          "raw_gib_estimate": 0.0031,
+          "under_1gib": true,
+          "bad_arrays_count": 0
+        },
+        "supplement_gate_errors": []
+      },
+      "steps_ok": {
+        "01_fixed_1000": true,
+        "02_fixed_5000": true,
+        "03_fixed_10000": true,
+        "04_fixed_15000": true,
+        "05_fixed_20000": true,
+        "06_fixed_25000": true,
+        "07_fixed_30000": true,
+        "08_full_30000": true
+      },
+      "ok": true
+    }
+  ],
+  "negative_cases": [
+    {
+      "name": "meta_status_completed_inconsistent_with_cache_failure",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_status_failed_known_case"
+      ],
+      "note": "old bug required completed; strict gate requires known failed case"
+    },
+    {
+      "name": "meta_status_timeout",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_status_failed_known_case"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_status_paused_stopped",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_status_failed_known_case"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_status_signal_stopped",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_status_failed_known_case"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_exitcode_1",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_exitcode_zero_int"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_exitcode_false_bool_not_accepted",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_exitcode_zero_int"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_timed_out_true",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_timed_out_false"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_pause_detected_set",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_pause_detected_none"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_queue_signal_set",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_queue_signal_none"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_validation_ok_true_contradiction",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_validation_ok_false"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_validation_error_extra_other",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_validation_errors_exact_known_cache_only"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_validation_error_missing_known",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_validation_errors_exact_known_cache_only"
+      ],
+      "note": ""
+    },
+    {
+      "name": "meta_error_field_nonempty",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "meta_no_error_field"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_ok_true_inconsistent",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_ok_false"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_error_extra_non_cache",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_errors_exact_known_cache_only"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_error_missing_known_subset",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_errors_exact_known_cache_only"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_raw_json_failed",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_raw_json_ok_true"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_log_failed",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_log_ok_true"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_seed_sidecar_failed",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_seed_sidecar_ok_true"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_aggregate_failed",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_aggregate_ok_true"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_cache_ok_true_inconsistent",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_cache_ok_false"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_cache_hits_nonzero",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_cache_zero_read_overwrite_forensics"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_cache_log_marker_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_cache_zero_read_overwrite_forensics"
+      ],
+      "note": ""
+    },
+    {
+      "name": "validation_coverage_mismatch",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "validation_coverage_complete"
+      ],
+      "note": ""
+    },
+    {
+      "name": "supp_ok_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "supplement_ok_true",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_component_cache_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "component:cache_independent_ok",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_component_original_preserved_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "component:original_validation_json_preserved_ok_false",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_episodes_439",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_episodes_captured_440",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_clips_54",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_clips_55",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_capture_audit_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_capture_audit_ok",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_traj_audit_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_trajectory_audit_ok",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_traj_files_54",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_traj_present_55",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_traj_bad_arrays_1",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_traj_bad_arrays_zero",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_traj_over_1gib",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_traj_under_1gib",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_outcomes_not_440",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_outcomes_sum_440",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_overall_nonfinite",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "fg_overall_four_rates_finite",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "supp_report_file_missing",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "file_exists:cache_independent_verification.json",
+        "report_listed:cache_independent_verification.json",
+        "cache_report_dict",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "cache_cond_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "cache_cond:log_lossless_verified_true",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "cache_error_level_ok_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "cache_error_level_ok",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "cache_overwritten_pid_changed",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "cache_overwrite_pid198368_zero_reads",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "cache_log_line_removed",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "cache_log_line_single_lossless",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "capture_audit_ok_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "capture_audit_ok",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "capture_audit_errors_nonempty",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "capture_audit_errors_empty",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "capture_audit_episodes_439",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "capture_audit_episodes_440",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "capture_audit_traj_bad",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "capture_audit_traj_ok",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "capture_summary_episodes_439",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "capture_summary_440_55",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "upstream_validation_ok_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "upstream_validation_ok",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "upstream_aggregate_ok_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "upstream_aggregate_ok",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "manifest_required_file_removed",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "manifest_file_count_consistent",
+        "manifest_required:validation.json",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "manifest_hash_mismatch",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "manifest_original_files_match_current_hashes",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "manifest_file_count_mismatch",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "manifest_file_count_consistent",
+        "eligible"
+      ],
+      "note": "",
+      "eligible_rejected": true
+    },
+    {
+      "name": "final_meta_status_timeout",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "completed",
+        "all_ok",
+        "step01_ok",
+        "supplement_used"
+      ],
+      "note": "",
+      "step01_gate_errors": [
+        "meta_status_failed_known_case"
+      ]
+    },
+    {
+      "name": "final_meta_exitcode_1",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "completed",
+        "all_ok",
+        "step01_ok",
+        "supplement_used"
+      ],
+      "note": "",
+      "step01_gate_errors": [
+        "meta_exitcode_zero_int"
+      ]
+    },
+    {
+      "name": "final_validation_extra_other_error",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "completed",
+        "all_ok",
+        "step01_ok"
+      ],
+      "note": ""
+    },
+    {
+      "name": "final_supplement_invalid_supp_ok_false",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "completed",
+        "all_ok",
+        "step01_ok",
+        "supplement_used"
+      ],
+      "note": "",
+      "step01_gate_errors": [
+        "supplement_bundle_invalid"
+      ]
+    },
+    {
+      "name": "final_other_step_02_failed",
+      "expected_ok": false,
+      "got_ok": false,
+      "passed": true,
+      "failed_checks": [
+        "completed",
+        "all_ok"
+      ],
+      "note": "",
+      "step01_gate_errors": []
+    }
+  ],
+  "counts": {
+    "positive_cases": 2,
+    "negative_cases": 56,
+    "negative_all_rejected": true,
+    "positive_all_accepted": true
+  },
+  "original_records_unchanged": true,
+  "unchanged_files_hash_count": 14,
+  "ok": true
+}

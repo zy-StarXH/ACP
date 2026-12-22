@@ -44,12 +44,13 @@
     "30000轮曲线与CSV逐点核验及打包",
     "首组440回合补充校验通过，缓存记录隔离修复及CPU回归通过",
     "续跑7组全部正常结束，通知器误报待离线修复",
-    "逐动作核验9984回合并汇总图表，最终全量825/6904"
+    "逐动作核验9984回合并汇总图表，最终全量825/6904",
+    "通知器补充验收误报离线修复"
   ],
   "running_tasks": [
-    "视频",
-    "独立验收",
-    "通知器离线修复"
+    "视频验收",
+    "独立审查勘误",
+    "最终报告"
   ],
   "pending_tasks": [
     "报告与交付"
@@ -310,9 +311,11 @@
       "terminal": "term_2b692790-c4ca-444a-94ee-f929b642da44",
       "dispatchId": "ctx_dd771f06c50c",
       "taskId": "task_e1fdb12f206c",
-      "status": "in_progress",
+      "status": "succeeded",
       "task": "独立验收",
-      "spec": "configs/p1review_final.md"
+      "spec": "configs/p1review_final.md",
+      "result": "独立复算确认评分，汇总数字交原D勘误",
+      "report": "artifacts/phase1/review/final.md"
     },
     {
       "role": "B",
@@ -323,9 +326,22 @@
       "terminal": "term_617a9f08-7a42-402c-8164-07523abcc181",
       "dispatchId": "ctx_3c7b5a3ca772",
       "taskId": "task_3f7ea9272ab6",
-      "status": "in_progress",
+      "status": "succeeded",
       "task": "通知器离线修复",
-      "spec": "只修复通知器误报并离线验证"
+      "spec": "只修复通知器误报并离线验证",
+      "result": "离线正例2/2与反例56/56通过",
+      "report": "artifacts/phase1/eval_queue/supplemental/notify_fix/README.md"
+    },
+    {
+      "role": "D",
+      "agent": "Cursor",
+      "model": "claude-opus-5-5-medium",
+      "terminal": "term_2b692790-c4ca-444a-94ee-f929b642da44",
+      "dispatchId": "ctx_f6dee5c65343",
+      "taskId": "task_cbbc0781b1d0",
+      "status": "in_progress",
+      "task": "审查数字勘误",
+      "spec": "configs/p1review_final.md"
     }
   ],
   "pause_reason": null,
@@ -465,12 +481,13 @@
     "artifacts/phase1/summary/scores.csv",
     "artifacts/phase1/summary/categories.csv",
     "artifacts/phase1/summary/categories.png",
-    "artifacts/phase1/summary/fixed.png"
+    "artifacts/phase1/summary/fixed.png",
+    "artifacts/phase1/eval_queue/supplemental/notify_fix/offline_regression_results.json"
   ],
   "active_processes": [],
   "status": "RUNNING",
   "next_action": "复核8组评估及视频，完成报告。",
-  "updated_at": "2026-12-22T13:44:06.416328+08:00",
+  "updated_at": "2026-12-22T13:46:17.217570+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
