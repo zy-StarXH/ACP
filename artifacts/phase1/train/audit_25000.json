@@ -1,0 +1,56 @@
+{
+  "iteration": 25000,
+  "sim_steps": 256131072,
+  "adam_steps": {
+    "optimizer_state_dict": [
+      24500
+    ],
+    "opt_v": [
+      490000
+    ],
+    "opt_wm": [
+      250000
+    ]
+  },
+  "finite_tensors": {
+    "model_state_dict": 17,
+    "policy_normalizer_state_dict": 4,
+    "optimizer_state_dict": 20,
+    "wm": 24,
+    "critic": 13,
+    "opt_v": 28,
+    "opt_wm": 38,
+    "xi_mean": 1,
+    "xi_scale": 1,
+    "bin_G": 1,
+    "bin_w_avg": 1
+  },
+  "metrics": {
+    "wm/loss": 0.04738698527216911,
+    "wm/err_8step": 0.056675706058740616,
+    "wm/contact_bce": 1.1740983724594116,
+    "policy/grad_norm": 8.738430976867676,
+    "policy/loss": -15.483510971069336,
+    "critic/value_loss": 0.8003350496292114,
+    "imagination/reward": 8.971109390258789,
+    "sim/episode_length": 78.34523010253906,
+    "sim/terminated_fraction": 0.7244094610214233,
+    "perf/skipped_iterations": 0.0
+  },
+  "timing_start": 24000,
+  "seconds_per_iteration": 2.3359529881477354,
+  "steps_s": 4383.6498645119045,
+  "elapsed_s": 59104.393565654755,
+  "remaining_h": 3.244379150205188,
+  "estimated_end": "2026-12-22T12:19:53.239540+08:00",
+  "files": {
+    "model_25000.pt": {
+      "bytes": 5634532,
+      "sha256": "527fc96f18dc30157eee09e8d5a7583ecbf3619ff52d5065c02c1d22d4c4076f"
+    },
+    "acp_state_25000.pt": {
+      "bytes": 81314057,
+      "sha256": "9cd4f195e67532b99a0bb6ecf8f0f30ddaee3f3135eaaa231af6252231c684dc"
+    }
+  }
+}

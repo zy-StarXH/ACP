@@ -207,3 +207,26 @@ flowchart LR
 ![回合长度与提前终止率](../artifacts/phase1/curves/20000/episode.png)
 
 [世界模型](../artifacts/phase1/curves/20000/wm.png) · [奖励](../artifacts/phase1/curves/20000/reward.png) · [策略与价值损失](../artifacts/phase1/curves/20000/actor_critic.png) · [显存与速度](../artifacts/phase1/curves/20000/gpu_speed.png) · [采样清单](../artifacts/phase1/curves/20000/manifest.json)
+
+## 节点 E · 第 25000 轮
+
+北京时间 12 月 22 日 09:05:13，正式训练耗时 16 小时 25 分 4 秒。[第 25000 轮核验](../artifacts/phase1/train/audit_25000.json)确认模型与状态轮次一致，检查的张量有限。25 对检查点共 2.024 GiB。世界模型、策略与价值优化器计步分别为 250000、24500、490000，累计 256131072 个真实环境转换，跳过 0 轮。
+
+| 截至该节点的 400 轮均值 | 15000 | 20000 | 25000 |
+|---|---:|---:|---:|
+| 回合长度（步） | 77.28 | 80.99 | 81.49 |
+| 提前终止占比 | 73.84% | 72.78% | 72.74% |
+| 8 步预测误差 | 0.0597 | 0.0580 | 0.0578 |
+| 接触 BCE | 1.3450 | 1.2677 | 1.2065 |
+| 想象奖励 | 8.7550 | 8.9380 | 9.0001 |
+| 价值损失 | 0.7338 | 0.7596 | 0.7915 |
+
+相比 20000 轮，回合延长约 0.01 秒，提前终止占比基本持平。接触预测损失有所下降。[仿真奖励快照](../artifacts/phase1/train/reward_25000.json)显示累计每步 0.17242，近百轮 0.17935，与第 20000 轮的 0.18000 接近。想象奖励仍略升，尚不能证明实际跟踪成功率同步改善。按原配置完成剩余训练，通过同一批 55 条动作对比检查点。
+
+第 24000–25000 轮每轮 2.336 秒，约 4384 个真实转换/秒。预计剩余 3 小时 15 分，约在北京时间 12 月 22 日 12:20 结束训练。含性能测试预计累计用时 20.14 GPU 小时，余约 15.86 小时用于评估和展示。磁盘余约 34 GiB。
+
+使用 scripts/p1curves.py 与 scripts/p1verify_curves.py 的 25000 轮输出，十列事件与 197 个真实奖励采样点逐点核对通过。
+
+![训练回合与提前终止](../artifacts/phase1/curves/25000/episode.png)
+
+[世界模型](../artifacts/phase1/curves/25000/wm.png) · [奖励](../artifacts/phase1/curves/25000/reward.png) · [策略与价值](../artifacts/phase1/curves/25000/actor_critic.png) · [显存与速度](../artifacts/phase1/curves/25000/gpu_speed.png)
