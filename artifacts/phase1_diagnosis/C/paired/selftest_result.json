@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "first_dev_frame": "6",
+ "common_first_dev_frame": "6",
+ "n_frame_rows": 1056,
+ "regression": {
+  "ok": true,
+  "common_label": "unchanged",
+  "empty_pred_f1": 0.0,
+  "no_positive_fp": 4,
+  "init_excluded_fp": 0
+ }
+}

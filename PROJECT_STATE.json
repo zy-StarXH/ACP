@@ -57,11 +57,11 @@
     "829 ep0当前接触与未来落脚目标核对",
     "D CPU 复核及 A 复算起身判分上界",
     "B 采集接口与CPU动作噪声采样等价检查、A核验两份权重哈希",
-    "C 合成数据偏离帧自检，非实际结果"
+    "C 合成数据偏离帧自检，非实际结果",
+    "共同窗口删失和接触无正例合成回归"
   ],
   "running_tasks": [
-    "B base 初始化",
-    "C 共同有效窗、删失与接触指标回归"
+    "B base 初始化"
   ],
   "pending_tasks": [
     "配对控制核对",
@@ -424,9 +424,10 @@
       "taskId": "task_3f235bc062d5",
       "dispatchId": "ctx_d20f69c42a9c",
       "task": "六条配对逐帧轨迹与接触分析",
-      "status": "in_progress",
+      "status": "waiting_for_capture",
       "spec": "artifacts/phase1_diagnosis/C/paired_spec.md",
-      "review": "msg_85c975f01155"
+      "review": "msg_85c975f01155",
+      "result": "共同窗口和接触合成回归通过，待真实采集"
     }
   ],
   "pause_reason": null,
@@ -588,7 +589,8 @@
     "artifacts/phase1_diagnosis/D/evidence/com_recompute_check.json",
     "artifacts/phase1_diagnosis/A/review_cpu.py",
     "artifacts/phase1_diagnosis/B/evidence/static_check.json",
-    "artifacts/phase1_diagnosis/C/paired_spec.md"
+    "artifacts/phase1_diagnosis/C/paired_spec.md",
+    "artifacts/phase1_diagnosis/C/paired/selftest_result.json"
   ],
   "active_processes": [
     {
@@ -600,7 +602,7 @@
   ],
   "status": "RUNNING",
   "next_action": "检查两组采集完整性再唤醒 C，核对初始化和扰动一致程度。",
-  "updated_at": "2026-12-23T15:49:27.140538+08:00",
+  "updated_at": "2026-12-23T15:51:20.269106+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -642,7 +644,7 @@
   "diagnosis_budget_ledger": "artifacts/phase1_diagnosis/B/budget.json",
   "diagnosis_budget_checkpoint": {
     "base_pid": 33397,
-    "wall_elapsed_s": 279,
+    "wall_elapsed_s": 392,
     "status": "starting",
     "final": false
   }
