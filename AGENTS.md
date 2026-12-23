@@ -13,3 +13,5 @@ Phase 1 已验收归档。仅授权的一次 30000 轮训练和 8 组评估均�
 2026-12-23 新授权仅限 Phase1 诊断，允许 H0 30000 配套权重最多六条动作配对评估与必要推理，禁止训练和全量重评。B 独占 GPU，新增上限10800秒。各人只写 artifacts/phase1_diagnosis/ 个人子目录，A 统一状态和提交。原始文件只读。遇额度耗尽全局暂停。
 
 Phase 1 诊断完成。状态和报告已归档。A–D 对照训练仅为设计，必须等用户新授权，恢复时不得重跑。
+
+2026-12-23 仅授权 A831_S1_HeightMap_Seed42 从零一次，2048 环境，最多 3000 轮，全部 GPU 操作累计硬限 9360 秒。禁止其他训练。B 独占 GPU，C Grok 4.7 high 仅 CPU（Grok 额度耗尽时按用户最新指令由 Claude Code DeepSeek V4.1 Flash Max 接替 C），D Cursor Opus 5.6 medium 独立 CPU 审查。其他额度限制按原规则暂停。各角色仅写 artifacts/A831/个人目录，B另可写 experiments/phase1/A831_S1_HeightMap_Seed42。A 统一状态与版本。H0 只读。详见各 spec.md。

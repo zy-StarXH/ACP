@@ -126,3 +126,6 @@ C关节报告和D配对审查完成。A/knee.py实测831准备及829抬脚的下
 
 ## 2026-12-23 诊断完成
 A、B、C、D 交付已验收。CPU 复核 2344 条开环预测，39 次失败中 10 次提前 32 步低估至风险 0.5 以下，主要集中于 418。没发现需修改控制或评分的证据。报告 docs/phase1_diagnosis.md，包 artifacts/phase1_diagnosis/ACP_H0_Diagnosis.zip。累计新增 1197.94 GPU 秒，未训练。等待用户授权，禁止自动重启。
+
+## A831 启动核验
+用户仅授权 A831 一次从零训练与小评估。见 docs/experiment_A831.md 及 PROJECT_STATE.json。B 独占 GPU，E 为其 CPU 助手，C 复算历史，D Opus 5.6 Medium 复核。B 断线后原模型恢复。CPU 验收后启动，预算含评估共 9360 秒。首重置会覆盖原始权重，四区间限定必须贯穿写回和自举。Grok 耗尽时按最新指令将 C 工作交给 DeepSeek。

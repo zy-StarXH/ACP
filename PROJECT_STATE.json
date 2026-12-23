@@ -1,6 +1,6 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "Phase1_diagnosis",
+  "phase": "A831",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
   "run_id": "run_cabe7fa23821",
@@ -64,10 +64,20 @@
     "髋膝踝时序和右膝46帧正例复核",
     "阈值复算一致，1660帧射线复核，24.9%共同步在采样分叉前",
     "世界模型开环与奖励核查",
-    "诊断报告、A-D方案与压缩包验收"
+    "诊断报告、A-D方案与压缩包验收",
+    "A831 H0配置与双权重核对",
+    "Opus 5.6 Medium 采样路径预审"
   ],
-  "running_tasks": [],
-  "pending_tasks": [],
+  "running_tasks": [
+    "B 单动作采样隔离与CPU回归",
+    "C 历史运动复算",
+    "E 评估脚本CPU准备"
+  ],
+  "pending_tasks": [
+    "运行时审计与训练",
+    "分节点评估",
+    "轨迹和结果验收"
+  ],
   "failed_tasks": [],
   "workers": [
     {
@@ -470,6 +480,57 @@
       "task": "核对右膝及关节指令与响应",
       "report": "artifacts/phase1_diagnosis/C/paired/report.md",
       "result": "髋膝踝时序和右膝46帧正例复核"
+    },
+    {
+      "role": "B",
+      "task": "单动作隔离与运行核验",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1m]",
+      "effort": "max",
+      "spec": "artifacts/A831/B/spec.md",
+      "status": "in_progress",
+      "dispatchId": "ctx_30a7f6c11a39",
+      "taskId": "task_84053e0ec815",
+      "terminal": "term_9527f2b1-a6bc-4783-90d7-652bffcc21b3",
+      "retry": "Connection lost，原模型恢复 msg_09c26d344487"
+    },
+    {
+      "role": "C",
+      "task": "历史指标复算",
+      "agent": "Cursor",
+      "model": "grok-4.7",
+      "effort": "high",
+      "spec": "artifacts/A831/C/spec.md",
+      "status": "in_progress",
+      "dispatchId": "ctx_5259f82a3edb",
+      "taskId": "task_7c4c415f027f",
+      "terminal": "term_234c8c28-1e13-448b-85c4-3014d8fc8258"
+    },
+    {
+      "role": "D",
+      "task": "采样独立预审",
+      "agent": "Cursor",
+      "model": "claude-opus-5-6",
+      "effort": "medium",
+      "spec": "artifacts/A831/D/spec.md",
+      "status": "succeeded",
+      "dispatchId": "ctx_97e01337f63d",
+      "taskId": "task_e3a4e337d09b",
+      "terminal": "structworker_f2d2d248-5b8e-47d4-bafc-21c63069808b",
+      "report": "artifacts/A831/D/review_pre.md",
+      "result": "初次重置覆盖确认，四区间判据"
+    },
+    {
+      "role": "E",
+      "task": "B的CPU评估脚本助手",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1m]",
+      "effort": "max",
+      "spec": "artifacts/A831/E/spec.md",
+      "status": "in_progress",
+      "dispatchId": "ctx_db6d0424aa8c",
+      "taskId": "task_e58ab6c78bb3",
+      "terminal": "term_53a613d9-7a90-4d75-8c70-d65101ba33a4"
     }
   ],
   "pause_reason": null,
@@ -647,12 +708,16 @@
     "docs/phase1_diagnosis.md",
     "artifacts/phase1_diagnosis/ACP_H0_Diagnosis.zip",
     "artifacts/phase1_diagnosis/A/wm_audit.csv",
-    "artifacts/phase1_diagnosis/B/wm/report.md"
+    "artifacts/phase1_diagnosis/B/wm/report.md",
+    "artifacts/A831/A/preflight.json",
+    "artifacts/A831/D/review_pre.md",
+    "artifacts/A831/D/lock_oracle_result.json",
+    "docs/experiment_A831.md"
   ],
   "active_processes": [],
-  "status": "COMPLETED",
-  "next_action": "等待用户确认是否执行 A，不自动训练。",
-  "updated_at": "2026-12-23T17:23:41.718074+08:00",
+  "status": "RUNNING",
+  "next_action": "CPU和独立预检通过后由B独占GPU启动",
+  "updated_at": "2026-12-23T20:26:57.106610+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -665,7 +730,7 @@
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
   "gpu_used_seconds_estimate": 76412,
-  "experiment": "H0_S1_HeightMap_Seed42",
+  "experiment": "A831_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-21T16:40:09+08:00",
   "training_log": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
@@ -730,5 +795,13 @@
     "within_cap": true
   },
   "diagnosis_report_commit": "55e314dd2fbe24cf070d9f4013dcad0011cc1134",
-  "diagnosis_archive_sha256": "676bfae655bad664b81e6ab26cd4012496e02c56540d9f9e1abfbe2bca12cf48"
+  "diagnosis_archive_sha256": "676bfae655bad664b81e6ab26cd4012496e02c56540d9f9e1abfbe2bca12cf48",
+  "a831_gpu_limit_s": 9360,
+  "a831_gpu_used_s": 0,
+  "prior_gpu_estimate_s": 78329.94,
+  "h0_training_start": "2026-12-21T16:40:09+08:00",
+  "h0_training_end": "2026-12-22T12:20:25+08:00",
+  "h0_training_log": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
+  "h0_last_verified_checkpoint": 30000,
+  "h0_evaluation_start": "2026-12-22T12:26:35+08:00"
 }

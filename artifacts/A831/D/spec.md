@@ -1,0 +1,1 @@
+先cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh，读AGENTS与状态、artifacts/A831/B/spec.md。你是D独立审查，CPU only CUDA_VISIBLE_DEVICES=""，只写artifacts/A831/D/，不改上游/状态/Git，额度耗尽立即暂停报告。先独立查H0源码和实际配置，重点确认首次构造、重置、预采样、ReturnBins多分量及权重写回、buffer和想象采样哪些路径必须锁定831，识别是否能保留863/815和原采样规则。给出可验收条件与代码位置，向B与A报告可能阻塞点。B实现就绪后由A再唤醒独立审查，不持续轮询。不得启动训练或评估。

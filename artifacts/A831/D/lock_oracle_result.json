@@ -1,0 +1,97 @@
+{
+  "torch": "2.15.0+cu132",
+  "num_clips": 863,
+  "clip_frames_runtime": 217,
+  "num_bins": 7973,
+  "bins_831": {
+    "index": [
+      7819,
+      7820,
+      7821,
+      7822
+    ],
+    "first": [
+      0,
+      50,
+      100,
+      150
+    ],
+    "size": [
+      50,
+      50,
+      50,
+      66
+    ]
+  },
+  "upstream_after_one_reset": {
+    "weight_831": 0.0005016932263970375,
+    "nonzero_clips": 863
+  },
+  "oracle_last": [
+    0.52965,
+    0.16723,
+    0.14422,
+    0.15889
+  ],
+  "initial_p_locked": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "locked": {
+    "max_abs_diff_active": 0.0,
+    "max_outside_mass": 0.0,
+    "last": [
+      0.52965,
+      0.16723,
+      0.14422,
+      0.15889
+    ],
+    "writeback": {
+      "weight_831": 1.0,
+      "others_sum": 0.0
+    }
+  },
+  "mask_after_mix": {
+    "max_abs_diff_active": 0.44515806436538696,
+    "max_outside_mass": 0.0,
+    "last": [
+      0.97177,
+      0.0268,
+      0.00129,
+      0.00014
+    ]
+  },
+  "global_mean_bootstrap": {
+    "max_abs_diff_active": 0.08492380380630493,
+    "max_outside_mass": 0.0,
+    "last": [
+      0.61107,
+      0.13834,
+      0.12558,
+      0.12501
+    ],
+    "mean_all": 37.98634338378906,
+    "mean_831": 10.78315544128418
+  },
+  "resume_without_fix": {
+    "weight_831": 0.5002506971359253
+  },
+  "resume_with_recompute": {
+    "weight_831": 1.0,
+    "p_diff": 0.0
+  },
+  "initial_start_share": {
+    "0-19": 0.09962,
+    "20-39": 0.10021,
+    "40-49": 0.05057,
+    "50+": 0.7496,
+    "frame0": 0.00475
+  },
+  "start_frame_range": [
+    0,
+    215
+  ],
+  "reference_lock_ok": true
+}
