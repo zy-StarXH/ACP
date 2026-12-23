@@ -14,7 +14,7 @@ for arm in ("base","noise0"):
         err = states("ref_link_pos") - states("meas_link_pos")
         active = d["active"]
         assert np.max(np.abs((err[1:,:,2]+d["pelvis_err"])[active])) < 1e-5
-        for mid, frame in [(67,216),(208,275),(829,52),(831,45)]:
+        for mid, frame in [(67,216),(208,265),(829,52),(831,45)]:
             idx=np.flatnonzero(d["init_motion_id"]==mid)
             assert len(idx)==8 and active[frame-1,idx].all()
             print(arm,mid,frame,"median vertical gaps (pelvis/L/R)",np.median(err[frame,idx,2:5,2],axis=0).round(3))

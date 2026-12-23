@@ -59,11 +59,12 @@
     "B 采集接口与CPU动作噪声采样等价检查、A核验两份权重哈希",
     "C 合成数据偏离帧自检，非实际结果",
     "共同窗口删失和接触无正例合成回归",
-    "两组真实评估9/48与8/48，A 直接复核跳台和跳箱实收右脚目标"
+    "两组真实评估9/48与8/48，A 直接复核跳台和跳箱实收右脚目标",
+    "96条轨迹及持续偏离复核，208共同时段截至265帧"
   ],
   "running_tasks": [
     "B 已采集轨迹开环推理",
-    "C 真实轨迹共同时间窗分析",
+    "C 髋膝踝响应及右膝标签复核",
     "D 独立判据及观测核查"
   ],
   "pending_tasks": [
@@ -427,10 +428,11 @@
       "taskId": "task_3f235bc062d5",
       "dispatchId": "ctx_d20f69c42a9c",
       "task": "六条配对逐帧轨迹与接触分析",
-      "status": "in_progress",
+      "status": "succeeded",
       "spec": "artifacts/phase1_diagnosis/C/paired_spec.md",
       "review": "msg_85c975f01155",
-      "result": "已派真实轨迹分析"
+      "result": "96条轨迹，右膝结论需复核",
+      "report": "artifacts/phase1_diagnosis/C/paired/report.md"
     },
     {
       "role": "B",
@@ -454,6 +456,17 @@
       "taskId": "task_b8f9cde7b6da",
       "dispatchId": "ctx_0f3f78a6867b",
       "spec": "artifacts/phase1_diagnosis/D/pair_spec.md"
+    },
+    {
+      "role": "C",
+      "model": "grok-4.7-high",
+      "agent": "Cursor",
+      "terminal": "term_234c8c28-1e13-448b-85c4-3014d8fc8258",
+      "permission": "Run Everything",
+      "dispatchId": "ctx_e5e3c9e5c7cc",
+      "taskId": "task_83ce4e1efe9d",
+      "status": "in_progress",
+      "task": "核对右膝及关节指令与响应"
     }
   ],
   "pause_reason": null,
@@ -621,12 +634,14 @@
     "artifacts/phase1_diagnosis/B/report.md",
     "artifacts/phase1_diagnosis/B/paired_episodes.csv",
     "artifacts/phase1_diagnosis/B/pairing_check.json",
-    "artifacts/phase1_diagnosis/A/actor_targets.csv"
+    "artifacts/phase1_diagnosis/A/actor_targets.csv",
+    "artifacts/phase1_diagnosis/A/terminal_run.csv",
+    "artifacts/phase1_diagnosis/A/contact_pool.csv"
   ],
   "active_processes": [],
   "status": "RUNNING",
   "next_action": "核对三份独立结果，区分第47步重置调度分叉与第49步有效行随机抽样分叉。",
-  "updated_at": "2026-12-23T16:26:07.837892+08:00",
+  "updated_at": "2026-12-23T16:28:43.018178+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
