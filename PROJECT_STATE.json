@@ -67,16 +67,17 @@
     "诊断报告、A-D方案与压缩包验收",
     "A831 H0配置与双权重核对",
     "Opus 5.6 Medium 采样路径预审",
-    "C 831 历史指标核验，A 复核152帧"
+    "C 831 历史指标核验，A 复核152帧",
+    "E 评估入口与 A 单节点预检"
   ],
   "running_tasks": [
-    "B 采样隔离与CPU测试",
-    "E 评估入口准备"
+    "B 准备训练采样隔离和CPU回归"
   ],
   "pending_tasks": [
-    "运行时审计与训练",
-    "分节点评估",
-    "轨迹和结果验收"
+    "D 审查隔离实现",
+    "运行时核验和训练",
+    "A各节点和同轮H0小评估",
+    "运动分析和结果验收"
   ],
   "failed_tasks": [],
   "workers": [
@@ -530,10 +531,12 @@
       "model": "deepseek-v4.1-flash[1m]",
       "effort": "max",
       "spec": "artifacts/A831/E/spec.md",
-      "status": "in_progress",
+      "status": "succeeded",
       "dispatchId": "ctx_db6d0424aa8c",
       "taskId": "task_e58ab6c78bb3",
-      "terminal": "term_53a613d9-7a90-4d75-8c70-d65101ba33a4"
+      "terminal": "term_53a613d9-7a90-4d75-8c70-d65101ba33a4",
+      "report": "artifacts/A831/E/README.md",
+      "result": "CPU自检及A独立plan通过，未占GPU"
     },
     {
       "role": "B",
@@ -731,12 +734,14 @@
     "docs/experiment_A831.md",
     "artifacts/A831/C/claims.csv",
     "artifacts/A831/C/window_frames.csv",
-    "artifacts/A831/C/report.md"
+    "artifacts/A831/C/report.md",
+    "artifacts/A831/E/cpu_selfcheck.json",
+    "artifacts/A831/A/eval_plan.json"
   ],
   "active_processes": [],
   "status": "RUNNING",
   "next_action": "CPU和独立预检通过后由B独占GPU启动",
-  "updated_at": "2026-12-23T20:31:48.718604+08:00",
+  "updated_at": "2026-12-23T20:57:38.648554+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",

@@ -1,0 +1,451 @@
+{
+ "mode": "cpu_selfcheck",
+ "time_local": "2026-12-23T20:55:02+0800",
+ "cuda_visible_devices": "",
+ "checks": {
+  "environment": {
+   "python": "3.11.18",
+   "prefix": "/root/gpufree-data/ACP/.conda/acp",
+   "cuda_visible_devices": "",
+   "gpu_utilities_used": false,
+   "torch": "2.15.0+cu132",
+   "numpy": "2.4.2",
+   "ran_simulator_or_eval": false
+  },
+  "static": {
+   "ok": true,
+   "errors": [],
+   "eval_tracker": {
+    "path": "/root/gpufree-data/ACP/InstinctMJ/src/instinct_mj/scripts/acp/eval_tracker.py",
+    "sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+    "expected_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e"
+   },
+   "metadata_hook": {
+    "path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+    "expected_sha256": "b1642e61c8f2e552e0125f456fbadd578112870461fdef535d0bf594a9a557ae",
+    "sha256": "b1642e61c8f2e552e0125f456fbadd578112870461fdef535d0bf594a9a557ae",
+    "size_bytes": 8005,
+    "no_training_probe_refs": true,
+    "targets_mesh_terrains_only": true
+   },
+   "hook_ok": true,
+   "mapping_831": {
+    "motion_id": 831,
+    "motion_name": "box_jump_on_180_001__A361",
+    "motion_file": "motions/jumping/onto_platform/box_jump_on_180_001__A361.npz",
+    "contacts_file": "motions/jumping/onto_platform/box_jump_on_180_001__A361.contacts.npz",
+    "terrain_id": 1045,
+    "terrain_index": 783,
+    "terrain_file": "terrains/jumping/onto_platform/terrain_1045.stl",
+    "terrain_geoms": "terrains/jumping/onto_platform/terrain_1045.geoms.yaml",
+    "frames": 218,
+    "duration_s": 4.34,
+    "group": "BONES-SEED · 双脚同时上箱",
+    "category_index": 6,
+    "category_directory": "motions/jumping/onto_platform",
+    "category_metadata": "metadata/motions/jumping/onto_platform.yaml",
+    "eval_family": "stepping",
+    "get_up_in_eval": false,
+    "classification": "28 类来自 metadata/categories.yaml 的目录 motions/jumping/onto_platform；元数据 group=BONES-SEED · 双脚同时上箱；eval_tracker 用 clip_family(group)=stepping，规则是 group 在首个 __ 之前的英文前缀，否则为 stepping",
+    "in_fixed_set": false
+   },
+   "metadata_yaml": {
+    "path": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+    "sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+    "expected_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+    "match": true
+   },
+   "clip_regex": "^(?:box_jump_on_180_001__A361)$"
+  },
+  "patch_and_noise": {
+   "upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+   "diag_capture_sha256": "0ecf2457d4ef232ec9655abb9c318f47596158c0902d296453263e695e2c8477",
+   "diag_capture_upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+   "main_sha256": "863dc0f58be7bec43425e7a6487e2d90bc7b0168c56506c015a9063b49afd65b",
+   "patched_main_sha256": "eaba1ec71e1415db78ace8537c023acda311f50ca599e380f8f2f3ffabb12d01",
+   "proof_hashes_match": true,
+   "strip_equals_original": true,
+   "compiles": true,
+   "patch_replacements": 7,
+   "hook_calls_present": [
+    "on_ready",
+    "on_batch_begin",
+    "on_pre_state",
+    "on_action",
+    "on_post_step",
+    "on_reset",
+    "on_batch_end"
+   ],
+   "source_has_original_noise_line": true,
+   "source_starts_phase0": true,
+   "source_robust_default_noise": true,
+   "noise_split_equivalence": [
+    {
+     "seed": 0,
+     "noise": 0.1,
+     "bitwise_equal": true,
+     "max_abs_diff": 0.0,
+     "rng_state_after_equal": true
+    },
+    {
+     "seed": 0,
+     "noise": 0.0,
+     "bitwise_equal": true,
+     "max_abs_diff": 0.0,
+     "rng_state_after_equal": true
+    },
+    {
+     "seed": 42,
+     "noise": 0.1,
+     "bitwise_equal": true,
+     "max_abs_diff": 0.0,
+     "rng_state_after_equal": true
+    },
+    {
+     "seed": 42,
+     "noise": 0.0,
+     "bitwise_equal": true,
+     "max_abs_diff": 0.0,
+     "rng_state_after_equal": true
+    },
+    {
+     "seed": 1234,
+     "noise": 0.1,
+     "bitwise_equal": true,
+     "max_abs_diff": 0.0,
+     "rng_state_after_equal": true
+    },
+    {
+     "seed": 1234,
+     "noise": 0.0,
+     "bitwise_equal": true,
+     "max_abs_diff": 0.0,
+     "rng_state_after_equal": true
+    }
+   ],
+   "noise_split_all_ok": true
+  },
+  "selection_protocol": {
+   "pairings_clips": 863,
+   "pairings_terrains": 815,
+   "metadata_raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+   "metadata_num_clips": 863,
+   "metadata_motion_files": 863,
+   "metadata_terrains": 815,
+   "mapping_831": {
+    "motion_id": 831,
+    "motion_name": "box_jump_on_180_001__A361",
+    "terrain_id": 1045,
+    "frames": 218,
+    "eval_family": "stepping"
+   },
+   "regex": "^(?:box_jump_on_180_001__A361)$",
+   "regex_matches": [
+    "box_jump_on_180_001__A361"
+   ],
+   "regex_equals_p1eval_common": true,
+   "robust_args": [
+    "--mode",
+    "robust",
+    "--episodes",
+    "8",
+    "--num-envs",
+    "8",
+    "--max-steps",
+    "2500",
+    "--xy-end",
+    "0.5",
+    "--xy-max",
+    "1.0",
+    "--z-end",
+    "0.1",
+    "--strict-eps",
+    "0.35"
+   ],
+   "robust_args_equal_p1eval_common_num_envs_8": true,
+   "task_matches": true,
+   "seed_matches": true,
+   "episodes": 8,
+   "num_envs": 8,
+   "max_steps": 2500,
+   "single_batch_clips": 1,
+   "batch_count": 1,
+   "start_phase0": true,
+   "noise": 0.1,
+   "dataset_files_present": true,
+   "metadata_831_entry": {
+    "motion_file": "motions/jumping/onto_platform/box_jump_on_180_001__A361.npz",
+    "terrain_id": 1045,
+    "group": "BONES-SEED · 双脚同时上箱"
+   }
+  },
+  "capture_schema_reuse": {
+   "b_base_capture_keys": 126,
+   "required_keys": 119,
+   "missing_required_in_b_schema": [],
+   "recorder_methods_present": [
+    "on_ready",
+    "on_batch_begin",
+    "on_pre_state",
+    "on_action",
+    "on_post_step",
+    "on_reset",
+    "on_batch_end",
+    "save"
+   ],
+   "b_capture_meta_sha256": "39b9246ff14ff5fec06288589c1d34ba3ff375a20ce248d2029d59078e449e69",
+   "shared_patch": "same diag_capture.py imported by run_a831_eval.worker_main"
+  },
+  "metadata_cache_hook_exercise": {
+   "kind": "synthetic tiny module using real metadata.yaml; not an evaluation",
+   "probe_exitcode": 0,
+   "probe_stdout": "[P1EVAL_META_CACHE] first_load path=/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml size=227291 lossless_verified=True canonical_sha256=9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b\nPROBE_JSON={\"sitecustomize\": \"/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py\", \"equal\": true, \"num_clips\": 863, \"terrains\": 815}",
+   "probe_parsed": {
+    "sitecustomize": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+    "equal": true,
+    "num_clips": 863,
+    "terrains": 815
+   },
+   "probe_stderr": "",
+   "cache_log": {
+    "hits": 1,
+    "misses": 1,
+    "total_metadata_loads": 2,
+    "verification": {
+     "path": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+     "size_bytes": 227291,
+     "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+     "canonical_sha256_parse1": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+     "canonical_sha256_parse2": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+     "lossless_verified": true,
+     "ts": 1798030504.1459022
+    }
+   },
+   "probe_ok": true,
+   "prior_phase1_full_scene_evidence": {
+    "path": "artifacts/phase1/eval_queue/results/02_fixed_5000/metadata_cache_verification.json",
+    "hits": 814,
+    "misses": 1,
+    "total_metadata_loads": 815,
+    "lossless_verified": true
+   }
+  },
+  "training_hook_isolation": {
+   "cleaned_env": {
+    "PYTHONPATH": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "P1EVAL_META_CACHE": "1",
+    "P1EVAL_META_CACHE_LOG": "/root/gpufree-data/ACP/artifacts/A831/E/selftest/isolation_out/metadata_cache_verification.json",
+    "PYTHONHASHSEED": "42",
+    "PYTHONNOUSERSITE": "1",
+    "WANDB_MODE": "disabled",
+    "ACP_DATASET": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+    "HOME": "/root/gpufree-data/ACP/tmp/home"
+   },
+   "removed_env_keys": [
+    "P1BENCH_FOO",
+    "P1CAPTURE",
+    "P1CAPTURE_DIR",
+    "P1TRAIN_PASSIVE_DIR",
+    "P1TRAIN_TAG"
+   ],
+   "removed_expected_keys": true,
+   "remaining_training_or_capture_keys": [],
+   "fresh_python_exitcode": 0,
+   "fresh_python_isolation": {
+    "ok": true,
+    "checks": {
+     "pythonpath_is_only_metadata_hook": true,
+     "sitecustomize_is_metadata_hook": true,
+     "no_training_hook_sys_path": true,
+     "no_training_hook_env": true,
+     "no_training_hook_modules": true,
+     "metadata_hook_untouched_sha": true
+    },
+    "pythonpath": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook",
+    "sitecustomize_file": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+    "bad_sys_path": [],
+    "training_hook_env": {},
+    "loaded_training_modules": [],
+    "pythonhashseed": "42",
+    "acp_dataset": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+    "wandb_mode": "disabled"
+   },
+   "all_ok": true
+  },
+  "worker_deadline_guard": {
+   "exitcode": 124,
+   "wall_s": 0.07258939743041992,
+   "stderr": "",
+   "run_meta_status": "error",
+   "run_meta_error": "child deadline already passed",
+   "isolation_ok": true,
+   "ok": true
+  },
+  "state_gate": {
+   "cases": {
+    "running": {
+     "allowed": true,
+     "gate": {
+      "status": "RUNNING",
+      "phase": "A831",
+      "pause_reason": null,
+      "quota_exhausted_agent": null,
+      "a831_gpu_limit_s": 9360,
+      "a831_gpu_used_s": 0,
+      "updated_at": null,
+      "a831_gpu_remaining_s": 9360.0
+     }
+    },
+    "pausing": {
+     "allowed": false,
+     "error": "RuntimeError: state gate blocked: status='PAUSING' pause_reason=None quota=None"
+    },
+    "paused_quota": {
+     "allowed": false,
+     "error": "RuntimeError: state gate blocked: status='PAUSED_QUOTA' pause_reason=None quota=None"
+    },
+    "paused_user": {
+     "allowed": false,
+     "error": "RuntimeError: state gate blocked: status='PAUSED_USER' pause_reason=None quota=None"
+    },
+    "pause_reason": {
+     "allowed": false,
+     "error": "RuntimeError: state gate blocked: status='RUNNING' pause_reason='PAUSED_QUOTA' quota=None"
+    },
+    "quota_agent": {
+     "allowed": false,
+     "error": "RuntimeError: state gate blocked: status='RUNNING' pause_reason=None quota='C'"
+    },
+    "missing": {
+     "allowed": false,
+     "error": "RuntimeError: state file missing: /root/gpufree-data/ACP/artifacts/A831/E/selftest/state/missing.json"
+    },
+    "budget_exhausted": {
+     "allowed": false,
+     "error": "RuntimeError: a831 GPU budget exhausted: used=9360 limit=9360"
+    }
+   },
+   "ok": true
+  },
+  "timeout_kill": {
+   "spawned_sleep_s": 30,
+   "limit_s": 0.5,
+   "timed_out": true,
+   "returncode": -15,
+   "wall_s": 0.5022480487823486,
+   "ok": true
+  },
+  "output_status_unit": {
+   "absent": "absent",
+   "incomplete": "incomplete",
+   "ok": true
+  },
+  "plan_cli": {
+   "exitcode": 0,
+   "wall_s": 0.2512063980102539,
+   "stderr": "",
+   "protocol": {
+    "task": "Instinct-ACP-Track-G1-v1",
+    "mode": "robust",
+    "noise": 0.1,
+    "seed": 42,
+    "episodes": 8,
+    "num_envs": 8,
+    "max_steps": 2500,
+    "batch_count": 1,
+    "batch_clips": [
+     831
+    ],
+    "clip_name": "box_jump_on_180_001__A361",
+    "terrain_id": 1045,
+    "start": "phase0 (eval_tracker start.mode='start')",
+    "robust_args": [
+     "--mode",
+     "robust",
+     "--episodes",
+     "8",
+     "--num-envs",
+     "8",
+     "--max-steps",
+     "2500",
+     "--xy-end",
+     "0.5",
+     "--xy-max",
+     "1.0",
+     "--z-end",
+     "0.1",
+     "--strict-eps",
+     "0.35"
+    ],
+    "clip_regex": "^(?:box_jump_on_180_001__A361)$",
+    "full_scene": {
+     "clips": 863,
+     "terrains": 815,
+     "metadata_loads_expected": 815
+    },
+    "upstream_eval_tracker": "/root/gpufree-data/ACP/InstinctMJ/src/instinct_mj/scripts/acp/eval_tracker.py",
+    "capture": "artifacts/phase1_diagnosis/B/scripts/diag_capture.py (reversible passive patch, unchanged scoring)"
+   },
+   "default_nodes": [
+    "A831_1000",
+    "A831_2000",
+    "A831_3000"
+   ],
+   "optional_nodes": [
+    "H0_3000",
+    "H0_30000"
+   ],
+   "nodes": {
+    "A831_1000": {
+     "ready": false,
+     "reason": "run directory not found (checkpoint not written yet?)",
+     "output_status": "absent",
+     "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_1000",
+     "preflight_match": null
+    },
+    "A831_2000": {
+     "ready": false,
+     "reason": "run directory not found (checkpoint not written yet?)",
+     "output_status": "absent",
+     "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_2000",
+     "preflight_match": null
+    },
+    "A831_3000": {
+     "ready": false,
+     "reason": "run directory not found (checkpoint not written yet?)",
+     "output_status": "absent",
+     "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_3000",
+     "preflight_match": null
+    },
+    "H0_3000": {
+     "ready": true,
+     "reason": "",
+     "output_status": "absent",
+     "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/H0_3000",
+     "preflight_match": true
+    },
+    "H0_30000": {
+     "ready": true,
+     "reason": "",
+     "output_status": "absent",
+     "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/H0_30000",
+     "preflight_match": true
+    }
+   },
+   "ok": true
+  },
+  "validator_synthetic_fixture": {
+   "kind": "synthetic CPU fixture, NOT an evaluation result; tests validate_outputs only",
+   "good_ok": true,
+   "good_errors": [],
+   "bad_ok": false,
+   "bad_errors": [
+    "metadata cache load count != 815 (full scene not confirmed)"
+   ],
+   "ok": true
+  }
+ },
+ "errors": [],
+ "ok": true
+}

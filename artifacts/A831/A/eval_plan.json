@@ -1,0 +1,383 @@
+{
+ "ok": true,
+ "mode": "plan",
+ "root": "/root/gpufree-data/ACP",
+ "outroot": "/root/gpufree-data/ACP/artifacts/A831/B/eval",
+ "attempt_label": "",
+ "time_limit_s_default": 900.0,
+ "dataset": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+ "metadata_yaml": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+ "protocol": {
+  "task": "Instinct-ACP-Track-G1-v1",
+  "mode": "robust",
+  "noise": 0.1,
+  "seed": 42,
+  "episodes": 8,
+  "num_envs": 8,
+  "max_steps": 2500,
+  "batch_count": 1,
+  "batch_clips": [
+   831
+  ],
+  "clip_name": "box_jump_on_180_001__A361",
+  "terrain_id": 1045,
+  "start": "phase0 (eval_tracker start.mode='start')",
+  "robust_args": [
+   "--mode",
+   "robust",
+   "--episodes",
+   "8",
+   "--num-envs",
+   "8",
+   "--max-steps",
+   "2500",
+   "--xy-end",
+   "0.5",
+   "--xy-max",
+   "1.0",
+   "--z-end",
+   "0.1",
+   "--strict-eps",
+   "0.35"
+  ],
+  "clip_regex": "^(?:box_jump_on_180_001__A361)$",
+  "full_scene": {
+   "clips": 863,
+   "terrains": 815,
+   "metadata_loads_expected": 815
+  },
+  "upstream_eval_tracker": "/root/gpufree-data/ACP/InstinctMJ/src/instinct_mj/scripts/acp/eval_tracker.py",
+  "capture": "artifacts/phase1_diagnosis/B/scripts/diag_capture.py (reversible passive patch, unchanged scoring)"
+ },
+ "static": {
+  "ok": true,
+  "errors": [],
+  "eval_tracker": {
+   "path": "/root/gpufree-data/ACP/InstinctMJ/src/instinct_mj/scripts/acp/eval_tracker.py",
+   "sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+   "expected_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e"
+  },
+  "metadata_hook": {
+   "path": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+   "expected_sha256": "b1642e61c8f2e552e0125f456fbadd578112870461fdef535d0bf594a9a557ae",
+   "sha256": "b1642e61c8f2e552e0125f456fbadd578112870461fdef535d0bf594a9a557ae",
+   "size_bytes": 8005,
+   "no_training_probe_refs": true,
+   "targets_mesh_terrains_only": true
+  },
+  "hook_ok": true,
+  "mapping_831": {
+   "motion_id": 831,
+   "motion_name": "box_jump_on_180_001__A361",
+   "motion_file": "motions/jumping/onto_platform/box_jump_on_180_001__A361.npz",
+   "contacts_file": "motions/jumping/onto_platform/box_jump_on_180_001__A361.contacts.npz",
+   "terrain_id": 1045,
+   "terrain_index": 783,
+   "terrain_file": "terrains/jumping/onto_platform/terrain_1045.stl",
+   "terrain_geoms": "terrains/jumping/onto_platform/terrain_1045.geoms.yaml",
+   "frames": 218,
+   "duration_s": 4.34,
+   "group": "BONES-SEED · 双脚同时上箱",
+   "category_index": 6,
+   "category_directory": "motions/jumping/onto_platform",
+   "category_metadata": "metadata/motions/jumping/onto_platform.yaml",
+   "eval_family": "stepping",
+   "get_up_in_eval": false,
+   "classification": "28 类来自 metadata/categories.yaml 的目录 motions/jumping/onto_platform；元数据 group=BONES-SEED · 双脚同时上箱；eval_tracker 用 clip_family(group)=stepping，规则是 group 在首个 __ 之前的英文前缀，否则为 stepping",
+   "in_fixed_set": false
+  },
+  "metadata_yaml": {
+   "path": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml",
+   "sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+   "expected_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+   "match": true
+  },
+  "clip_regex": "^(?:box_jump_on_180_001__A361)$"
+ },
+ "state_gate": {
+  "ok": true,
+  "status": "RUNNING",
+  "phase": "A831",
+  "pause_reason": null,
+  "quota_exhausted_agent": null,
+  "a831_gpu_limit_s": 9360,
+  "a831_gpu_used_s": 0,
+  "updated_at": "2026-12-23T20:31:48.718604+08:00",
+  "a831_gpu_remaining_s": 9360.0
+ },
+ "default_nodes": [
+  "A831_1000",
+  "A831_2000",
+  "A831_3000"
+ ],
+ "optional_nodes": [
+  "H0_3000",
+  "H0_30000"
+ ],
+ "nodes": [
+  {
+   "node": "A831_1000",
+   "experiment": "experiments/phase1/A831_S1_HeightMap_Seed42",
+   "iteration": 1000,
+   "optional": false,
+   "checkpoint_dir": null,
+   "ready": false,
+   "reason": "run directory not found (checkpoint not written yet?)",
+   "candidate_dirs": [],
+   "missing_files": [],
+   "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_1000",
+   "output_status": {
+    "state": "absent",
+    "reasons": []
+   },
+   "argv": [
+    "eval_tracker.py",
+    "<A831_1000:model_1000.pt>",
+    "--task",
+    "Instinct-ACP-Track-G1-v1",
+    "--mode",
+    "robust",
+    "--episodes",
+    "8",
+    "--num-envs",
+    "8",
+    "--max-steps",
+    "2500",
+    "--xy-end",
+    "0.5",
+    "--xy-max",
+    "1.0",
+    "--z-end",
+    "0.1",
+    "--strict-eps",
+    "0.35",
+    "--noise",
+    "0.1",
+    "--clip-regex",
+    "^(?:box_jump_on_180_001__A361)$",
+    "--out",
+    "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_1000/robust_eval.json"
+   ]
+  },
+  {
+   "node": "A831_2000",
+   "experiment": "experiments/phase1/A831_S1_HeightMap_Seed42",
+   "iteration": 2000,
+   "optional": false,
+   "checkpoint_dir": null,
+   "ready": false,
+   "reason": "run directory not found (checkpoint not written yet?)",
+   "candidate_dirs": [],
+   "missing_files": [],
+   "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_2000",
+   "output_status": {
+    "state": "absent",
+    "reasons": []
+   },
+   "argv": [
+    "eval_tracker.py",
+    "<A831_2000:model_2000.pt>",
+    "--task",
+    "Instinct-ACP-Track-G1-v1",
+    "--mode",
+    "robust",
+    "--episodes",
+    "8",
+    "--num-envs",
+    "8",
+    "--max-steps",
+    "2500",
+    "--xy-end",
+    "0.5",
+    "--xy-max",
+    "1.0",
+    "--z-end",
+    "0.1",
+    "--strict-eps",
+    "0.35",
+    "--noise",
+    "0.1",
+    "--clip-regex",
+    "^(?:box_jump_on_180_001__A361)$",
+    "--out",
+    "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_2000/robust_eval.json"
+   ]
+  },
+  {
+   "node": "A831_3000",
+   "experiment": "experiments/phase1/A831_S1_HeightMap_Seed42",
+   "iteration": 3000,
+   "optional": false,
+   "checkpoint_dir": null,
+   "ready": false,
+   "reason": "run directory not found (checkpoint not written yet?)",
+   "candidate_dirs": [],
+   "missing_files": [],
+   "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_3000",
+   "output_status": {
+    "state": "absent",
+    "reasons": []
+   },
+   "argv": [
+    "eval_tracker.py",
+    "<A831_3000:model_3000.pt>",
+    "--task",
+    "Instinct-ACP-Track-G1-v1",
+    "--mode",
+    "robust",
+    "--episodes",
+    "8",
+    "--num-envs",
+    "8",
+    "--max-steps",
+    "2500",
+    "--xy-end",
+    "0.5",
+    "--xy-max",
+    "1.0",
+    "--z-end",
+    "0.1",
+    "--strict-eps",
+    "0.35",
+    "--noise",
+    "0.1",
+    "--clip-regex",
+    "^(?:box_jump_on_180_001__A361)$",
+    "--out",
+    "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_3000/robust_eval.json"
+   ]
+  },
+  {
+   "node": "H0_3000",
+   "experiment": "experiments/phase1/H0_S1_HeightMap_Seed42",
+   "iteration": 3000,
+   "optional": true,
+   "checkpoint_dir": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic",
+   "ready": true,
+   "reason": "",
+   "candidate_dirs": [
+    "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic"
+   ],
+   "missing_files": [],
+   "model": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_3000.pt",
+   "acp_state": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_3000.pt",
+   "agent_yaml": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/agent.yaml",
+   "env_yaml": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/env.yaml",
+   "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/H0_3000",
+   "output_status": {
+    "state": "absent",
+    "reasons": []
+   },
+   "argv": [
+    "eval_tracker.py",
+    "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_3000.pt",
+    "--task",
+    "Instinct-ACP-Track-G1-v1",
+    "--mode",
+    "robust",
+    "--episodes",
+    "8",
+    "--num-envs",
+    "8",
+    "--max-steps",
+    "2500",
+    "--xy-end",
+    "0.5",
+    "--xy-max",
+    "1.0",
+    "--z-end",
+    "0.1",
+    "--strict-eps",
+    "0.35",
+    "--noise",
+    "0.1",
+    "--clip-regex",
+    "^(?:box_jump_on_180_001__A361)$",
+    "--out",
+    "/root/gpufree-data/ACP/artifacts/A831/B/eval/H0_3000/robust_eval.json"
+   ],
+   "checkpoint_hashes": {
+    "hashes": {
+     "model_sha256": "54afdca4fb402833df55ad7aa7156e85b9871f72266c397d05b7c75ab780318f",
+     "acp_state_sha256": "eee4488144ff7ad8de66ed220be11ea918bfa9d72f840eab671e49295e5641aa",
+     "agent_yaml_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+     "env_yaml_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5"
+    },
+    "preflight_expected": {
+     "env_yaml_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5",
+     "agent_yaml_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+     "model_sha256": "54afdca4fb402833df55ad7aa7156e85b9871f72266c397d05b7c75ab780318f",
+     "acp_state_sha256": "eee4488144ff7ad8de66ed220be11ea918bfa9d72f840eab671e49295e5641aa"
+    },
+    "preflight_match": true,
+    "expected_mismatches": {}
+   }
+  },
+  {
+   "node": "H0_30000",
+   "experiment": "experiments/phase1/H0_S1_HeightMap_Seed42",
+   "iteration": 30000,
+   "optional": true,
+   "checkpoint_dir": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic",
+   "ready": true,
+   "reason": "",
+   "candidate_dirs": [
+    "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic"
+   ],
+   "missing_files": [],
+   "model": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+   "acp_state": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_30000.pt",
+   "agent_yaml": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/agent.yaml",
+   "env_yaml": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params/env.yaml",
+   "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/H0_30000",
+   "output_status": {
+    "state": "absent",
+    "reasons": []
+   },
+   "argv": [
+    "eval_tracker.py",
+    "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+    "--task",
+    "Instinct-ACP-Track-G1-v1",
+    "--mode",
+    "robust",
+    "--episodes",
+    "8",
+    "--num-envs",
+    "8",
+    "--max-steps",
+    "2500",
+    "--xy-end",
+    "0.5",
+    "--xy-max",
+    "1.0",
+    "--z-end",
+    "0.1",
+    "--strict-eps",
+    "0.35",
+    "--noise",
+    "0.1",
+    "--clip-regex",
+    "^(?:box_jump_on_180_001__A361)$",
+    "--out",
+    "/root/gpufree-data/ACP/artifacts/A831/B/eval/H0_30000/robust_eval.json"
+   ],
+   "checkpoint_hashes": {
+    "hashes": {
+     "model_sha256": "170a6a494614cbd22217336d5e08d75413f06ac5117bda9d9e0dc9a0fac1aec0",
+     "acp_state_sha256": "072ece2b18347a5cb0cdc612feceb83ba6f740f5a0b41386a67c33f922894628",
+     "agent_yaml_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+     "env_yaml_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5"
+    },
+    "preflight_expected": {
+     "env_yaml_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5",
+     "agent_yaml_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+     "model_sha256": "170a6a494614cbd22217336d5e08d75413f06ac5117bda9d9e0dc9a0fac1aec0",
+     "acp_state_sha256": "072ece2b18347a5cb0cdc612feceb83ba6f740f5a0b41386a67c33f922894628"
+    },
+    "preflight_match": true,
+    "expected_mismatches": {}
+   }
+  }
+ ]
+}
