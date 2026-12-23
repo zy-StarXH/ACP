@@ -62,15 +62,12 @@
     "两组真实评估9/48与8/48，A 直接复核跳台和跳箱实收右脚目标",
     "96条轨迹及持续偏离复核，208共同时段截至265帧",
     "髋膝踝时序和右膝46帧正例复核",
-    "阈值复算一致，1660帧射线复核，24.9%共同步在采样分叉前"
+    "阈值复算一致，1660帧射线复核，24.9%共同步在采样分叉前",
+    "世界模型开环与奖励核查",
+    "诊断报告、A-D方案与压缩包验收"
   ],
-  "running_tasks": [
-    "B 世界模型开环推理准备"
-  ],
-  "pending_tasks": [
-    "因果判断和必要修复",
-    "报告终审及交付"
-  ],
+  "running_tasks": [],
+  "pending_tasks": [],
   "failed_tasks": [],
   "workers": [
     {
@@ -440,11 +437,13 @@
       "model": "deepseek-v4.1-flash[1m]",
       "permission": "auto",
       "terminal": "term_9527f2b1-a6bc-4783-90d7-652bffcc21b3",
-      "status": "in_progress",
+      "status": "succeeded",
       "task": "只读开环世界模型与奖励",
       "taskId": "task_6c59601847f9",
       "dispatchId": "ctx_e37492028a8a",
-      "spec": "artifacts/phase1_diagnosis/B/wm_spec.md"
+      "spec": "artifacts/phase1_diagnosis/B/wm_spec.md",
+      "result": "CPU 2344条预测，32步失败末帧10/39低风险",
+      "report": "artifacts/phase1_diagnosis/B/wm/report.md"
     },
     {
       "role": "D",
@@ -644,12 +643,16 @@
     "artifacts/phase1_diagnosis/C/paired/report.md",
     "artifacts/phase1_diagnosis/D/pair/report.md",
     "artifacts/phase1_diagnosis/A/knee.csv",
-    "artifacts/phase1_diagnosis/A/knee.png"
+    "artifacts/phase1_diagnosis/A/knee.png",
+    "docs/phase1_diagnosis.md",
+    "artifacts/phase1_diagnosis/ACP_H0_Diagnosis.zip",
+    "artifacts/phase1_diagnosis/A/wm_audit.csv",
+    "artifacts/phase1_diagnosis/B/wm/report.md"
   ],
   "active_processes": [],
-  "status": "RUNNING",
-  "next_action": "核对开环输入、预测误差与终止风险，完成报告。",
-  "updated_at": "2026-12-23T16:36:03.396648+08:00",
+  "status": "COMPLETED",
+  "next_action": "等待用户确认是否执行 A，不自动训练。",
+  "updated_at": "2026-12-23T17:23:41.718074+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -725,5 +728,7 @@
     "updated_at": "2026-12-23T16:07:27+0800",
     "remaining_s": 9302.06123638153,
     "within_cap": true
-  }
+  },
+  "diagnosis_report_commit": "55e314dd2fbe24cf070d9f4013dcad0011cc1134",
+  "diagnosis_archive_sha256": "676bfae655bad664b81e6ab26cd4012496e02c56540d9f9e1abfbe2bca12cf48"
 }
