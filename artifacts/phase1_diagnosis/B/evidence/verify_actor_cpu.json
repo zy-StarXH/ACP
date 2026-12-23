@@ -1,0 +1,123 @@
+{
+ "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+ "checkpoint_sha256": "170a6a494614cbd22217336d5e08d75413f06ac5117bda9d9e0dc9a0fac1aec0",
+ "iteration": 30000,
+ "actor_layers": {
+  "actor.0.weight": [
+   512,
+   468
+  ],
+  "actor.0.bias": [
+   512
+  ],
+  "actor.2.weight": [
+   256,
+   512
+  ],
+  "actor.2.bias": [
+   256
+  ],
+  "actor.4.weight": [
+   128,
+   256
+  ],
+  "actor.4.bias": [
+   128
+  ],
+  "actor.6.weight": [
+   23,
+   128
+  ],
+  "actor.6.bias": [
+   23
+  ]
+ },
+ "arms": {
+  "base": {
+   "active_cells": 9791,
+   "normalizer_mean_sha256": "667ce6a67d1182c9f574ae909938d2afe0f3ca97348de08f6b7076c686b4cc09:[1, 468]",
+   "normalizer_std_sha256": "56d57d7b520f0409b3bce2584ef56b11e6a6cf22ff90d1cc4fdbc65b5a0a8dff:[1, 468]",
+   "eps": 0.01,
+   "action_abs_max_capture": 9.02619457244873,
+   "cpu_actor_repro_max_abs_diff": 0.0038237571716308594,
+   "cpu_actor_repro_mean_abs_diff": 0.0003361627459526062,
+   "cpu_actor_repro_p99_abs_diff": 0.001359039219096303,
+   "cpu_actor_repro_corr": 0.9999999533867292,
+   "note": "GPU actor ran with allow_tf32=True; CPU fp32 differs by TF32 rounding only if max diff ~1e-3 or less",
+   "noisefree_reconstruction": {
+    "cells": 9599,
+    "noisefree_obs_vs_obs_minus_applied_noise_max_abs": 5.960464477539063e-08,
+    "action_shift_clean_minus_noisy_mean_abs": 0.05827965959906578,
+    "action_shift_clean_minus_noisy_max_abs": 1.268444299697876,
+    "action_shift_clean_minus_noisy_per_dim_rms": [
+     0.09195322543382645,
+     0.06793047487735748,
+     0.06582622975111008,
+     0.06980390846729279,
+     0.1642296463251114,
+     0.05862167850136757,
+     0.0933169424533844,
+     0.07048428803682327,
+     0.06769198179244995,
+     0.07273899763822556,
+     0.15626749396324158,
+     0.05747334286570549,
+     0.047588035464286804,
+     0.10110060125589371,
+     0.09736968576908112,
+     0.06548458337783813,
+     0.04822518676519394,
+     0.054432280361652374,
+     0.05169568583369255,
+     0.06937570869922638,
+     0.04896489530801773,
+     0.060860775411129,
+     0.05760311707854271
+    ]
+   }
+  },
+  "noise0": {
+   "active_cells": 9499,
+   "normalizer_mean_sha256": "667ce6a67d1182c9f574ae909938d2afe0f3ca97348de08f6b7076c686b4cc09:[1, 468]",
+   "normalizer_std_sha256": "56d57d7b520f0409b3bce2584ef56b11e6a6cf22ff90d1cc4fdbc65b5a0a8dff:[1, 468]",
+   "eps": 0.01,
+   "action_abs_max_capture": 9.410028457641602,
+   "cpu_actor_repro_max_abs_diff": 0.0038604736328125,
+   "cpu_actor_repro_mean_abs_diff": 0.00033381665707565844,
+   "cpu_actor_repro_p99_abs_diff": 0.0013527870178222656,
+   "cpu_actor_repro_corr": 0.9999999534931029,
+   "note": "GPU actor ran with allow_tf32=True; CPU fp32 differs by TF32 rounding only if max diff ~1e-3 or less",
+   "noisefree_reconstruction": {
+    "cells": 9307,
+    "noisefree_obs_vs_obs_minus_applied_noise_max_abs": 5.960464477539063e-08,
+    "action_shift_clean_minus_noisy_mean_abs": 0.05870121717453003,
+    "action_shift_clean_minus_noisy_max_abs": 0.9306132793426514,
+    "action_shift_clean_minus_noisy_per_dim_rms": [
+     0.092213936150074,
+     0.06886615604162216,
+     0.06677103787660599,
+     0.07100258767604828,
+     0.16453984379768372,
+     0.05903797969222069,
+     0.0945756584405899,
+     0.07167583703994751,
+     0.06817469000816345,
+     0.0736536979675293,
+     0.1558101624250412,
+     0.0584554448723793,
+     0.047080643475055695,
+     0.10225336253643036,
+     0.09809959679841995,
+     0.06748409569263458,
+     0.04769177734851837,
+     0.0540463961660862,
+     0.05178428813815117,
+     0.06956394761800766,
+     0.04961526766419411,
+     0.0599718876183033,
+     0.057608239352703094
+    ]
+   }
+  }
+ }
+}

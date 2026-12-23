@@ -1,0 +1,37 @@
+{
+ "role": "B",
+ "hard_cap_s": 10500.0,
+ "global_diag_cap_s": 10800.0,
+ "runs": [
+  {
+   "run_id": "base:33397",
+   "arm": "base",
+   "pid": 33397,
+   "start_iso": "2026-12-23T15:44:47+0800",
+   "end_iso": "2026-12-23T15:54:55+0800",
+   "start_epoch": 1798011887.9011033,
+   "end_epoch": 1798012495.229569,
+   "wall_s": 607.3284657001495,
+   "gpu_s_accounted": 607.3284657001495,
+   "status": "returned",
+   "run_meta": "/root/gpufree-data/ACP/artifacts/phase1_diagnosis/B/arm_base/run_meta.json"
+  },
+  {
+   "run_id": "noise0:38888",
+   "arm": "noise0",
+   "pid": 38888,
+   "start_iso": "2026-12-23T15:56:51+0800",
+   "end_iso": "2026-12-23T16:06:42+0800",
+   "start_epoch": 1798012611.8951619,
+   "end_epoch": 1798013202.5054598,
+   "wall_s": 590.6102979183197,
+   "gpu_s_accounted": 590.6102979183197,
+   "status": "returned",
+   "run_meta": "/root/gpufree-data/ACP/artifacts/phase1_diagnosis/B/arm_noise0/run_meta.json"
+  }
+ ],
+ "total_gpu_s": 1197.9387636184692,
+ "updated_at": "2026-12-23T16:07:27+0800",
+ "remaining_s": 9302.06123638153,
+ "within_cap": true
+}

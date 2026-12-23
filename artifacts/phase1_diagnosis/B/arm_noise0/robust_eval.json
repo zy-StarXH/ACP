@@ -1,0 +1,188 @@
+{
+ "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+ "task": "Instinct-ACP-Track-G1-v1",
+ "mode": "robust",
+ "overall": {
+  "survive": 0.16666666666666666,
+  "success": 0.16666666666666666,
+  "strict_success": 0.16666666666666666,
+  "label_agreement": 0.9465844432512919
+ },
+ "families": {
+  "stepping": {
+   "survive": 0.16666666666666666,
+   "success": 0.16666666666666666,
+   "strict_success": 0.16666666666666666,
+   "label_agreement": 0.9465844432512919,
+   "clips": 6,
+   "max_xy_median_p90_p99": [
+    0.17704671621322632,
+    0.30048391222953796,
+    0.34068959951400757
+   ],
+   "episodes": 48,
+   "onset_err_median_p90": [
+    0.10988171398639679,
+    0.24388833343982697
+   ],
+   "final_xy_median": 0.11172545701265335,
+   "ended_by": {
+    "illegal_reset_contact": 0.0,
+    "base_pos_too_far": 0.1875,
+    "base_pg_too_far": 0.0,
+    "base_xy_too_far": 0.0,
+    "foot_pos_too_far": 0.6666666666666666,
+    "contact_violation": 0.0,
+    "nonfinite": 0.0
+   }
+  }
+ },
+ "clips": [
+  {
+   "clip": "left_90_walk0.6s_step0.7s",
+   "family": "stepping",
+   "episodes": 8,
+   "unfinished": 0,
+   "survive": 0.0,
+   "success": 0.0,
+   "strict_success": 0.0,
+   "max_xy_median": 0.13846740126609802,
+   "label_agreement": 0.9383133053779602,
+   "onset_err_median": 0.0875651091337204,
+   "onset_err_p90": 0.18652339279651642,
+   "onsets": 136
+  },
+  {
+   "clip": "CTI_Obstacle_Crossing_00002",
+   "family": "stepping",
+   "episodes": 8,
+   "unfinished": 0,
+   "survive": 0.0,
+   "success": 0.0,
+   "strict_success": 0.0,
+   "max_xy_median": 0.20207183063030243,
+   "label_agreement": 0.9714847803115845,
+   "onset_err_median": 0.12669357657432556,
+   "onset_err_p90": 0.2842443883419037,
+   "onsets": 115
+  },
+  {
+   "clip": "CTI_Obstacle_Crossing_00942",
+   "family": "stepping",
+   "episodes": 8,
+   "unfinished": 0,
+   "survive": 0.0,
+   "success": 0.0,
+   "strict_success": 0.0,
+   "max_xy_median": 0.2598274052143097,
+   "label_agreement": 0.9560734033584595,
+   "onset_err_median": 0.14491748809814453,
+   "onset_err_p90": 0.290299654006958,
+   "onsets": 155
+  },
+  {
+   "clip": "gap__d20_g49_001_upright",
+   "family": "stepping",
+   "episodes": 8,
+   "unfinished": 0,
+   "survive": 1.0,
+   "success": 1.0,
+   "strict_success": 1.0,
+   "max_xy_median": 0.1746329814195633,
+   "label_agreement": 0.9633084535598755,
+   "onset_err_median": 0.10008025169372559,
+   "onset_err_p90": 0.19135543704032898,
+   "onsets": 152
+  },
+  {
+   "clip": "jump_on_50cm_R_002__A416",
+   "family": "stepping",
+   "episodes": 8,
+   "unfinished": 0,
+   "survive": 0.0,
+   "success": 0.0,
+   "strict_success": 0.0,
+   "max_xy_median": 0.11840818077325821,
+   "label_agreement": 0.9434040784835815,
+   "onset_err_median": 0.08662737160921097,
+   "onset_err_p90": 0.2921983003616333,
+   "onsets": 44
+  },
+  {
+   "clip": "box_jump_on_180_001__A361",
+   "family": "stepping",
+   "episodes": 8,
+   "unfinished": 0,
+   "survive": 0.0,
+   "success": 0.0,
+   "strict_success": 0.0,
+   "max_xy_median": 0.11850146949291229,
+   "label_agreement": 0.9069226384162903,
+   "onset_err_median": 0.12381984293460846,
+   "onset_err_p90": 0.22080998122692108,
+   "onsets": 44
+  }
+ ],
+ "max_xy_episodes": {
+  "left_90_walk0.6s_step0.7s": [
+   0.3379245698451996,
+   0.16321665048599243,
+   0.15401622653007507,
+   0.14438502490520477,
+   0.13846740126609802,
+   0.13071700930595398,
+   0.1304064393043518,
+   0.10010130703449249
+  ],
+  "CTI_Obstacle_Crossing_00002": [
+   0.2989833950996399,
+   0.33368757367134094,
+   0.14547444880008698,
+   0.22309757769107819,
+   0.17440742254257202,
+   0.22115570306777954,
+   0.1970648467540741,
+   0.20207183063030243
+  ],
+  "CTI_Obstacle_Crossing_00942": [
+   0.3057655394077301,
+   0.28493496775627136,
+   0.23319728672504425,
+   0.1877099722623825,
+   0.3039851188659668,
+   0.23198051750659943,
+   0.3431415855884552,
+   0.2598274052143097
+  ],
+  "gap__d20_g49_001_upright": [
+   0.1746329814195633,
+   0.18263879418373108,
+   0.20471765100955963,
+   0.15658074617385864,
+   0.20046833157539368,
+   0.21479223668575287,
+   0.1612158715724945,
+   0.15457740426063538
+  ],
+  "jump_on_50cm_R_002__A416": [
+   0.11172545701265335,
+   0.12888352572917938,
+   0.08885983377695084,
+   0.23901574313640594,
+   0.11840818077325821,
+   0.13553038239479065,
+   0.11427085101604462,
+   0.2149389386177063
+  ],
+  "box_jump_on_180_001__A361": [
+   0.17946043610572815,
+   0.2619115114212036,
+   0.18259777128696442,
+   0.1278245896100998,
+   0.10255570709705353,
+   0.11850146949291229,
+   0.07372430711984634,
+   0.1173824667930603
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+先cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh，遵守AGENTS。仅CPU只读H0与B的实际配对证据，只写D/pair/。独立检查采集是否在reset前，动作时序/初始化/重置引起的非干预差异及因果边界，直接验证脚0.5骨盆Z0.25与XY0.5和重叠标记。抽核估计位姿实收目标、同状态Actor验证及高程scan方向/原点是否有实现疑点。若可行用实际录制的无噪声scan独立几何射线验证关键帧，缺失直说。评估代码是否需修复。不重跑评估或训练，不改原件、状态和Git。精简报告，额度耗尽即暂停。
