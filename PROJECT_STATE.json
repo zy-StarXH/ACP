@@ -53,11 +53,11 @@
     "H0配套权重和样本锁定",
     "829 ep0第54帧首次偏离",
     "历史源码、ReturnBins和告警审计",
-    "精确帧、六条参考地形和829固定集8回合复核"
+    "精确帧、六条参考地形和829固定集8回合复核",
+    "829 ep0当前接触与未来落脚目标核对"
   ],
   "running_tasks": [
     "B 配对采集",
-    "C 下一目标可见性",
     "D 兼容性独立审查"
   ],
   "pending_tasks": [
@@ -405,8 +405,10 @@
       "taskId": "task_e73d375ad3c4",
       "dispatchId": "ctx_eb8f9bad2749",
       "task": "区分当前接触和下一次目标",
-      "status": "in_progress",
-      "spec": "C/targets 逐帧核对可见性"
+      "status": "succeeded",
+      "spec": "C/targets 逐帧核对可见性",
+      "report": "artifacts/phase1_diagnosis/C/targets/report.md",
+      "result": "真实姿态下右脚0帧左脚18帧进入目标范围"
     }
   ],
   "pause_reason": null,
@@ -562,12 +564,13 @@
     "artifacts/phase1_diagnosis/A/fixed829.csv",
     "artifacts/phase1_diagnosis/C/report.md",
     "artifacts/phase1_diagnosis/C/keyframes_exact/pair_f054.png",
-    "artifacts/phase1_diagnosis/C/keyframes_exact/pair_f065.png"
+    "artifacts/phase1_diagnosis/C/keyframes_exact/pair_f065.png",
+    "artifacts/phase1_diagnosis/C/targets/report.md"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "复核下一目标可见性，配对采集，区分初态偏移和动作新增误差。",
-  "updated_at": "2026-12-23T15:17:22.789054+08:00",
+  "next_action": "B 核对策略实收目标与配对，待轨迹就绪派C。",
+  "updated_at": "2026-12-23T15:18:11.400498+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",

@@ -105,3 +105,5 @@ H0_S1_HeightMap_Seed42 已完成。入口 docs/phase1_report.md 与 reports/ACP_
 新分支 diagnosis/h0-first-deviation。H0 权重不变，禁止训练。本轮额外 GPU 3 小时内仅 B 串行。锁定 831/208/67/829/636/418。固定集 829 ep0 首次明显偏离54帧，65步终止。入口 docs/phase1_diagnosis.md 与 artifacts/phase1_diagnosis/。B负责小配对，C查几何，D审查。恢复先查 Orca 任务和进程，不重复执行。
 
 固定集829共8次均在终止时右踝低约48–50cm，首次越线各异。只采用C/keyframes_exact原帧图，当前接触标签与未来目标有区别。C后续ctx_eb8f9bad2749核查可见性，B独占GPU，D复核中。
+
+829 ep0 地形实际高45.81cm，真姿态下右脚目标0帧起有效、左脚18帧起有效。C/targets 为未来目标图，尚需B实收观测校验。
