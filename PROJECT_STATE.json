@@ -54,11 +54,11 @@
     "829 ep0第54帧首次偏离",
     "历史源码、ReturnBins和告警审计",
     "精确帧、六条参考地形和829固定集8回合复核",
-    "829 ep0当前接触与未来落脚目标核对"
+    "829 ep0当前接触与未来落脚目标核对",
+    "D CPU 复核及 A 复算起身判分上界"
   ],
   "running_tasks": [
-    "B 配对采集",
-    "D 兼容性独立审查"
+    "B 配对采集"
   ],
   "pending_tasks": [
     "配对控制核对",
@@ -393,8 +393,10 @@
       "taskId": "task_5b6a3212540c",
       "dispatchId": "ctx_868eebf65240",
       "task": "兼容性与因果独立审查",
-      "status": "in_progress",
-      "spec": "artifacts/phase1_diagnosis/D/spec.md"
+      "status": "succeeded",
+      "spec": "artifacts/phase1_diagnosis/D/spec.md",
+      "report": "artifacts/phase1_diagnosis/D/report.md",
+      "result": "COM CPU 1/4步等效，起身评分最多影响0.2752个百分点"
     },
     {
       "role": "C",
@@ -565,12 +567,15 @@
     "artifacts/phase1_diagnosis/C/report.md",
     "artifacts/phase1_diagnosis/C/keyframes_exact/pair_f054.png",
     "artifacts/phase1_diagnosis/C/keyframes_exact/pair_f065.png",
-    "artifacts/phase1_diagnosis/C/targets/report.md"
+    "artifacts/phase1_diagnosis/C/targets/report.md",
+    "artifacts/phase1_diagnosis/D/report.md",
+    "artifacts/phase1_diagnosis/D/evidence/com_recompute_check.json",
+    "artifacts/phase1_diagnosis/A/review_cpu.py"
   ],
   "active_processes": [],
   "status": "RUNNING",
   "next_action": "B 核对策略实收目标与配对，待轨迹就绪派C。",
-  "updated_at": "2026-12-23T15:18:11.400498+08:00",
+  "updated_at": "2026-12-23T15:20:39.365836+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",

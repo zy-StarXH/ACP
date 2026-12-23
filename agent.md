@@ -107,3 +107,5 @@ H0_S1_HeightMap_Seed42 已完成。入口 docs/phase1_report.md 与 reports/ACP_
 固定集829共8次均在终止时右踝低约48–50cm，首次越线各异。只采用C/keyframes_exact原帧图，当前接触标签与未来目标有区别。C后续ctx_eb8f9bad2749核查可见性，B独占GPU，D复核中。
 
 829 ep0 地形实际高45.81cm，真姿态下右脚目标0帧起有效、左脚18帧起有效。C/targets 为未来目标图，尚需B实收观测校验。
+
+D CPU审查完成，A复核质心重算与起身判分上界。负对照2.686是全部随机化，单独COM为0.08394。保留项目内Warp缓存。B独占GPU配对，未授权新训练。
