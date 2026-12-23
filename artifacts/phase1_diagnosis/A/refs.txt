@@ -1,0 +1,12 @@
+a6472de948afd2719b983e1b6d7c47ecfe1fdb64	HEAD
+a79a54086d8f070cd6441607136dd8a237894f19	refs/heads/acp
+a6472de948afd2719b983e1b6d7c47ecfe1fdb64	refs/heads/main
+f40bcf0f20123147f7c518ec6da989e511c4ec11	refs/heads/supermimic
+dca006a41c5a7eba6210a459a65ca302f24575d9	refs/pull/10/head
+a92def999d9139c2435c69f34ee89047bafc6dc7	refs/pull/11/head
+d9156aab1ec6a3e1c23343b93c8a097199232f97	refs/pull/13/head
+fb5b47ab5f06021964c50f1d6e9dc520b6692ef3	refs/pull/5/head
+ca686f4cc1b75f56d882bebf62ae68fe7abd649a	refs/pull/7/head
+c12768519d7f850b4f248bc5f0c50b74b3ca149b	refs/pull/8/head
+0a89473bc4e66588ac062d461fc54f69cb82cefd	refs/pull/9/head
+c9d3e00c8f4c16e394ddb3c2d545bac8b3e8819b	refs/tags/supermimic-v0.1

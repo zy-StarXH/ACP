@@ -99,3 +99,7 @@ C ctx_d5ead17074f6 采集与视频准备完成。A 已复核 CPU 编译和队列
 ## Phase 1 最终快照
 
 H0_S1_HeightMap_Seed42 已完成。入口 docs/phase1_report.md 与 reports/ACP_Phase1.pdf。7 个固定检查点中第 30000 轮得分最高，73/440。最终全量 825/6904，提前终止 88.05%。保留成对权重、报告、十段真实视频及证据包。首组补充验收与通知器离线修复通过，独立复核通过。后续优先排查前几秒脚部偏差。暂缓 Stage 2，等待新授权，禁止自动重跑。
+
+## Phase 1 诊断启动
+
+新分支 diagnosis/h0-first-deviation。H0 权重不变，禁止训练。本轮额外 GPU 3 小时内仅 B 串行。锁定 831/208/67/829/636/418。固定集 829 ep0 首次明显偏离54帧，65步终止。入口 docs/phase1_diagnosis.md 与 artifacts/phase1_diagnosis/。B负责小配对，C查几何，D审查。恢复先查 Orca 任务和进程，不重复执行。

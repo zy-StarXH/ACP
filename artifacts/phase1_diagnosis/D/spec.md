@@ -1,0 +1,2 @@
+cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh，先读AGENTS.md与当前状态和H0报告。诊断只读H0，禁止训练、更新权重、全量重评、安装、改上游、提交或改状态。只写 artifacts/phase1_diagnosis/D/。固定motion_id=831,208,67,829,636,418（同类混合CTI）。配套H0 30000。额度耗尽立即暂停通知。原始评分保留。完成提交中文报告和复现命令及证据路径。
+CPU独立审查。核实训练、评估、想象各路径输入与评分、目标时间、接触与动作映射、噪声差异、归一化、历史reset、奖励和软终止分项单位。重点检查兼容补丁：COM randomize_rigid_body_com 删除recompute后当前mjlab是否等效，做小型CPU派生量与单步动力学对比，查延迟和建场景、107组fallback实际影响。源码与实测分开，写可证伪预测和配对审查标准，不改代码。完成后回报。

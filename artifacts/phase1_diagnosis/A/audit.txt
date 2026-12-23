@@ -1,0 +1,35 @@
+7 440 73
+8 6904 825
+1000 min/median/zero/count<256 25.0 108.0 0.0 7137.0
+5000 min/median/zero/count<256 120.0 256.0 0.0 954.0
+15000 min/median/zero/count<256 256.0 256.0 0.0 0.0
+30000 min/median/zero/count<256 256.0 256.0 0.0 0.0
+831 [256.0, 256.0, 257.0, 256.0]
+208 [256.0, 256.0, 256.0, 257.0, 258.0, 260.0, 256.0, 256.0, 256.0, 256.0, 256.0]
+67 [256.0, 256.0, 256.0, 257.0, 257.0, 258.0, 256.0, 257.0, 258.0, 257.0, 256.0, 256.0, 257.0, 257.0, 257.0, 258.0]
+829 [256.0, 256.0, 256.0]
+636 [256.0, 256.0, 256.0, 256.0, 256.0]
+418 [256.0, 256.0, 256.0, 256.0, 256.0, 258.0, 256.0, 256.0, 256.0, 256.0, 256.0, 256.0]
+H0_S1_HeightMap_Seed42 [(b'nefc overflow', 789), (b'solver iterations limit', 3275621), (b'linesearch iterations limit', 2923240)]
+23026396 [b'it 410 | 0.265 h | wm 0.1548 e8 0.2008 bce 2.']
+23071468 [b'it 410 | 0.265 h | wm 0.1548 e8 0.2008 bce 2.']
+23211370 [b'it 410 | 0.265 h | wm 0.1548 e8 0.2008 bce 2.']
+23254772 [b'it 410 | 0.265 h | wm 0.1548 e8 0.2008 bce 2.']
+41546835 [b'it 840 | 0.563 h | wm 0.1249 e8 0.1600 bce 2.']
+42388967 [b'it 840 | 0.563 h | wm 0.1249 e8 0.1600 bce 2.']
+42428459 [b'it 840 | 0.563 h | wm 0.1249 e8 0.1600 bce 2.']
+48429152 [b'it 1020 | 0.682 h | wm 0.1119 e8 0.1306 bce 2']
+49468090 [b'it 1050 | 0.702 h | wm 0.1175 e8 0.1443 bce 2']
+49513972 [b'it 1050 | 0.702 h | wm 0.1175 e8 0.1443 bce 2']
+01_fixed_1000 [(b'nefc overflow', 0), (b'solver iterations limit', 463), (b'linesearch iterations limit', 447)]
+02_fixed_5000 [(b'nefc overflow', 0), (b'solver iterations limit', 1340), (b'linesearch iterations limit', 1286)]
+03_fixed_10000 [(b'nefc overflow', 0), (b'solver iterations limit', 2603), (b'linesearch iterations limit', 2356)]
+04_fixed_15000 [(b'nefc overflow', 0), (b'solver iterations limit', 2727), (b'linesearch iterations limit', 2891)]
+05_fixed_20000 [(b'nefc overflow', 0), (b'solver iterations limit', 2477), (b'linesearch iterations limit', 2789)]
+06_fixed_25000 [(b'nefc overflow', 0), (b'solver iterations limit', 1603), (b'linesearch iterations limit', 1878)]
+07_fixed_30000 [(b'nefc overflow', 0), (b'solver iterations limit', 1794), (b'linesearch iterations limit', 1983)]
+08_full_30000 [(b'nefc overflow', 4), (b'solver iterations limit', 22919), (b'linesearch iterations limit', 23794)]
+3866273 [b'batch 27 of 54: 577 steps, unfinished 0']
+3866415 [b'batch 27 of 54: 577 steps, unfinished 0']
+3866897 [b'batch 27 of 54: 577 steps, unfinished 0']
+3867039 [b'batch 27 of 54: 577 steps, unfinished 0']
