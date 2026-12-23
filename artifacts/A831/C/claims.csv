@@ -1,0 +1,5 @@
+claim_id,window,metric,claimed_ref,claimed_meas,recomputed_ref,recomputed_meas,match,ref_source,meas_source
+both_feet_contact_f27_39,"frames 27-39 inclusive, 8 episodes",both feet contact count,104/104,33/104,104/104,33/104,1,frames ref_flag; equals dataset contact_flag marker,frames meas_flag; equals capture |Fz|>1N
+pelvis_dz_f45_minus_f32_median,"frame 45 minus frame 32, per-episode then median",pelvis height delta cm,28.48,about 0.07,28.482900,0.068800,1,"frames ref_pelvis_z, terrain frame","frames meas_pelvis_z, terrain frame"
+both_feet_no_contact_f41_45,"frames 41-45 inclusive, 8 episodes",both feet no contact count,40/40,1/40,40/40,1/40,1,frames ref_flag; equals dataset contact_flag marker,frames meas_flag; equals capture |Fz|>1N
+ep5_f32_right_knee,episode 5 frame 32,right knee rad,1.210,1.538,1.209900,1.538310,1,joints right_knee_ref; dataset joint_pos frame 32,joints right_knee_meas; capture qpos

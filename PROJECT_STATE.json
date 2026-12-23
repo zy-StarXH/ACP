@@ -66,12 +66,12 @@
     "世界模型开环与奖励核查",
     "诊断报告、A-D方案与压缩包验收",
     "A831 H0配置与双权重核对",
-    "Opus 5.6 Medium 采样路径预审"
+    "Opus 5.6 Medium 采样路径预审",
+    "C 831 历史指标核验，A 复核152帧"
   ],
   "running_tasks": [
-    "B 单动作采样隔离与CPU回归",
-    "C 历史运动复算",
-    "E 评估脚本CPU准备"
+    "B 采样隔离与CPU测试",
+    "E 评估入口准备"
   ],
   "pending_tasks": [
     "运行时审计与训练",
@@ -501,10 +501,12 @@
       "model": "grok-4.7",
       "effort": "high",
       "spec": "artifacts/A831/C/spec.md",
-      "status": "in_progress",
+      "status": "succeeded",
       "dispatchId": "ctx_5259f82a3edb",
       "taskId": "task_7c4c415f027f",
-      "terminal": "term_234c8c28-1e13-448b-85c4-3014d8fc8258"
+      "terminal": "term_234c8c28-1e13-448b-85c4-3014d8fc8258",
+      "report": "artifacts/A831/C/report.md",
+      "result": "四项历史指标复算吻合"
     },
     {
       "role": "D",
@@ -712,12 +714,15 @@
     "artifacts/A831/A/preflight.json",
     "artifacts/A831/D/review_pre.md",
     "artifacts/A831/D/lock_oracle_result.json",
-    "docs/experiment_A831.md"
+    "docs/experiment_A831.md",
+    "artifacts/A831/C/claims.csv",
+    "artifacts/A831/C/window_frames.csv",
+    "artifacts/A831/C/report.md"
   ],
   "active_processes": [],
   "status": "RUNNING",
   "next_action": "CPU和独立预检通过后由B独占GPU启动",
-  "updated_at": "2026-12-23T20:26:57.106610+08:00",
+  "updated_at": "2026-12-23T20:30:48.592814+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",

@@ -1,0 +1,166 @@
+{
+  "arm": "base",
+  "motion_id": 831,
+  "clip": "box_jump_on_180_001__A361",
+  "terrain_id": 1045,
+  "episodes": 8,
+  "envs": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "fps": 50,
+  "frame_convention": "frame 0 is init; frame k>=1 is post-step state of control step k-1",
+  "windows_before_step47_frame48": true,
+  "all_episodes_cover_frames_27_45": true,
+  "last_frames": {
+    "0": 48,
+    "1": 48,
+    "2": 46,
+    "3": 48,
+    "4": 48,
+    "5": 48,
+    "6": 48,
+    "7": 49
+  },
+  "term_frames": {
+    "0": [
+      48
+    ],
+    "1": [
+      48
+    ],
+    "2": [
+      46
+    ],
+    "3": [
+      48
+    ],
+    "4": [
+      48
+    ],
+    "5": [
+      48
+    ],
+    "6": [
+      48
+    ],
+    "7": [
+      49
+    ]
+  },
+  "claims_all_match": true,
+  "claims": [
+    {
+      "claim_id": "both_feet_contact_f27_39",
+      "window": "frames 27-39 inclusive, 8 episodes",
+      "metric": "both feet contact count",
+      "claimed_ref": "104/104",
+      "claimed_meas": "33/104",
+      "recomputed_ref": "104/104",
+      "recomputed_meas": "33/104",
+      "match": 1,
+      "ref_source": "frames ref_flag; equals dataset contact_flag marker",
+      "meas_source": "frames meas_flag; equals capture |Fz|>1N"
+    },
+    {
+      "claim_id": "pelvis_dz_f45_minus_f32_median",
+      "window": "frame 45 minus frame 32, per-episode then median",
+      "metric": "pelvis height delta cm",
+      "claimed_ref": "28.48",
+      "claimed_meas": "about 0.07",
+      "recomputed_ref": "28.482900",
+      "recomputed_meas": "0.068800",
+      "match": 1,
+      "ref_source": "frames ref_pelvis_z, terrain frame",
+      "meas_source": "frames meas_pelvis_z, terrain frame"
+    },
+    {
+      "claim_id": "both_feet_no_contact_f41_45",
+      "window": "frames 41-45 inclusive, 8 episodes",
+      "metric": "both feet no contact count",
+      "claimed_ref": "40/40",
+      "claimed_meas": "1/40",
+      "recomputed_ref": "40/40",
+      "recomputed_meas": "1/40",
+      "match": 1,
+      "ref_source": "frames ref_flag; equals dataset contact_flag marker",
+      "meas_source": "frames meas_flag; equals capture |Fz|>1N"
+    },
+    {
+      "claim_id": "ep5_f32_right_knee",
+      "window": "episode 5 frame 32",
+      "metric": "right knee rad",
+      "claimed_ref": "1.210",
+      "claimed_meas": "1.538",
+      "recomputed_ref": "1.209900",
+      "recomputed_meas": "1.538310",
+      "match": 1,
+      "ref_source": "joints right_knee_ref; dataset joint_pos frame 32",
+      "meas_source": "joints right_knee_meas; capture qpos"
+    }
+  ],
+  "alignment": {
+    "frames_rows": 391,
+    "ref_frame_local_equals_frame": 391,
+    "ref_flag_matches_capture": 391,
+    "meas_flag_matches_capture": 391,
+    "ref_flag_matches_dataset_contact": 391,
+    "meas_flag_matches_max_abs_fz_gt_1N": 383,
+    "post_init_frames": 383,
+    "cp_found_matches_meas_flag": 138,
+    "pelvis_z_matches_capture_max_abs": 3.4236145018962105e-06
+  },
+  "both_none_meas_cases_f41_45": [
+    {
+      "episode": 5,
+      "frame": 41
+    }
+  ],
+  "dataset_right_knee_f32": 1.2099024056533119,
+  "capture_ep5_right_knee_f32": 1.5383144617080688,
+  "joints_ep5_right_knee_target_f32": 1.54057,
+  "platform": {
+    "ground_top_m": 0.0,
+    "ground_bottom_m": -0.2,
+    "obstacle_top_m": 0.4330842299481368,
+    "obstacle_bottom_m": 0.0,
+    "obstacle_yaw_rad": -1.6159252925450587,
+    "note": "frames 27-39 reference contacts are on ground top z=0; obstacle top contacts begin at frames 59-60"
+  },
+  "reference_contact_timing": {
+    "both_feet_marker_on_ground_through_frame_39": true,
+    "frame_40_left_off_right_on": true,
+    "both_feet_marker_off_frames_41_58": true,
+    "first_obstacle_top_contact_right_frame": 59,
+    "first_obstacle_top_contact_left_frame": 60,
+    "reference_contact_z_f27_39": 0.0
+  },
+  "measured_force_contacts_f27_45": {
+    "force_contacts": 191,
+    "force_without_cp_found": 85,
+    "surface_counts_when_cp_found": {
+      "ground_top": 102,
+      "obstacle_side_or_edge": 4
+    }
+  },
+  "marker_vs_force": {
+    "ref_flag": "dataset instantaneous contact marker, not a simulated force",
+    "meas_flag": "reader.contact() binary, |Fz|>1N",
+    "force_check": "max abs Fz over 4 substeps > 1 N matches meas_flag on every post-init 831 base frame",
+    "cp_found": "strongest-contact count; often 0 while meas_flag is 1, so it is not the force marker"
+  },
+  "sources": {
+    "frames": "artifacts/phase1_diagnosis/C/paired/frames.csv.gz",
+    "joints": "artifacts/phase1_diagnosis/C/paired/joints_hip_knee_ankle.csv.gz",
+    "capture": "artifacts/phase1_diagnosis/B/arm_base/capture.npz",
+    "contacts": "datasets/raw/unitree_g1_parkour_94201b8e/motions/jumping/onto_platform/box_jump_on_180_001__A361.contacts.npz",
+    "motion": "datasets/raw/unitree_g1_parkour_94201b8e/motions/jumping/onto_platform/box_jump_on_180_001__A361.npz",
+    "terrain": "datasets/raw/unitree_g1_parkour_94201b8e/terrains/jumping/onto_platform/terrain_1045.geoms.yaml"
+  }
+}
