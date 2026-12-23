@@ -1,0 +1,57 @@
+{
+  "role": "B_wm",
+  "task_id": "task_6c59601847f9",
+  "hard_cap_s": 1800.0,
+  "gpu_runs": [],
+  "total_gpu_s": 0.0,
+  "remaining_s": 1800.0,
+  "within_cap": true,
+  "prior_B_total_gpu_s": 1197.9387636184692,
+  "note": "extra WM diagnosis GPU cap 1800s; all four runs were CPU-only (CUDA_VISIBLE_DEVICES=''), so GPU seconds used=0 and remaining cap=1800s; CPU wall time recorded separately and does not consume GPU seconds; ledger kept under B/wm/",
+  "cpu_runs": [
+    {
+      "name": "verify_setup",
+      "kind": "cpu",
+      "elapsed_s": 21.20780634880066,
+      "gpu_s": 0.0,
+      "outputs": [
+        "verify_setup.log",
+        "evidence/setup_verification.json"
+      ]
+    },
+    {
+      "name": "run_openloop",
+      "kind": "cpu",
+      "elapsed_s": 21.650349378585815,
+      "gpu_s": 0.0,
+      "outputs": [
+        "openloop_summary.json",
+        "paired_openloop_predictions.csv",
+        "contact_link_summary.csv",
+        "rollout_predictions.npz"
+      ]
+    },
+    {
+      "name": "align_rewards",
+      "kind": "cpu",
+      "elapsed_s": 8.9295,
+      "gpu_s": 0.0,
+      "outputs": [
+        "evidence/reward_formula_alignment.json",
+        "evidence/reward_formula_alignment.csv"
+      ]
+    },
+    {
+      "name": "rollout_rewards",
+      "kind": "cpu",
+      "elapsed_s": 19.534876108169556,
+      "gpu_s": 0.0,
+      "outputs": [
+        "terminal_return_summary.json",
+        "terminal_rollout_returns.csv",
+        "terminal_final_reward_terms_long.csv"
+      ]
+    }
+  ],
+  "total_cpu_wall_s": 71.323
+}

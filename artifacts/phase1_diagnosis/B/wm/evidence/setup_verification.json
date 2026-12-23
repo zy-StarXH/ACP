@@ -1,0 +1,364 @@
+{
+ "checks": {},
+ "identity": {
+  "model_pt": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+  "model_sha256": "170a6a494614cbd22217336d5e08d75413f06ac5117bda9d9e0dc9a0fac1aec0",
+  "model_iter": 30000,
+  "model_has_planner": false,
+  "actor_shape_check": [
+   [
+    512,
+    468
+   ],
+   [
+    23,
+    128
+   ]
+  ],
+  "sidecar": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_30000.pt",
+  "sidecar_sha256": "072ece2b18347a5cb0cdc612feceb83ba6f740f5a0b41386a67c33f922894628",
+  "sidecar_iter": 30000,
+  "iter_match": true,
+  "motion_names_len": 863,
+  "motion_names_match_dataset_order": true,
+  "cfg_key_checks": {
+   "wm_scan": {
+    "sidecar": "planner",
+    "agent_yaml": "planner",
+    "equal": true
+   },
+   "wm_physics_inputs": {
+    "sidecar": "",
+    "agent_yaml": "",
+    "equal": true
+   },
+   "wm_ref_contacts": {
+    "sidecar": false,
+    "agent_yaml": false,
+    "equal": true
+   },
+   "wm_contact_feedback": {
+    "sidecar": false,
+    "agent_yaml": false,
+    "equal": true
+   },
+   "wm_window": {
+    "sidecar": 8,
+    "agent_yaml": 8,
+    "equal": true
+   },
+   "wm_batch": {
+    "sidecar": 2048,
+    "agent_yaml": 2048,
+    "equal": true
+   },
+   "horizon": {
+    "sidecar": 32,
+    "agent_yaml": 32,
+    "equal": true
+   },
+   "pi_batch": {
+    "sidecar": 2048,
+    "agent_yaml": 2048,
+    "equal": true
+   },
+   "action_noise": {
+    "sidecar": 0.1,
+    "agent_yaml": 0.1,
+    "equal": true
+   },
+   "exact_scan": {
+    "sidecar": true,
+    "agent_yaml": true,
+    "equal": true
+   },
+   "heightmap_resolution": {
+    "sidecar": 0.05,
+    "agent_yaml": 0.05,
+    "equal": true
+   },
+   "lazy_exact_heightmap": {
+    "sidecar": true,
+    "agent_yaml": true,
+    "equal": true
+   },
+   "contact_source": {
+    "sidecar": "reference",
+    "agent_yaml": "reference",
+    "equal": true
+   },
+   "term_source": {
+    "sidecar": "analytic",
+    "agent_yaml": "analytic",
+    "equal": true
+   },
+   "imagine_action_noise": {
+    "sidecar": 0.0,
+    "agent_yaml": 0.0,
+    "equal": true
+   }
+  },
+  "cfg_key_missing_in_agent": [],
+  "denormalize_output": false,
+  "wm_scan": "planner",
+  "exact_scan": true,
+  "lazy_exact_heightmap": true
+ },
+ "wm_load": {
+  "wm_context_dim": 211,
+  "wm_in_dim": 402,
+  "wm_out_dim": 67,
+  "xi_dim": 110,
+  "scan_slice": [
+   192,
+   379
+  ],
+  "passthrough_slice": [
+   81,
+   191
+  ],
+  "in_norm_eps": 0.01,
+  "in_norm_floor_scan_unique": [
+   0.05000000074505806
+  ],
+  "in_norm_floor_other_max": 0.0,
+  "in_norm_count": 200001536.0,
+  "integrator": "semi_implicit",
+  "dt": 0.02,
+  "substep_c": 0.625,
+  "denormalize_output": false,
+  "strict_state_dict_load": true,
+  "state_keys": [
+   "z_mean",
+   "z_std",
+   "dz_std",
+   "net.0.weight",
+   "net.0.bias",
+   "net.1.weight",
+   "net.1.bias",
+   "net.3.weight",
+   "net.3.bias",
+   "net.4.weight",
+   "net.4.bias",
+   "net.6.weight",
+   "net.6.bias",
+   "net.7.weight",
+   "net.7.bias",
+   "net.9.weight",
+   "net.9.bias",
+   "in_norm.mean",
+   "in_norm.var",
+   "in_norm.count",
+   "in_norm.floor",
+   "out_norm.mean",
+   "out_norm.var",
+   "out_norm.count"
+  ],
+  "out_norm_used": false
+ },
+ "xi_norm": {
+  "xi_mean_shape": [
+   110
+  ],
+  "xi_scale_shape": [
+   110
+  ],
+  "xi_mean_finite": true,
+  "xi_scale_min": 0.009999999776482582,
+  "xi_scale_finite": true,
+  "xi_mean_range": [
+   0.0,
+   2.0
+  ],
+  "xi_scale_range": [
+   0.009999999776482582,
+   2.0
+  ],
+  "xi_mean_sha256": "cddd7aa5b796dc659f3d505bf5566838d0bbb524cf697cafb039f3f1a5afd15d",
+  "xi_scale_sha256": "3496094e335fe7e0c43e48d2f7dc758996c634fec111fb962e478d12e783a898"
+ },
+ "fk_and_reference": {
+  "xml_path": "/root/gpufree-data/ACP/tmp/home/.cache/instinct_mj/acp_g1_10eaff2a5a01.xml",
+  "xml_sha256": "1152de4b00eb62cf56122699b71d2fb3d91dfe7577010f4a196aaf44847479f5",
+  "fk_vs_capture_meas_link_pos_max_abs": 3.0517578125e-05,
+  "n_states_checked": 9791,
+  "pelvis_fk_minus_root_p_max_abs": 0.0,
+  "ref_link_pos_max_abs": 0.0003814697265625,
+  "n_ref_states_checked": 9791,
+  "ref_flag_match_frac": 1.0,
+  "n_flag_cells": 88119,
+  "init_ref_max_abs": {
+   "p": 0.0,
+   "R": 1.8347054719924927e-07,
+   "v": 4.656612873077393e-10,
+   "w": 9.953975677490234e-06,
+   "q": 0.0,
+   "qd": 2.384185791015625e-07,
+   "link_pos": 1.7881393432617188e-07
+  },
+  "action_input_alignment": {
+   "action_target_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "action_names_equal_robot_names": true,
+   "action_target_ids_identity": true
+  }
+ },
+ "scan_validation": {
+  "method": "analytic box raycast at odometry-estimated pelvis pose reconstructed from true state history + captured odo drift/delay; compared with captured raw_tracker_height_scan (63 cells) for every active state",
+  "n_env_states": 9791,
+  "max_abs_diff": 4.76837158203125e-07,
+  "median_abs_diff": 5.960464477539063e-08,
+  "p99_abs_diff": 4.470348358154297e-07,
+  "worst": {
+   "state_k": 167,
+   "env": 3,
+   "diff": 4.76837158203125e-07
+  },
+  "boxes_per_mid": {
+   "67": {
+    "kept": 3,
+    "yaml": 3,
+    "terrain_id": 126
+   },
+   "208": {
+    "kept": 2,
+    "yaml": 2,
+    "terrain_id": 306
+   },
+   "418": {
+    "kept": 2,
+    "yaml": 2,
+    "terrain_id": 548
+   },
+   "636": {
+    "kept": 3,
+    "yaml": 3,
+    "terrain_id": 841
+   },
+   "829": {
+    "kept": 2,
+    "yaml": 2,
+    "terrain_id": 1043
+   },
+   "831": {
+    "kept": 2,
+    "yaml": 2,
+    "terrain_id": 1045
+   }
+  }
+ },
+ "xi_n_pre": {
+  "n_transitions": 9791,
+  "min": -1.0,
+  "max": 1.0,
+  "frac_abs_le_1": 1.0,
+  "frac_abs_gt_1_001": 0.0,
+  "mean_abs": 0.5015755295753479
+ },
+ "one_step_alignment": {
+  "n_transitions": 9791,
+  "norm_module_vs_manual_max_abs": 0.0,
+  "input_x_abs_max": 31.15545082092285,
+  "xi_ctx_passthrough_check": 0.0,
+  "pred_p_3d_m": {
+   "mean": 0.00028053679852746427,
+   "median": 0.0002041061088675633,
+   "p90": 0.0005147241172380745,
+   "max": 0.007121290545910597
+  },
+  "pred_R_angle_rad": {
+   "mean": 0.0025731970090419054,
+   "median": 0.0019531252328306437,
+   "p90": 0.004554388113319874,
+   "max": 0.07085094600915909
+  },
+  "pred_foot_pos_err_m": {
+   "mean": 0.0011111751664429903,
+   "median": 0.0007241659332066774,
+   "p90": 0.002108314773067832,
+   "max": 0.04611152037978172
+  },
+  "pred_contact_links_mean_err_m": 0.0005437429645098746,
+  "persistence_p_3d_m": {
+   "mean": 0.011090635322034359,
+   "median": 0.006555075291544199,
+   "p90": 0.03385372459888458,
+   "max": 0.06252828985452652
+  },
+  "persistence_R_angle_rad": {
+   "mean": 0.014798703603446484,
+   "median": 0.010961941443383694,
+   "p90": 0.031319864094257355,
+   "max": 0.21063436567783356
+  },
+  "shuffled_scan_p_3d_m": {
+   "mean": 0.0015536973951384425,
+   "median": 0.0010370995150879025,
+   "p90": 0.003788931295275688,
+   "max": 0.016997050493955612
+  },
+  "shuffled_scan_R_angle_rad": {
+   "mean": 0.0061501734890043736,
+   "median": 0.0043945349752902985,
+   "p90": 0.01104860007762909,
+   "max": 0.1372268944978714
+  },
+  "shuffled_action_p_3d_m": {
+   "mean": 0.001943902112543583,
+   "median": 0.0016690189950168133,
+   "p90": 0.0036585417110472918,
+   "max": 0.026200097054243088
+  },
+  "shuffled_action_R_angle_rad": {
+   "mean": 0.023814169690012932,
+   "median": 0.01927349530160427,
+   "p90": 0.048494793474674225,
+   "max": 0.14235760271549225
+  },
+  "contact_logits_vs_measured": {
+   "bce": 0.016872430220246315,
+   "accuracy_0.5": 0.9941102266311646,
+   "positive_frac": 0.17771422863006592,
+   "prob_mean": 0.17702077329158783,
+   "prob_abs_err_mean": 0.006777823902666569,
+   "bce_vs_ref_flag": 0.4449215233325958
+  },
+  "q_worst": {
+   "mean": 0.011860787868499756,
+   "median": 0.007025908678770065,
+   "p90": 0.02439143694937229,
+   "max": 0.32649528980255127
+  },
+  "qd_worst": {
+   "mean": 0.797214925289154,
+   "median": 0.4096616506576538,
+   "p90": 1.6063603162765503,
+   "max": 21.251541137695312
+  }
+ },
+ "elapsed_s": 21.20780634880066,
+ "ok": true
+}
