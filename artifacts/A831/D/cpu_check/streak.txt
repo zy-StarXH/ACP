@@ -1,0 +1,13 @@
+[A831] hook installed pid=114679 passive=/root/gpufree-data/ACP/artifacts/A831/D/cpu_check/streak targets=7
+/root/gpufree-data/ACP/.conda/acp/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/root/gpufree-data/ACP/.conda/acp/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /root/gpufree-data/ACP/.cache/warp/1.20.0
+[A831] FATAL no_valid_wm_window_streak: 50 consecutive iterations without a valid complete 8-step WM window (runner it 7)
