@@ -7,5 +7,5 @@ source scripts/setup_project_env.sh
 export CUDA_VISIBLE_DEVICES=
 python artifacts/phase1_diagnosis/C/paired/analyze_paired.py --check-ready
 python artifacts/phase1_diagnosis/C/paired/analyze_paired.py --self-test
-# Full paired analysis, only after both capture.npz files are complete:
-# python artifacts/phase1_diagnosis/C/paired/analyze_paired.py
+python artifacts/phase1_diagnosis/C/paired/analyze_paired.py
+python artifacts/phase1_diagnosis/C/paired/joint_response.py

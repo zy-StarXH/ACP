@@ -60,12 +60,12 @@
     "C 合成数据偏离帧自检，非实际结果",
     "共同窗口删失和接触无正例合成回归",
     "两组真实评估9/48与8/48，A 直接复核跳台和跳箱实收右脚目标",
-    "96条轨迹及持续偏离复核，208共同时段截至265帧"
+    "96条轨迹及持续偏离复核，208共同时段截至265帧",
+    "髋膝踝时序和右膝46帧正例复核",
+    "阈值复算一致，1660帧射线复核，24.9%共同步在采样分叉前"
   ],
   "running_tasks": [
-    "B 已采集轨迹开环推理",
-    "C 髋膝踝响应及右膝标签复核",
-    "D 独立判据及观测核查"
+    "B 世界模型开环推理准备"
   ],
   "pending_tasks": [
     "因果判断和必要修复",
@@ -451,11 +451,13 @@
       "agent": "Cursor",
       "model": "claude-opus-5-5-medium",
       "terminal": "term_c8d3ed31-84b2-42b9-ac37-b729347da4b6",
-      "status": "in_progress",
+      "status": "succeeded",
       "task": "配对因果独立审核",
       "taskId": "task_b8f9cde7b6da",
       "dispatchId": "ctx_0f3f78a6867b",
-      "spec": "artifacts/phase1_diagnosis/D/pair_spec.md"
+      "spec": "artifacts/phase1_diagnosis/D/pair_spec.md",
+      "report": "artifacts/phase1_diagnosis/D/pair/report.md",
+      "result": "阈值复算一致，1660帧射线复核，24.9%共同步在采样分叉前"
     },
     {
       "role": "C",
@@ -465,8 +467,10 @@
       "permission": "Run Everything",
       "dispatchId": "ctx_e5e3c9e5c7cc",
       "taskId": "task_83ce4e1efe9d",
-      "status": "in_progress",
-      "task": "核对右膝及关节指令与响应"
+      "status": "succeeded",
+      "task": "核对右膝及关节指令与响应",
+      "report": "artifacts/phase1_diagnosis/C/paired/report.md",
+      "result": "髋膝踝时序和右膝46帧正例复核"
     }
   ],
   "pause_reason": null,
@@ -636,12 +640,16 @@
     "artifacts/phase1_diagnosis/B/pairing_check.json",
     "artifacts/phase1_diagnosis/A/actor_targets.csv",
     "artifacts/phase1_diagnosis/A/terminal_run.csv",
-    "artifacts/phase1_diagnosis/A/contact_pool.csv"
+    "artifacts/phase1_diagnosis/A/contact_pool.csv",
+    "artifacts/phase1_diagnosis/C/paired/report.md",
+    "artifacts/phase1_diagnosis/D/pair/report.md",
+    "artifacts/phase1_diagnosis/A/knee.csv",
+    "artifacts/phase1_diagnosis/A/knee.png"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "核对三份独立结果，区分第47步重置调度分叉与第49步有效行随机抽样分叉。",
-  "updated_at": "2026-12-23T16:28:43.018178+08:00",
+  "next_action": "核对开环输入、预测误差与终止风险，完成报告。",
+  "updated_at": "2026-12-23T16:36:03.396648+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",

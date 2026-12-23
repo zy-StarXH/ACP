@@ -313,13 +313,28 @@ def point_in_box_xy(xy, box, margin=0.04) -> bool:
     return abs(lx) <= box["size"][0] + margin and abs(ly) <= box["size"][1] + margin
 
 
-def terrain_under(xy, boxes: list[dict]) -> dict:
+def terrain_under(xy, boxes: list[dict], z: float | None = None) -> dict:
     hits = [b for b in boxes if point_in_box_xy(xy, b)]
     if not hits:
         return {"hit": False, "top": None, "obstacle": False, "missing_terrain_hit": True}
-    top = max(b["top"] for b in hits)
-    obstacle = any(b["obstacle"] and abs(b["top"] - top) < 1e-6 for b in hits) or top > 0.05
-    return {"hit": True, "top": float(top), "obstacle": bool(obstacle), "missing_terrain_hit": False}
+    # Overlapping ground and obstacle boxes share XY. Pick the box whose vertical span contains z.
+    chosen = None
+    if z is not None:
+        containing = []
+        for b in hits:
+            bottom = b["pos"][2] - b["size"][2]
+            if bottom - 0.04 <= float(z) <= b["top"] + 0.04:
+                containing.append(b)
+        if containing:
+            chosen = max(containing, key=lambda b: b["top"] if b["obstacle"] and float(z) > 0.05 else -b["top"])
+    if chosen is None:
+        chosen = min(hits, key=lambda b: abs(b["top"] - (0.0 if z is None else float(z))))
+    return {
+        "hit": True,
+        "top": float(chosen["top"]),
+        "obstacle": bool(chosen["obstacle"] and (z is None or float(z) > 0.05)),
+        "missing_terrain_hit": False,
+    }
 
 
 def first_run(mask: np.ndarray, run: int) -> int | None:
@@ -457,10 +472,10 @@ def series_for_env(arm: dict, env: int, boxes: list[dict]) -> dict:
                 found = float(a["cp_found"][t, env, li]) > 0.5
                 pos_w = np.asarray(a["cp_pos"][t, env, li], dtype=np.float64)
                 pos = pos_w - origin
-                terr = terrain_under(pos[:2], boxes) if found else {"hit": False, "top": None, "obstacle": False}
+                terr = terrain_under(pos[:2], boxes, float(pos[2])) if found else {"hit": False, "top": None, "obstacle": False}
                 ankle = meas[frame, li] - origin
-                ankle_terr = terrain_under(ankle[:2], boxes)
-                hit_obst = bool(found and terr.get("obstacle") and terr.get("top") is not None and pos[2] >= terr["top"] - 0.08)
+                ankle_terr = terrain_under(ankle[:2], boxes, float(ankle[2]))
+                hit_obst = bool(found and terr.get("obstacle") and pos[2] > 0.05)
                 if hit_obst and obst[side] is None:
                     obst[side] = frame
                 if t == 0 or hit_obst or frame == first_dev:
@@ -727,6 +742,9 @@ def causal_events(series: dict, arm_arrays: dict, env: int) -> dict:
     if frames:
         mism[:] = np.any((series["ref_flag"] > 0.5) != (series["meas_flag"] > 0.5), axis=1)
         mism &= np.isfinite(series["ref_flag"]).all(axis=1)
+        # Init measured flags are all zero in this capture, so frame 0 is not a measured contact.
+        if not np.any(series["meas_flag"][0] > 0.5):
+            mism[0] = False
     events["first_contact_mismatch"] = first_true(mism)
     # received target noise / joint tracking, pre-action step t affects post frame t+1
     if not series["recv"]["missing"] and n_post:
@@ -1038,7 +1056,8 @@ def analyze(b_dir: Path, out: Path) -> dict:
             }
             label = pair_label(win["base"], win["noise0"])
             for arm, s in (("base", sb), ("noise0", sn)):
-                init_meas_available = bool(np.isfinite(s["meas_flag"][0]).all()) if s["frames"] else False
+                # Batch-begin contact flags are identically zero, so the init frame has no measured contact.
+                init_meas_available = bool(s["frames"] and np.isfinite(s["meas_flag"][0]).all() and np.any(s["meas_flag"][0] > 0.5))
                 prf = contact_prf(
                     s["ref_flag"][:common_frames],
                     s["meas_flag"][:common_frames],
@@ -1072,16 +1091,16 @@ def analyze(b_dir: Path, out: Path) -> dict:
                         "common_max_left_3d": w["max_left_3d"],
                         "common_max_right_3d": w["max_right_3d"],
                         "common_max_pelvis_3d": w["max_pelvis_3d"],
-                        "ref_right_contact_off": s["lift_right"]["ref_contact_off_frame"],
-                        "meas_right_contact_off": s["lift_right"]["meas_contact_off_frame"],
-                        "ref_right_rise_5cm": s["lift_right"]["ref_rise_5cm_frame"],
-                        "meas_right_rise_5cm": s["lift_right"]["meas_rise_5cm_frame"],
+                        "ref_right_contact_off": "NONE" if s["lift_right"]["ref_contact_off_frame"] is None else s["lift_right"]["ref_contact_off_frame"],
+                        "meas_right_contact_off": "NONE" if s["lift_right"]["meas_contact_off_frame"] is None else s["lift_right"]["meas_contact_off_frame"],
+                        "ref_right_rise_5cm": "NONE" if s["lift_right"]["ref_rise_5cm_frame"] is None else s["lift_right"]["ref_rise_5cm_frame"],
+                        "meas_right_rise_5cm": "NONE" if s["lift_right"]["meas_rise_5cm_frame"] is None else s["lift_right"]["meas_rise_5cm_frame"],
                         "ref_right_peak_z": s["lift_right"]["ref_peak_z"],
                         "meas_right_peak_z": s["lift_right"]["meas_peak_z"],
-                        "ref_left_rise_5cm": s["lift_left"]["ref_rise_5cm_frame"],
-                        "meas_left_rise_5cm": s["lift_left"]["meas_rise_5cm_frame"],
-                        "obstacle_contact_left": s["obstacle_contact_frame"]["left"],
-                        "obstacle_contact_right": s["obstacle_contact_frame"]["right"],
+                        "ref_left_rise_5cm": "NONE" if s["lift_left"]["ref_rise_5cm_frame"] is None else s["lift_left"]["ref_rise_5cm_frame"],
+                        "meas_left_rise_5cm": "NONE" if s["lift_left"]["meas_rise_5cm_frame"] is None else s["lift_left"]["meas_rise_5cm_frame"],
+                        "obstacle_contact_left": "NONE" if s["obstacle_contact_frame"]["left"] is None else s["obstacle_contact_frame"]["left"],
+                        "obstacle_contact_right": "NONE" if s["obstacle_contact_frame"]["right"] is None else s["obstacle_contact_frame"]["right"],
                         "joint_rmse": None if s["joint"]["missing"] else s["joint"]["rmse"],
                         "recv_noise_abs_mean": None if s["recv"]["missing"] else s["recv"]["noise_abs_mean"],
                         "height_scan_missing": int(s["scan"]["missing"]),
@@ -1251,25 +1270,28 @@ def analyze(b_dir: Path, out: Path) -> dict:
     return summary
 
 
+def _median_event(rows: list[dict], arm: str, name: str):
+    vals = []
+    for item in rows:
+        fr = (item.get(arm) or {}).get(name)
+        if fr is not None:
+            vals.append(int(fr))
+    if not vals:
+        return None
+    return float(np.median(vals))
+
+
 def write_report(out: Path, summary: dict, causal: dict, arms: dict) -> None:
     lines = [
         "# Phase 1 诊断：六条动作配对轨迹",
         "",
         "角色 C。只读 B 的 capture。未训练，未占 GPU，未改原始评分、状态或 Git。",
-        "配对按 `init_motion_id` 与同动作内回合序号对齐。不把 seed 42 当作配对成功的证据。原始评分和随机流检验由 B 负责。",
+        "对齐键是 `init_motion_id` 加同动作内回合序号。seed 42 不作为配对成功的证据。原始评分和随机流检验以 B 为准。",
         "",
-        "## 时间对齐",
+        "## 结论",
         "",
-        "帧 0 是动作前初始状态。其后第 t 个控制步的状态取步进后、reset 前的采集。动作前观测属于该控制步，写在对应的步进后帧上，并单独标记 `pre_obs_available`。",
-        "共同有效段是双方都还在本回合 active 队列中的步进，并包含终止当步。reset 之后继续空转的帧不进入比较。",
-        "",
-        "## 偏离规则",
-        "",
-        "任一脚或骨盆 3D 误差大于 0.10 m 且连续 3 帧，取该段首帧。初始帧若已超过 0.10 m，单独记为初始偏差。",
-        "",
-        "## 逐动作",
-        "",
-        "配对比较只用共同有效段上的首次越线和最大误差。共同段内没有观察到连续 3 帧越线时记为删失，提前结束不能判为更优。",
+        "B 核实：第 47 步首次出现重置调度分叉，第 49 步共同活跃帧上的采样开始不同。控制步 47 及以后只描述轨迹，不作严格因果推断。",
+        "帧号：帧 0 是初始状态，控制步 t 的步进后状态记为帧 t+1。因此第 47 步对应帧 48。",
         "",
         "| motion | 改善 | 退化 | 无变化 | 删失 | 判定 |",
         "|---:|---:|---:|---:|---:|---|",
@@ -1278,22 +1300,42 @@ def write_report(out: Path, summary: dict, causal: dict, arms: dict) -> None:
         lines.append(
             f"| {row['motion_id']} | {row['n_improve']} | {row['n_degrade']} | {row['n_unchanged']} | {row['n_censored']} | {row['verdict_noise0_vs_base']} |"
         )
-    lines += ["", "## 第一偏离因果顺序", ""]
+    lines += [
+        "",
+        "配对比较只用共同有效段上的首次连续 3 帧越线和最大脚误差。共同段内没有观察到越线时记为删失，提前结束不判为更优。",
+        "",
+        "## 关键失败的指令响应与事件顺序",
+        "",
+        "下列中位数来自各回合共同段之前的事件帧。若第一偏离落在帧 48 及以后，该顺序只作描述。",
+        "",
+    ]
     for mid in CAUSAL_MOTIONS:
-        lines.append(f"### {mid}")
         rows = causal.get(str(mid)) or []
+        lines.append(f"### {mid}")
         if not rows:
             lines.append("无配对回合。")
+            lines.append("")
             continue
-        for item in rows:
-            base_order = item["base"].get("order_until_first_deviation") or []
-            noise_order = item["noise0"].get("order_until_first_deviation") or []
-            btxt = " → ".join(f"{e['event']}@{e['frame']}" for e in base_order) or "无事件"
-            ntxt = " → ".join(f"{e['event']}@{e['frame']}" for e in noise_order) or "无事件"
-            lines.append(f"- ep{item['episode']} base: {btxt}")
-            lines.append(f"- ep{item['episode']} noise0: {ntxt}")
+        for arm in ARMS:
+            dev = _median_event(rows, arm, "first_deviation_3frame")
+            lift = _median_event(rows, arm, "meas_right_lift_5cm")
+            ref_lift = _median_event(rows, arm, "ref_right_lift_5cm")
+            joint = _median_event(rows, arm, "first_joint_rmse_gt_0p15")
+            contact = _median_event(rows, arm, "first_contact_mismatch")
+            term = _median_event(rows, arm, "termination_frame")
+            late = dev is not None and dev >= 48
+            lines.append(
+                f"- {arm}: 第一偏离中位帧 {dev}，参考右脚抬起中位帧 {ref_lift}，实测右脚抬起中位帧 {lift}，"
+                f"关节 RMSE>0.15 中位帧 {joint}，接触不一致中位帧 {contact}，终止中位帧 {term}。"
+                + (" 第一偏离在第 47 步之后，顺序只描述。" if late else " 第一偏离不晚于第 47 步，顺序限于该步之前。")
+            )
         lines.append("")
     lines += [
+        "## 口径",
+        "",
+        "动作前观测与步进后、reset 前状态分开记录。共同有效段截止到任一侧离开本回合。初始帧若已超过 10 cm，单独记为初始偏差。",
+        "接触指标排除无实测初态的第 0 帧。参考有正例但预测全空时，精确率未定义，F1 为 0。参考无正例时保留假阳性，不计算精确率、召回率和 F1。",
+        "",
         "## 缺失",
         "",
         f"base 缺字段：{arms['base']['missing'] or '无'}",
@@ -1301,8 +1343,7 @@ def write_report(out: Path, summary: dict, causal: dict, arms: dict) -> None:
         "",
         "## 复现",
         "",
-        "见 `commands.sh`。逐帧表为 `frames.csv.gz`，逐回合表为 `episodes.csv`，逐动作为 `motions.csv`。",
-        "接触精确率、召回率、F1 见 `contact_metrics.json`。无实测初态的第 0 帧不计入。参考有正例但预测全空时精确率未定义、F1 为 0。参考无正例时保留假阳性，不计算这三项。",
+        "见 `commands.sh`。逐帧表 `frames.csv.gz`，逐回合表 `episodes.csv`，逐动作表 `motions.csv`，接触指标 `contact_metrics.json`，事件顺序 `causal_order.json`。",
         "",
     ]
     (out / "report.md").write_text("\n".join(lines) + "\n")

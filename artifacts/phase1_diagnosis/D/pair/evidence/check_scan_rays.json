@@ -1,0 +1,126 @@
+{
+ "base": {
+  "frames_checked": 828,
+  "cells_per_frame": 63,
+  "max_abs_m": 4.227129366540794e-07,
+  "p50_frame_max_m": 2.3267261362036606e-07,
+  "p95_frame_max_m": 4.0827781324637066e-07,
+  "frac_frames_max_below_1mm": 1.0,
+  "frac_frames_max_below_1cm": 1.0,
+  "per_clip_frame_max_p50_max": {
+   "67": [
+    0.0,
+    4.227129366540794e-07
+   ],
+   "208": [
+    2.4655620478597484e-07,
+    3.8146972691777137e-07
+   ],
+   "418": [
+    6.2995377803076735e-09,
+    1.0376216685870077e-07
+   ],
+   "636": [
+    0.0,
+    1.5497207606074426e-07
+   ],
+   "829": [
+    2.3267261362036606e-07,
+    2.3267261362036606e-07
+   ],
+   "831": [
+    2.5796690295010194e-07,
+    3.1757154772549256e-07
+   ]
+  },
+  "origin0_constant_within_episode_max": 0.0,
+  "examples_gt_2cm": [],
+  "terrain_geoms": {
+   "126": 3,
+   "306": 2,
+   "548": 2,
+   "841": 3,
+   "1043": 2,
+   "1045": 2
+  },
+  "recorded_block_range_m_p50_max": [
+   0.0,
+   0.7638206481933594
+  ],
+  "frames_with_structure_gt5cm": 362,
+  "miss_cells_in_block_total": 0,
+  "structured_frames_err_max": 4.227129366540794e-07,
+  "neg_controls_median_of_frame_max_m": {
+   "neg_mirror_x": 0.45813655853271484,
+   "neg_x_major_order": 0.45813655853271484,
+   "neg_true_pose_xy_yaw": 0.4330842895527809
+  },
+  "neg_controls_frac_frames_gt1cm": {
+   "neg_mirror_x": 0.988950276243094,
+   "neg_x_major_order": 0.9806629834254144,
+   "neg_true_pose_xy_yaw": 0.7209944751381215
+  }
+ },
+ "noise0": {
+  "frames_checked": 832,
+  "cells_per_frame": 63,
+  "max_abs_m": 4.227129366540794e-07,
+  "p50_frame_max_m": 2.3267261362036606e-07,
+  "p95_frame_max_m": 4.227129366540794e-07,
+  "frac_frames_max_below_1mm": 1.0,
+  "frac_frames_max_below_1cm": 1.0,
+  "per_clip_frame_max_p50_max": {
+   "67": [
+    0.0,
+    4.227129366540794e-07
+   ],
+   "208": [
+    2.4655620478597484e-07,
+    3.8146972691777137e-07
+   ],
+   "418": [
+    6.2995377803076735e-09,
+    1.0376216685870077e-07
+   ],
+   "636": [
+    0.0,
+    1.5497207606074426e-07
+   ],
+   "829": [
+    2.3267261362036606e-07,
+    3.518819031711473e-07
+   ],
+   "831": [
+    2.5796690295010194e-07,
+    3.1757154772549256e-07
+   ]
+  },
+  "origin0_constant_within_episode_max": 0.0,
+  "examples_gt_2cm": [],
+  "terrain_geoms": {
+   "126": 3,
+   "306": 2,
+   "548": 2,
+   "841": 3,
+   "1043": 2,
+   "1045": 2
+  },
+  "recorded_block_range_m_p50_max": [
+   0.0,
+   0.7638206481933594
+  ],
+  "frames_with_structure_gt5cm": 381,
+  "miss_cells_in_block_total": 0,
+  "structured_frames_err_max": 4.227129366540794e-07,
+  "neg_controls_median_of_frame_max_m": {
+   "neg_mirror_x": 0.45813655853271484,
+   "neg_x_major_order": 0.45813655853271484,
+   "neg_true_pose_xy_yaw": 0.4330842299481361
+  },
+  "neg_controls_frac_frames_gt1cm": {
+   "neg_mirror_x": 0.989501312335958,
+   "neg_x_major_order": 0.9816272965879265,
+   "neg_true_pose_xy_yaw": 0.7086614173228346
+  }
+ }
+}

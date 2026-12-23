@@ -1,0 +1,20 @@
+{
+ "base": {
+  "n_states": 9791,
+  "normalizer_equal_capture": true,
+  "max_abs": 0.0038240175558708067,
+  "mean_abs": 0.00033616164442950056,
+  "p99_abs": 0.0013594984078437544,
+  "corr": 0.9999999533870013
+ },
+ "noise0": {
+  "n_states": 9499,
+  "normalizer_equal_capture": true,
+  "max_abs": 0.003859681854207153,
+  "mean_abs": 0.00033381542147755956,
+  "p99_abs": 0.0013524594817379716,
+  "corr": 0.9999999534929138
+ },
+ "ckpt_iter": 30000,
+ "normalizer_count": 307331072.0
+}
