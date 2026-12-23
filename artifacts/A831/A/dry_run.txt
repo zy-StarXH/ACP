@@ -1,0 +1,56 @@
+{
+  "mode": "dry_run",
+  "ready": true,
+  "plan": {
+    "command": [
+      "/root/gpufree-data/ACP/.conda/acp/bin/python",
+      "-u",
+      "-m",
+      "instinct_mj.scripts.acp.train_on_dataset",
+      "Instinct-ACP-Track-G1-v1",
+      "--num-envs",
+      "2048",
+      "--device",
+      "cuda:0",
+      "--agent.seed",
+      "42",
+      "--agent.max-iterations",
+      "3000",
+      "--agent.wm-only-iters",
+      "500",
+      "--agent.save-interval",
+      "1000",
+      "--agent.log-interval",
+      "10"
+    ],
+    "experiment_dir": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42",
+    "evidence_dir": "/root/gpufree-data/ACP/artifacts/A831/B/run",
+    "passive_dir": "/root/gpufree-data/ACP/artifacts/A831/B/run/passive",
+    "budget": {
+      "gpu_wall_limit_s": 9360.0,
+      "prior_gpu_used_s": 0.0,
+      "eval_reserve_s": 1200.0,
+      "training_wall_cap_s": 8160.0,
+      "hard_remaining_s": 9360.0,
+      "note": "cumulative GPU wall from launch includes init/compile/train; evaluation reserve is protected by monitor SIGINT at training_wall_cap"
+    },
+    "env_overrides": {
+      "HOME": "/root/gpufree-data/ACP/tmp/home",
+      "ACP_DATASET": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+      "A831_TAG": "A831_S1_HeightMap_Seed42",
+      "A831_PASSIVE_DIR": "/root/gpufree-data/ACP/artifacts/A831/B/run/passive",
+      "A831_METADATA_CACHE": "1",
+      "A831_H0_PARAMS_DIR": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params",
+      "PYTHONPATH_prefix": "/root/gpufree-data/ACP/artifacts/A831/B/hook",
+      "PYTHONUNBUFFERED": "1",
+      "CUDA_VISIBLE_DEVICES": "<unset>",
+      "cleared_env_prefixes": [
+        "P1TRAIN_",
+        "P1BENCH_",
+        "P1CAPTURE"
+      ],
+      "A831_FORCE_HOOK": "<unset>"
+    },
+    "requires": "--execute --authorized-by-a"
+  }
+}

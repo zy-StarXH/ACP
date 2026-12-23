@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "h0_params_dir": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params",
+  "h0_env_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5",
+  "h0_agent_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+  "allowed_agent_diffs": [
+    {
+      "path": "/max_iterations",
+      "runtime": 3000,
+      "h0": 30000,
+      "reason": "authorized max_iterations 3000"
+    },
+    {
+      "path": "/run_name",
+      "runtime": "supermimic_GPU",
+      "h0": "supermimic",
+      "reason": "runtime name field allowed (V9)"
+    }
+  ],
+  "unexpected_agent_diffs": [],
+  "env_diff_count": 0,
+  "agent_required_checked": 39,
+  "env_dimensions": {
+    "num_envs": 2048,
+    "max_iterations": 3000,
+    "wm_only_iters": 500
+  }
+}

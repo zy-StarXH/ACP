@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "counters_on": true,
+  "counters_off": false,
+  "compared_keys": [
+    "frames_hash",
+    "frames_first_last",
+    "hist_hash",
+    "hist_last",
+    "weights_hash",
+    "selection_hash",
+    "next_rand_hash",
+    "rng_state_after_starts",
+    "rng_state_after_drive",
+    "rng_state_after_sample",
+    "patched"
+  ],
+  "differences": {},
+  "hashes": {
+    "frames_hash": "07b25a2da5e44ab0fab8fe4f4201acf86461b68e737d7218277315dfad20ebac",
+    "hist_hash": "85d534930e27ee90a46bae32a09ecb17ef8485f3f3c7dba1dbc989b1ac2fa258",
+    "weights_hash": "9948f1d467a1c838b8508442694fdc7654dc11321ebd57f40594df0e5d2dfb6b",
+    "selection_hash": "7b62d7b46a2d8ac5a838bec66d6a79834472c98a49b0ce0faa9eead46e151f4b",
+    "next_rand_hash": "fbdbe60f40c9c492890b4ad7d70d0055860ba0bf8a990a07b8da7c506de5bf48",
+    "rng_state_after_starts": "f686ec06768f228674d56bb84230b4efdea428fb3250e54542bcd206d1311051",
+    "rng_state_after_drive": "f686ec06768f228674d56bb84230b4efdea428fb3250e54542bcd206d1311051",
+    "rng_state_after_sample": "cf112cfc817f9785b2cfd657677bfa6727baef1762c20ebef3e4e39f153cc1f1"
+  }
+}

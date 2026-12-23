@@ -1,0 +1,244 @@
+{
+  "ok": true,
+  "ts": 1798032553.7879436,
+  "checks": {
+    "hook_selftest": {
+      "exitcode": 0,
+      "wall_s": 72.43284058570862,
+      "ok": true,
+      "stderr_tail": "kages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\nWarp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n/root/gpufree-data/ACP/.conda/acp/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\n",
+      "out": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/selftest/selftest.json"
+    },
+    "rng_parity_counters_on_off": {
+      "ok": true,
+      "differences": 0,
+      "hashes": {
+        "frames_hash": "07b25a2da5e44ab0fab8fe4f4201acf86461b68e737d7218277315dfad20ebac",
+        "hist_hash": "85d534930e27ee90a46bae32a09ecb17ef8485f3f3c7dba1dbc989b1ac2fa258",
+        "weights_hash": "9948f1d467a1c838b8508442694fdc7654dc11321ebd57f40594df0e5d2dfb6b",
+        "selection_hash": "7b62d7b46a2d8ac5a838bec66d6a79834472c98a49b0ce0faa9eead46e151f4b",
+        "next_rand_hash": "fbdbe60f40c9c492890b4ad7d70d0055860ba0bf8a990a07b8da7c506de5bf48",
+        "rng_state_after_starts": "f686ec06768f228674d56bb84230b4efdea428fb3250e54542bcd206d1311051",
+        "rng_state_after_drive": "f686ec06768f228674d56bb84230b4efdea428fb3250e54542bcd206d1311051",
+        "rng_state_after_sample": "cf112cfc817f9785b2cfd657677bfa6727baef1762c20ebef3e4e39f153cc1f1"
+      }
+    },
+    "fault_injection": {
+      "ok": true,
+      "results": {
+        "other_clip_sample": {
+          "exitcode": 91,
+          "nonzero": true,
+          "alert_code": "other_clip_sampled",
+          "alert_matches": true,
+          "triggered": true,
+          "wall_s": 5.838439702987671
+        },
+        "writeback_bad": {
+          "exitcode": 91,
+          "nonzero": true,
+          "alert_code": "writeback_bin_p_outside",
+          "alert_matches": true,
+          "triggered": true,
+          "wall_s": 12.375312089920044
+        },
+        "nonfinite_collect": {
+          "exitcode": 91,
+          "nonzero": true,
+          "alert_code": "nonfinite_collect",
+          "alert_matches": true,
+          "triggered": true,
+          "wall_s": 1.772571325302124
+        },
+        "other_clip_collect": {
+          "exitcode": 91,
+          "nonzero": true,
+          "alert_code": "other_clip_collect",
+          "alert_matches": true,
+          "triggered": true,
+          "wall_s": 1.721904993057251
+        },
+        "wm_bad_clip": {
+          "exitcode": 91,
+          "nonzero": true,
+          "alert_code": "other_clip_wm_window",
+          "alert_matches": true,
+          "triggered": true,
+          "wall_s": 1.722060203552246
+        },
+        "legal_origins_bad": {
+          "exitcode": 91,
+          "nonzero": true,
+          "alert_code": "other_clip_origins",
+          "alert_matches": true,
+          "triggered": true,
+          "wall_s": 5.742714881896973
+        },
+        "missing_target": {
+          "exitcode": 1,
+          "nonzero": true,
+          "alert_code": null,
+          "alert_matches": true,
+          "triggered": true,
+          "wall_s": 2.036698341369629
+        },
+        "sitecustomize_install_failure": {
+          "exitcode": 101,
+          "nonzero": true,
+          "user_code_not_executed": true,
+          "stderr_tail": ""
+        }
+      }
+    },
+    "monitor_selftest": {
+      "ok": true,
+      "exitcode": 0,
+      "checks": {
+        "warmup_policy_nan_allowed": true,
+        "nonfinite_wm_detected": true,
+        "nonfinite_policy_after_501_detected": true,
+        "pause_state_detected": true,
+        "budget_safe_stop_sigint": true,
+        "budget_hard_kill_fallback": true,
+        "monitor_json_serializable": true
+      },
+      "wall_s": 0.04629397392272949
+    },
+    "launcher_dry_run_refusals": {
+      "ok": true,
+      "dry_run": {
+        "exitcode": 0,
+        "ready": true,
+        "errors": [],
+        "command": [
+          "/root/gpufree-data/ACP/.conda/acp/bin/python",
+          "-u",
+          "-m",
+          "instinct_mj.scripts.acp.train_on_dataset",
+          "Instinct-ACP-Track-G1-v1",
+          "--num-envs",
+          "2048",
+          "--device",
+          "cuda:0",
+          "--agent.seed",
+          "42",
+          "--agent.max-iterations",
+          "3000",
+          "--agent.wm-only-iters",
+          "500",
+          "--agent.save-interval",
+          "1000",
+          "--agent.log-interval",
+          "10"
+        ],
+        "budget": {
+          "gpu_wall_limit_s": 9360.0,
+          "prior_gpu_used_s": 0.0,
+          "eval_reserve_s": 1200.0,
+          "training_wall_cap_s": 8160.0,
+          "hard_remaining_s": 9360.0,
+          "note": "cumulative GPU wall from launch includes init/compile/train; evaluation reserve is protected by monitor SIGINT at training_wall_cap"
+        },
+        "experiment_dir_not_created": true
+      },
+      "execute_without_authorization_refused": {
+        "exitcode": 3,
+        "errors": [
+          "CPU preflight evidence missing or not ok; refusing GPU launch",
+          "--execute requires --authorized-by-a (wait for A launch signal)"
+        ],
+        "experiment_dir_not_created": true
+      },
+      "lock_conflict_refused": {
+        "exitcode": 2,
+        "stdout": "[2026-12-23T21:31:48+08:00] REFUSE duplicate launch: lock /root/gpufree-data/ACP/artifacts/A831/B/evidence/launcher/run/held.lock held by another process\n"
+      }
+    },
+    "no_upstream_h0_changes": {
+      "ok": true,
+      "h0_env_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5",
+      "h0_agent_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+      "instinct_mj_clean": true,
+      "mjlab_clean": true
+    }
+  },
+  "provenance": {
+    "prefix": "/root/gpufree-data/ACP/.conda/acp",
+    "prefix_ok": true,
+    "python": "/root/gpufree-data/ACP/.conda/acp/bin/python",
+    "torch": "2.15.0+cu132",
+    "cuda_visible_devices": "",
+    "cuda_available": false,
+    "instinct_mj_head": "bfe11a7e8c6200d67b936192b1fa52320a105326",
+    "instinct_mj_clean": true,
+    "mjlab_head": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
+    "mjlab_clean": true,
+    "disk_free_gib": 32.325531005859375,
+    "h0_env_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5",
+    "h0_agent_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+    "h0_weights_sha256": {
+      "model_3000.pt": "54afdca4fb402833df55ad7aa7156e85b9871f72266c397d05b7c75ab780318f",
+      "model_30000.pt": "170a6a494614cbd22217336d5e08d75413f06ac5117bda9d9e0dc9a0fac1aec0"
+    },
+    "metadata_raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+    "hook_files": {
+      "hook/a831_lock.py": "dc79d17a560f98993b0bb27dfe2db05706e84390812ea0831822ed236fab0269",
+      "hook/sitecustomize.py": "69820dfe70830b33dc023485a7e8586c7632a0141b46e0cb25c0e6e8a4182a02",
+      "cpu_preflight.py": "4cec50ba29a472cf6f99b4cf77d75124ce20d6df3c5a0bee2cebbe0b5639f32a",
+      "tests/hook_selftest.py": "4a11fb84174683680aea6d409fbaf18684d1a16833f1402148ef31a4c76aeab6",
+      "tests/parity_worker.py": "65be5917a36a49a976644bce5c4833661e2ace21f6e20e5075b83317fc443db5",
+      "tests/failure_worker.py": "33f4058676af72eed4cd48ef419a878570add1fdea3bee7af91aff93d3b08a36",
+      "tests/user_code_probe.py": "2f03cb2d4f3f719d16117c2f17abfc49c3e2839afa7393a712ebd2849c690294",
+      "a831_launch.py": "4d8ca694157f3d19bd5411c71279d59e5e1cf370239a3dc325d3c28bf1565a9e",
+      "monitor_a831.py": "75e4b2f4cc6d6e40d9d7f1541f6335157985d0634d49ad264b51fdf070711c5d",
+      "tests/monitor_selftest.py": "366daa31ee004f68b011e028a69cedb4b5250d271b9db2fc40172e8f9ae7852b"
+    }
+  },
+  "dataset_mapping": {
+    "motion_files": 863,
+    "terrains": 815,
+    "total_frames": 400135,
+    "clip_831": {
+      "index": 831,
+      "motion_file": "motions/jumping/onto_platform/box_jump_on_180_001__A361.npz",
+      "name": "box_jump_on_180_001__A361",
+      "terrain_id": 1045,
+      "terrain_index": 783,
+      "terrain_file": "terrains/jumping/onto_platform/terrain_1045.stl",
+      "runtime_frames": 217,
+      "original_frames": 218,
+      "original_fps": 50.0
+    },
+    "runtime_lengths_sum": 399322,
+    "reference_table_kept": true
+  },
+  "config_diff": {
+    "env_diff_count": 0,
+    "agent_diff_count": 0,
+    "agent_allowed_diffs": [
+      {
+        "path": "/max_iterations",
+        "a831": 3000,
+        "h0": 30000,
+        "reason": "authorized total iterations 3000 (H0 was 30000)"
+      },
+      {
+        "path": "/run_name",
+        "a831": "supermimic_GPU",
+        "h0": "supermimic",
+        "reason": "runtime run_name only (depends on CUDA_VISIBLE_DEVICES presence; permitted by V9)"
+      }
+    ],
+    "config_equivalence_ok": true
+  },
+  "partition_probabilities_written": true,
+  "summary": {
+    "sampling_lock": "pass",
+    "rng_parity": "pass",
+    "fault_injection": "pass",
+    "monitor_selftest": "pass",
+    "launcher": "pass",
+    "config_diff": "pass",
+    "gpu_used": false
+  }
+}

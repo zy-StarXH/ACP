@@ -1,0 +1,233 @@
+{
+  "ok": true,
+  "ts": 1798032569.9251683,
+  "pid": 108165,
+  "checks": {
+    "hook_installed": true,
+    "patched_classes": {
+      "reset_bins": true,
+      "amass_motion": true,
+      "terrain_motion": true,
+      "buffer": true,
+      "runner": true
+    },
+    "metadata_cache": {
+      "lossless_verified": true,
+      "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+      "canonical_sha256": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+      "parse_hashes_equal": true,
+      "hits": 2,
+      "misses": 1,
+      "returns_equal": true,
+      "deepcopy_isolated": true,
+      "motion_files": 863,
+      "terrains": 815
+    },
+    "terrain_refresh_lock": {
+      "files": 863,
+      "weights_len": 863,
+      "weight_831": 1.0,
+      "others_sum": 0.0,
+      "nonzero_clips": 1,
+      "clip_831_file": "box_jump_on_180_001__A361.npz",
+      "clip_831_terrain_id": 1045,
+      "terrains_in_metadata": 815,
+      "motion_files_in_metadata": 863
+    },
+    "enable_trajectories_crop_refused": true,
+    "amass_sampling_lock": {
+      "sampled_all_831": true,
+      "clip_indices": [
+        831
+      ],
+      "rng_next_equal_direct": true,
+      "assignment_matches_direct": true,
+      "rng_state_hash": "9ae88692dc594a3dae4b57c8a615fbffb152ddf59fc22a70b0d86f6d2c5f68e2"
+    },
+    "return_bins_lock": {
+      "initial_p_active": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "initial_p_outside_sum": 0.0,
+      "oracle_compare": {
+        "max_abs_diff_active": 0.0,
+        "max_outside_mass": 0.0,
+        "last": [
+          0.52965,
+          0.16723,
+          0.14422,
+          0.15889
+        ]
+      },
+      "writeback": {
+        "weight_831": 1.0,
+        "others_sum": 0.0,
+        "nonzero": 1
+      },
+      "bootstrap_mean_all": 37.98354721069336,
+      "bootstrap_mean_active_831": 5.1965203285217285,
+      "bootstrap_uses_active_mean": true,
+      "resume": {
+        "p_diff_after_resume": 0.0,
+        "outside_mass_after_resume": 0.0,
+        "effort_unchanged": true,
+        "count_unchanged": true,
+        "weight_831_after_resume": 1.0,
+        "others_sum_after_resume": 0.0
+      },
+      "bins_layout": {
+        "num_bins": 7973,
+        "num_clips": 863,
+        "active_indices": [
+          7819,
+          7820,
+          7821,
+          7822
+        ],
+        "active_first": [
+          0,
+          50,
+          100,
+          150
+        ],
+        "active_size": [
+          50,
+          50,
+          50,
+          66
+        ],
+        "initial_p_active": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "initial_p_outside_sum": 0.0,
+        "explore": 0.5,
+        "keep": 0.1,
+        "steepness": 25.0,
+        "horizon": 20,
+        "memory": 256,
+        "gamma": 0.99
+      }
+    },
+    "start_distribution": {
+      "samples": 204800,
+      "shares": {
+        "0-19": 0.09962,
+        "20-39": 0.10021,
+        "40-49": 0.05057,
+        "50+": 0.7496,
+        "frame0": 0.00475
+      },
+      "frame_range": [
+        0,
+        215
+      ],
+      "all_831": true,
+      "stats_starts_total": 204800,
+      "stats_bin_counts": [
+        51281,
+        51332,
+        50929,
+        51258
+      ],
+      "expected_shares": {
+        "0-19": 0.1,
+        "20-39": 0.1,
+        "40-49": 0.05,
+        "50+": 0.75,
+        "frame0": 0.005
+      }
+    },
+    "collect_stats_core": {
+      "transitions_added": 8,
+      "transitions_frame_expected": {
+        "0": 1,
+        "1": 1,
+        "30": 1,
+        "31": 1,
+        "44": 1,
+        "45": 2,
+        "46": 1
+      },
+      "reached_state45_by_start_nonzero": {
+        "44": 1,
+        "45": 1
+      },
+      "reached_step45_by_start_nonzero": {
+        "44": 1
+      },
+      "transitions_expected_values": {
+        "0": 1,
+        "1": 1,
+        "30": 1,
+        "31": 1,
+        "44": 1,
+        "45": 2,
+        "46": 1
+      },
+      "state45_expected": {
+        "44": 1,
+        "45": 1
+      },
+      "step45_expected": {
+        "44": 1
+      }
+    },
+    "wm_window_stats_core": {
+      "windows_recorded": 4,
+      "windows_by_frame_nonzero": {
+        "10": 1,
+        "20": 1,
+        "100": 1,
+        "150": 1
+      },
+      "window_clip831_delta": 4,
+      "window_steps_total": 32,
+      "expected_start_frames": [
+        10,
+        20,
+        100,
+        150
+      ]
+    },
+    "imagination_patch_present": true,
+    "legal_static_allowance": {
+      "non831_allowed_only_inside_measure": true,
+      "normal_831_path_ok": true,
+      "legal_start_patch_present": true
+    },
+    "runtime_config_verifier": {
+      "ok": true,
+      "h0_params_dir": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params",
+      "h0_env_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5",
+      "h0_agent_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+      "allowed_agent_diffs": [
+        {
+          "path": "/max_iterations",
+          "runtime": 3000,
+          "h0": 30000,
+          "reason": "authorized max_iterations 3000"
+        },
+        {
+          "path": "/run_name",
+          "runtime": "supermimic_GPU",
+          "h0": "supermimic",
+          "reason": "runtime name field allowed (V9)"
+        }
+      ],
+      "unexpected_agent_diffs": [],
+      "env_diff_count": 0,
+      "agent_required_checked": 39,
+      "env_dimensions": {
+        "num_envs": 2048,
+        "max_iterations": 3000,
+        "wm_only_iters": 500
+      }
+    }
+  }
+}
