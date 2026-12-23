@@ -1,0 +1,596 @@
+[
+  {
+    "motion_id": 831,
+    "clip": "box_jump_on_180_001__A361",
+    "frames": 218,
+    "duration_s": 4.34,
+    "framerate": 50.0,
+    "contact_framerate": 50.0,
+    "terrain_id": 1045,
+    "n_geoms": 2,
+    "in_fixed_set": false,
+    "has_30000_traj": false,
+    "ref_ncon_nonzero_frames": 0,
+    "penetrate_frames": 0,
+    "min_terrain_dist_min_m": null,
+    "min_terrain_dist_median_m": null,
+    "foot_align": [
+      {
+        "link": "left_ankle_roll_link",
+        "contact_frames": 198,
+        "sampled": 50,
+        "contact_z_minus_terrain_median_m": -1.0253999427334293e-08,
+        "contact_z_minus_terrain_maxabs_m": 1.0253999427334293e-08,
+        "ankle_xy_to_contact_median_m": 0.049427928457073986
+      },
+      {
+        "link": "right_ankle_roll_link",
+        "contact_frames": 197,
+        "sampled": 50,
+        "contact_z_minus_terrain_median_m": -1.0253999427334293e-08,
+        "contact_z_minus_terrain_maxabs_m": 1.0253999427334293e-08,
+        "ankle_xy_to_contact_median_m": 0.05339552947136399
+      }
+    ],
+    "scans": [
+      {
+        "frame": 0,
+        "pelvis": [
+          -0.003848465889716669,
+          0.026972966164750974,
+          0.7852861989521686
+        ],
+        "yaw_rad": -1.533188963166771,
+        "miss_count": 19,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.4330842299481361,
+        "encoded_median": 0.28528619895216856,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.0,
+        "box_top_under_pelvis": 0.0,
+        "hit_minus_box_top_m": 0.0,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 109,
+        "pelvis": [
+          -0.012943253275351015,
+          -0.4576777649313899,
+          1.2193361122428106
+        ],
+        "yaw_rad": -1.6334769740613901,
+        "miss_count": 22,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.4330842299481361,
+        "encoded_median": 0.28625188229467446,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.4330842299481361,
+        "box_top_under_pelvis": 0.4330842299481368,
+        "hit_minus_box_top_m": -6.661338147750939e-16,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 217,
+        "pelvis": [
+          -0.027584873960295297,
+          -0.46599306584407313,
+          1.2190050392135785
+        ],
+        "yaw_rad": -1.5493551813027722,
+        "miss_count": 22,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.4330842299481361,
+        "encoded_median": 0.2859208092654424,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.4330842299481361,
+        "box_top_under_pelvis": 0.4330842299481368,
+        "hit_minus_box_top_m": -6.661338147750939e-16,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      }
+    ]
+  },
+  {
+    "motion_id": 208,
+    "clip": "CTI_Obstacle_Crossing_00002",
+    "frames": 569,
+    "duration_s": 11.36,
+    "framerate": 50.0,
+    "contact_framerate": 50.0,
+    "terrain_id": 306,
+    "n_geoms": 2,
+    "in_fixed_set": false,
+    "has_30000_traj": false,
+    "ref_ncon_nonzero_frames": 538,
+    "penetrate_frames": 535,
+    "min_terrain_dist_min_m": -0.0217548419022077,
+    "min_terrain_dist_median_m": -0.0012596393961365453,
+    "foot_align": [
+      {
+        "link": "left_ankle_roll_link",
+        "contact_frames": 419,
+        "sampled": 42,
+        "contact_z_minus_terrain_median_m": -1.1446843473095214e-11,
+        "contact_z_minus_terrain_maxabs_m": 1.1446843473095214e-11,
+        "ankle_xy_to_contact_median_m": 0.12554031376544633
+      },
+      {
+        "link": "right_ankle_roll_link",
+        "contact_frames": 427,
+        "sampled": 43,
+        "contact_z_minus_terrain_median_m": -1.1446843473095214e-11,
+        "contact_z_minus_terrain_maxabs_m": 1.1446843473095214e-11,
+        "ankle_xy_to_contact_median_m": 0.12176347864531849
+      }
+    ],
+    "scans": [
+      {
+        "frame": 0,
+        "pelvis": [
+          -3.9169647693634033,
+          -0.02605901099741459,
+          0.7898554801940918
+        ],
+        "yaw_rad": 0.08343870660187487,
+        "miss_count": 0,
+        "hit_z_min": -0.002456911595267286,
+        "hit_z_max": -0.002456911595267286,
+        "encoded_median": 0.2923123917893591,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": -0.002456911595267286,
+        "box_top_under_pelvis": -0.002456911595267147,
+        "hit_minus_box_top_m": -1.3877787807814457e-16,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 284,
+        "pelvis": [
+          -0.14651253819465637,
+          0.04172668606042862,
+          0.835091233253479
+        ],
+        "yaw_rad": 0.0014981239591109463,
+        "miss_count": 0,
+        "hit_z_min": -0.002456911595267286,
+        "hit_z_max": 0.34999999999999964,
+        "encoded_median": 0.3375481448487463,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": -0.002456911595267286,
+        "box_top_under_pelvis": -0.002456911595267147,
+        "hit_minus_box_top_m": -1.3877787807814457e-16,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 568,
+        "pelvis": [
+          4.226332664489746,
+          -0.020103847607970238,
+          0.7857013940811157
+        ],
+        "yaw_rad": -0.0524058694664825,
+        "miss_count": 0,
+        "hit_z_min": -0.002456911595267286,
+        "hit_z_max": -0.002456911595267286,
+        "encoded_median": 0.288158305676383,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": -0.002456911595267286,
+        "box_top_under_pelvis": -0.002456911595267147,
+        "hit_minus_box_top_m": -1.3877787807814457e-16,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      }
+    ]
+  },
+  {
+    "motion_id": 67,
+    "clip": "left_90_walk0.6s_step0.7s",
+    "frames": 790,
+    "duration_s": 15.78,
+    "framerate": 50.0,
+    "contact_framerate": 50.0,
+    "terrain_id": 126,
+    "n_geoms": 3,
+    "in_fixed_set": false,
+    "has_30000_traj": false,
+    "ref_ncon_nonzero_frames": 757,
+    "penetrate_frames": 749,
+    "min_terrain_dist_min_m": -0.023382022308390406,
+    "min_terrain_dist_median_m": -0.000769198529954376,
+    "foot_align": [
+      {
+        "link": "left_ankle_roll_link",
+        "contact_frames": 528,
+        "sampled": 41,
+        "contact_z_minus_terrain_median_m": -2.220446049250313e-16,
+        "contact_z_minus_terrain_maxabs_m": 5.4804227822558005e-09,
+        "ankle_xy_to_contact_median_m": 0.06353273634249956
+      },
+      {
+        "link": "right_ankle_roll_link",
+        "contact_frames": 495,
+        "sampled": 42,
+        "contact_z_minus_terrain_median_m": -2.220446049250313e-16,
+        "contact_z_minus_terrain_maxabs_m": 5.4804227822558005e-09,
+        "ankle_xy_to_contact_median_m": 0.05953036743618447
+      }
+    ],
+    "scans": [
+      {
+        "frame": 0,
+        "pelvis": [
+          -0.030721966177225113,
+          -0.004127476830035448,
+          0.7881253957748413
+        ],
+        "yaw_rad": 5.693773792235034e-05,
+        "miss_count": 0,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.0,
+        "encoded_median": 0.2881253957748413,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.0,
+        "box_top_under_pelvis": 0.0,
+        "hit_minus_box_top_m": 0.0,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 395,
+        "pelvis": [
+          1.5482306480407715,
+          1.1305296421051025,
+          1.524105191230774
+        ],
+        "yaw_rad": 0.9074585538506912,
+        "miss_count": 0,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.7638202254804218,
+        "encoded_median": 0.2602849657503521,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.7638202254804218,
+        "box_top_under_pelvis": 0.7638202254804229,
+        "hit_minus_box_top_m": -1.1102230246251565e-15,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 789,
+        "pelvis": [
+          3.0539605617523193,
+          3.394575357437134,
+          0.7852680683135986
+        ],
+        "yaw_rad": 0.9477411390326803,
+        "miss_count": 0,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.0,
+        "encoded_median": 0.28526806831359863,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.0,
+        "box_top_under_pelvis": 0.0,
+        "hit_minus_box_top_m": 0.0,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      }
+    ]
+  },
+  {
+    "motion_id": 829,
+    "clip": "jump_on_50cm_R_002__A416",
+    "frames": 155,
+    "duration_s": 3.08,
+    "framerate": 50.0,
+    "contact_framerate": 50.0,
+    "terrain_id": 1043,
+    "n_geoms": 2,
+    "in_fixed_set": true,
+    "has_30000_traj": true,
+    "ref_ncon_nonzero_frames": 0,
+    "penetrate_frames": 0,
+    "min_terrain_dist_min_m": null,
+    "min_terrain_dist_median_m": null,
+    "foot_align": [
+      {
+        "link": "left_ankle_roll_link",
+        "contact_frames": 132,
+        "sampled": 44,
+        "contact_z_minus_terrain_median_m": 0.0,
+        "contact_z_minus_terrain_maxabs_m": 5.7459654811964356e-09,
+        "ankle_xy_to_contact_median_m": 0.04942861024077316
+      },
+      {
+        "link": "right_ankle_roll_link",
+        "contact_frames": 128,
+        "sampled": 43,
+        "contact_z_minus_terrain_median_m": -5.7459654811964356e-09,
+        "contact_z_minus_terrain_maxabs_m": 5.7459654811964356e-09,
+        "ankle_xy_to_contact_median_m": 0.05339975279691544
+      }
+    ],
+    "scans": [
+      {
+        "frame": 0,
+        "pelvis": [
+          0.0012727966006028527,
+          0.021418628049900735,
+          0.7845703778277956
+        ],
+        "yaw_rad": -1.6368540441965838,
+        "miss_count": 22,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.4581363258601012,
+        "encoded_median": 0.2845703778277956,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.0,
+        "box_top_under_pelvis": 0.0,
+        "hit_minus_box_top_m": 0.0,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 77,
+        "pelvis": [
+          0.0038346010717727605,
+          -0.26133231991571354,
+          1.001170404262791
+        ],
+        "yaw_rad": -1.6753878349680722,
+        "miss_count": 0,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.4581363258601012,
+        "encoded_median": 0.5011704042627909,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.0,
+        "box_top_under_pelvis": 0.0,
+        "hit_minus_box_top_m": 0.0,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 154,
+        "pelvis": [
+          -0.024789353720899746,
+          -0.6137439181074699,
+          1.2442703125395285
+        ],
+        "yaw_rad": -1.664424906055801,
+        "miss_count": 22,
+        "hit_z_min": 0.0,
+        "hit_z_max": 0.4581363258601012,
+        "encoded_median": 0.28613398667942724,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.4581363258601012,
+        "box_top_under_pelvis": 0.45813632586010117,
+        "hit_minus_box_top_m": 5.551115123125783e-17,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      }
+    ]
+  },
+  {
+    "motion_id": 636,
+    "clip": "gap__d20_g49_001_upright",
+    "frames": 269,
+    "duration_s": 5.36,
+    "framerate": 50.0,
+    "contact_framerate": 50.0,
+    "terrain_id": 841,
+    "n_geoms": 3,
+    "in_fixed_set": false,
+    "has_30000_traj": false,
+    "ref_ncon_nonzero_frames": 265,
+    "penetrate_frames": 262,
+    "min_terrain_dist_min_m": -0.002090826659086045,
+    "min_terrain_dist_median_m": -0.0004623393127051647,
+    "foot_align": [
+      {
+        "link": "left_ankle_roll_link",
+        "contact_frames": 213,
+        "sampled": 43,
+        "contact_z_minus_terrain_median_m": -2.220446049250313e-16,
+        "contact_z_minus_terrain_maxabs_m": 2.220446049250313e-16,
+        "ankle_xy_to_contact_median_m": 0.04943965914774551
+      },
+      {
+        "link": "right_ankle_roll_link",
+        "contact_frames": 214,
+        "sampled": 43,
+        "contact_z_minus_terrain_median_m": -2.220446049250313e-16,
+        "contact_z_minus_terrain_maxabs_m": 2.220446049250313e-16,
+        "ankle_xy_to_contact_median_m": 0.05339663655422533
+      }
+    ],
+    "scans": [
+      {
+        "frame": 0,
+        "pelvis": [
+          -0.9492342510065045,
+          -0.029230493537905373,
+          0.7674572904392201
+        ],
+        "yaw_rad": -0.0050403841845771185,
+        "miss_count": 0,
+        "hit_z_min": -0.5999999999999996,
+        "hit_z_max": 0.0,
+        "encoded_median": 0.26745729043922006,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.0,
+        "box_top_under_pelvis": 0.0,
+        "hit_minus_box_top_m": 0.0,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 134,
+        "pelvis": [
+          0.21392337019509675,
+          -0.027829720699845135,
+          0.6999878672822699
+        ],
+        "yaw_rad": -0.2852744767643979,
+        "miss_count": 0,
+        "hit_z_min": -0.5999999999999996,
+        "hit_z_max": 0.0,
+        "encoded_median": 0.19998786728226992,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": -0.5999999999999996,
+        "box_top_under_pelvis": -0.6,
+        "hit_minus_box_top_m": 3.3306690738754696e-16,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 268,
+        "pelvis": [
+          1.161632995895494,
+          -0.0062187478486089584,
+          0.7373324395164765
+        ],
+        "yaw_rad": -0.06974247375345122,
+        "miss_count": 0,
+        "hit_z_min": -0.5999999999999996,
+        "hit_z_max": 0.0,
+        "encoded_median": 0.23733243951647653,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.0,
+        "box_top_under_pelvis": 0.0,
+        "hit_minus_box_top_m": 0.0,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      }
+    ]
+  },
+  {
+    "motion_id": 418,
+    "clip": "CTI_Obstacle_Crossing_00942",
+    "frames": 578,
+    "duration_s": 11.54,
+    "framerate": 50.0,
+    "contact_framerate": 50.0,
+    "terrain_id": 548,
+    "n_geoms": 2,
+    "in_fixed_set": false,
+    "has_30000_traj": false,
+    "ref_ncon_nonzero_frames": 564,
+    "penetrate_frames": 561,
+    "min_terrain_dist_min_m": -0.024371363273368814,
+    "min_terrain_dist_median_m": -0.0009510825854917981,
+    "foot_align": [
+      {
+        "link": "left_ankle_roll_link",
+        "contact_frames": 465,
+        "sampled": 43,
+        "contact_z_minus_terrain_median_m": -1.3110401653193549e-11,
+        "contact_z_minus_terrain_maxabs_m": 1.3110401653193549e-11,
+        "ankle_xy_to_contact_median_m": 0.08235484661892581
+      },
+      {
+        "link": "right_ankle_roll_link",
+        "contact_frames": 472,
+        "sampled": 43,
+        "contact_z_minus_terrain_median_m": -1.3110401653193549e-11,
+        "contact_z_minus_terrain_maxabs_m": 1.3110401653193549e-11,
+        "ankle_xy_to_contact_median_m": 0.12673579680591665
+      }
+    ],
+    "scans": [
+      {
+        "frame": 0,
+        "pelvis": [
+          -3.0075128078460693,
+          -0.01868259534239769,
+          0.7880607843399048
+        ],
+        "yaw_rad": -0.060256017415090714,
+        "miss_count": 0,
+        "hit_z_min": -0.0015888151115950322,
+        "hit_z_max": -0.0015888151115950322,
+        "encoded_median": 0.2896495994514998,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": -0.0015888151115950322,
+        "box_top_under_pelvis": -0.00158881511159506,
+        "hit_minus_box_top_m": 2.7755575615628914e-17,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 289,
+        "pelvis": [
+          0.33772963285446167,
+          -0.16051197052001953,
+          0.7624626755714417
+        ],
+        "yaw_rad": -0.20396715531503093,
+        "miss_count": 0,
+        "hit_z_min": -0.0015888151115950322,
+        "hit_z_max": 0.2550536239648036,
+        "encoded_median": 0.2640514906830367,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": 0.2550536239648036,
+        "box_top_under_pelvis": 0.2550536239648037,
+        "hit_minus_box_top_m": -1.1102230246251565e-16,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      },
+      {
+        "frame": 577,
+        "pelvis": [
+          2.7989721298217773,
+          -0.37237802147865295,
+          0.7837040424346924
+        ],
+        "yaw_rad": -0.044086260435555684,
+        "miss_count": 0,
+        "hit_z_min": -0.0015888151115950322,
+        "hit_z_max": -0.0015888151115950322,
+        "encoded_median": 0.2852928575462874,
+        "independent_recast_ok": true,
+        "vertical_same_hit_z": true,
+        "hit_z_under_pelvis": -0.0015888151115950322,
+        "box_top_under_pelvis": -0.00158881511159506,
+        "hit_minus_box_top_m": 2.7755575615628914e-17,
+        "units": "metre",
+        "direction": "world -Z, yaw-aligned XY grid",
+        "noise": "none"
+      }
+    ]
+  }
+]

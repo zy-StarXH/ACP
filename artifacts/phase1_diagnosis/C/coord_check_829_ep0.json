@@ -1,0 +1,46 @@
+{
+  "motion_id": 829,
+  "clip": "jump_on_50cm_R_002__A416",
+  "episode": 0,
+  "iteration": 30000,
+  "source_traj": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/results/07_fixed_30000/robust_fixed_seed42.json.capture/traj/0829.npz",
+  "qpos_len": 66,
+  "steps": 65,
+  "outcome": "early_terminated",
+  "success": false,
+  "reasons": [
+    "foot_pos_too_far"
+  ],
+  "original_scores": {
+    "final_xy": 0.13123363256454468,
+    "max_xy": 0.13123363256454468,
+    "maxdev": 0.4971081614494324,
+    "survive": false,
+    "failed": true,
+    "success": false,
+    "strict_success": false
+  },
+  "motion_framerate_hz": 50.0,
+  "contact_framerate_hz": 50.0,
+  "control_hz_assumed": 50.0,
+  "ref_frame_local_first_last": [
+    0,
+    65
+  ],
+  "ref_frame_local_diff_unique": [
+    1
+  ],
+  "ref_frame_global_first": 391159,
+  "origin0": [
+    319.0,
+    279.0,
+    0.0
+  ],
+  "origin_span_m": 0.0,
+  "policy_qpos_is_world": true,
+  "local_equals_world_minus_origin": true,
+  "start_root_err_m": 0.040434549118702104,
+  "pelvis_xpos_equals_local_root_max_m": 0.0,
+  "same_terrain_frame": true,
+  "hz_ok": true
+}

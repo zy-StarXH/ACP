@@ -52,12 +52,12 @@
     "交付压缩包校验通过",
     "H0配套权重和样本锁定",
     "829 ep0第54帧首次偏离",
-    "历史源码、ReturnBins和告警审计"
+    "历史源码、ReturnBins和告警审计",
+    "精确帧、六条参考地形和829固定集8回合复核"
   ],
   "running_tasks": [
-    "A 版本和采样调查",
-    "B 配对评估准备",
-    "C 跳台首次偏离",
+    "B 配对采集",
+    "C 下一目标可见性",
     "D 兼容性独立审查"
   ],
   "pending_tasks": [
@@ -380,8 +380,10 @@
       "taskId": "task_1e5581819062",
       "dispatchId": "ctx_082744031124",
       "task": "首次偏离与地形轨迹",
-      "status": "in_progress",
-      "spec": "artifacts/phase1_diagnosis/C/spec.md"
+      "status": "succeeded",
+      "spec": "artifacts/phase1_diagnosis/C/spec.md",
+      "report": "artifacts/phase1_diagnosis/C/report.md",
+      "result": "精确帧54、65与六条独立射线，软件渲染"
     },
     {
       "role": "D",
@@ -393,6 +395,18 @@
       "task": "兼容性与因果独立审查",
       "status": "in_progress",
       "spec": "artifacts/phase1_diagnosis/D/spec.md"
+    },
+    {
+      "role": "C",
+      "agent": "Cursor",
+      "model": "grok-4.7-high",
+      "permission": "Run Everything",
+      "terminal": "term_234c8c28-1e13-448b-85c4-3014d8fc8258",
+      "taskId": "task_e73d375ad3c4",
+      "dispatchId": "ctx_eb8f9bad2749",
+      "task": "区分当前接触和下一次目标",
+      "status": "in_progress",
+      "spec": "C/targets 逐帧核对可见性"
     }
   ],
   "pause_reason": null,
@@ -544,12 +558,16 @@
     "artifacts/phase1_diagnosis/A/audit.txt",
     "artifacts/phase1_diagnosis/A/original.csv",
     "artifacts/phase1_diagnosis/A/bins.csv",
-    "artifacts/phase1_diagnosis/C/first_deviation_829_ep0.json"
+    "artifacts/phase1_diagnosis/C/first_deviation_829_ep0.json",
+    "artifacts/phase1_diagnosis/A/fixed829.csv",
+    "artifacts/phase1_diagnosis/C/report.md",
+    "artifacts/phase1_diagnosis/C/keyframes_exact/pair_f054.png",
+    "artifacts/phase1_diagnosis/C/keyframes_exact/pair_f065.png"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "收到B采集格式后复核配对，C做原帧标注，D核查兼容性。",
-  "updated_at": "2026-12-23T15:12:54.112980+08:00",
+  "next_action": "复核下一目标可见性，配对采集，区分初态偏移和动作新增误差。",
+  "updated_at": "2026-12-23T15:17:22.789054+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",

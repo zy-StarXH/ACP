@@ -20,6 +20,21 @@
 
 ![固定集跳台时序](../artifacts/phase1_diagnosis/C/plots/829_ep0_error_time.png)
 
+### 复核全部八次固定集回放
+
+[逐回合 CSV](../artifacts/phase1_diagnosis/A/fixed829.csv)由 `CUDA_VISIBLE_DEVICES='' python artifacts/phase1_diagnosis/A/verify829.py` 生成。逐帧使用原始参考索引，全部回合末端骨盆水平误差与上游相差小于 1 mm。第 0 至 7 回合首次越过诊断线的帧分别是 54、55、8、0、0、10、0、24。初始已越线的有 3 次，另有 3 次先出现骨盆偏差。终止时右踝均低于参考 47.81–50.02 cm。8 次中有 7 次右踝相对初始位置的最大抬升不足 5 cm。初始位置不同，因此不能把所有失败归结为第 54 帧同一种错误。这里的 63–66 步与全量的 64–75 步分别来自不同的评估序列。
+
+![第54帧，左参考右策略](../artifacts/phase1_diagnosis/C/keyframes_exact/pair_f054.png)
+![第65帧，左参考右策略](../artifacts/phase1_diagnosis/C/keyframes_exact/pair_f065.png)
+
+[渲染脚本](../artifacts/phase1_diagnosis/C/render_exact_keyframes.py)使用 MuJoCo 和 Mesa llvmpipe 直接渲染 50 Hz 原姿态，灰箱为碰撞几何。左右图使用同一相机。浅色点为参考踝，亮绿和青色为实际踝。黄橙色只标当前有效的脚底接触标签，可能被遮挡。它们并不显示 Actor 收到的下一落脚点。旧版视频抽帧投影存在时间差，已弃用。
+
+### 参考几何与地形感知的边界
+
+[六条几何检查](../artifacts/phase1_diagnosis/C/report.md)表明抽查的有效脚底标签与向下射线命中高度一致。独立检查以骨盆水平位置和偏航为基准，从上方 5 m 竖直向下，最大距离 10 m，网格 17×11，间距 0.1 m。实际策略只用中央 9×7（tasks/acp/mdp/observations.py:96），范围前后各 0.4 m、左右各 0.3 m。831 和 829 的有限地形边缘有未命中点，独立射线不包括运行时的重试和邻域补值。不能将独立射线当作已验证的 Actor 输入。
+
+H0 配置 exact_scan=true、lazy_exact_heightmap=true、geo_contact=false，rl/acp/runner.py:488 和 rays.py:118–165 的想象主扫描走几何射线，全量日志显示辅助缓存延迟加载。旧的 5 cm 插值缓存不直接生成策略主扫描。几何模型前向检查发现 208、67、418、636 的参考碰撞体最多分别陷入约 1.6、2.3、2.4、0.2 cm；829 和 831 没检测到参考姿态与地形的碰撞接触。参考接触标签和物理接触有区别，不能用静态穿入深度直接推断落脚失败原因。
+
 ## 锁定样本和可检验预测
 
 [原始全量 48 回合](../artifacts/phase1_diagnosis/A/original.csv)取自 08_full_30000。全量 825/6904，固定 73/440，均为已见动作。锁定 831 跳箱、208 跨障、67 攀爬、829 跳台、636 跨沟、418 混合结果。418 与 208 同目录且有成有败，选样不依据诊断后的成绩。终止项允许重叠。

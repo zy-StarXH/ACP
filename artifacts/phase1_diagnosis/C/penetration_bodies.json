@@ -1,0 +1,112 @@
+{
+  "831": {
+    "sampled_frames": 218,
+    "stride": 1,
+    "penetrate_sampled": 0,
+    "worst": null,
+    "bodies": []
+  },
+  "208": {
+    "sampled_frames": 285,
+    "stride": 2,
+    "penetrate_sampled": 268,
+    "worst": {
+      "frame": 282,
+      "body": "right_ankle_roll_link",
+      "dist": -0.016213658933547974
+    },
+    "bodies": [
+      [
+        "left_ankle_roll_link",
+        818
+      ],
+      [
+        "right_ankle_roll_link",
+        704
+      ]
+    ]
+  },
+  "67": {
+    "sampled_frames": 395,
+    "stride": 2,
+    "penetrate_sampled": 373,
+    "worst": {
+      "frame": 512,
+      "body": "right_ankle_roll_link",
+      "dist": -0.023382022308390406
+    },
+    "bodies": [
+      [
+        "left_ankle_roll_link",
+        1804
+      ],
+      [
+        "right_ankle_roll_link",
+        1321
+      ],
+      [
+        "right_wrist_yaw_link",
+        92
+      ],
+      [
+        "left_wrist_yaw_link",
+        56
+      ],
+      [
+        "left_knee_link",
+        16
+      ],
+      [
+        "right_knee_link",
+        16
+      ]
+    ]
+  },
+  "829": {
+    "sampled_frames": 155,
+    "stride": 1,
+    "penetrate_sampled": 0,
+    "worst": null,
+    "bodies": []
+  },
+  "636": {
+    "sampled_frames": 269,
+    "stride": 1,
+    "penetrate_sampled": 262,
+    "worst": {
+      "frame": 155,
+      "body": "left_ankle_roll_link",
+      "dist": -0.002090826659086045
+    },
+    "bodies": [
+      [
+        "left_ankle_roll_link",
+        1880
+      ],
+      [
+        "right_ankle_roll_link",
+        1471
+      ]
+    ]
+  },
+  "418": {
+    "sampled_frames": 289,
+    "stride": 2,
+    "penetrate_sampled": 280,
+    "worst": {
+      "frame": 284,
+      "body": "right_ankle_roll_link",
+      "dist": -0.024371363273368814
+    },
+    "bodies": [
+      [
+        "left_ankle_roll_link",
+        755
+      ],
+      [
+        "right_ankle_roll_link",
+        717
+      ]
+    ]
+  }
+}
