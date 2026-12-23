@@ -1,0 +1,470 @@
+{
+ "upstream": {
+  "eval_tracker_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+  "expected_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+  "hash_ok": true,
+  "main_sha256": "863dc0f58be7bec43425e7a6487e2d90bc7b0168c56506c015a9063b49afd65b",
+  "patched_main_sha256": "eaba1ec71e1415db78ace8537c023acda311f50ca599e380f8f2f3ffabb12d01",
+  "patch_anchor_count": 7,
+  "strip_equals_original": true,
+  "compiles": true
+ },
+ "action_noise_split_equivalence": {
+  "cases": [
+   {
+    "seed": 0,
+    "noise": 0.1,
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0,
+    "rng_state_after_equal": true,
+    "rng_state_identical_sha": "593f78dd65ac230b13d307e75c56ad328bb375d21495df01babb9e0017522370"
+   },
+   {
+    "seed": 0,
+    "noise": 0.0,
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0,
+    "rng_state_after_equal": true,
+    "rng_state_identical_sha": "593f78dd65ac230b13d307e75c56ad328bb375d21495df01babb9e0017522370"
+   },
+   {
+    "seed": 42,
+    "noise": 0.1,
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0,
+    "rng_state_after_equal": true,
+    "rng_state_identical_sha": "d31f36880a0086b74c0b738d3320a1029608b5b9e27e92af25e129ce5f3e60cd"
+   },
+   {
+    "seed": 42,
+    "noise": 0.0,
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0,
+    "rng_state_after_equal": true,
+    "rng_state_identical_sha": "d31f36880a0086b74c0b738d3320a1029608b5b9e27e92af25e129ce5f3e60cd"
+   },
+   {
+    "seed": 1234,
+    "noise": 0.1,
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0,
+    "rng_state_after_equal": true,
+    "rng_state_identical_sha": "bf2f5ae1e91bb4a56f990a3cdd320278fe4d07ec030a03cc3336f3b2c2f85270"
+   },
+   {
+    "seed": 1234,
+    "noise": 0.0,
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0,
+    "rng_state_after_equal": true,
+    "rng_state_identical_sha": "bf2f5ae1e91bb4a56f990a3cdd320278fe4d07ec030a03cc3336f3b2c2f85270"
+   }
+  ],
+  "all_ok": true
+ },
+ "action_noise_radians": {
+  "sm_action_scale_definition": "alpha_j = 0.25 * effort_limit_j / (armature_j * (2*pi*10)^2)",
+  "trainer": "runner.action_noise_std = action_noise(0.1) * alpha_j / act_scale_j(0.25) in action units; target = default + 0.25*a => target std = 0.1*alpha_j rad",
+  "eval_tracker": "a = clamp(policy(obs) + noise*randn, -20, 20); noise=0.1 => target std = 0.1*0.25 = 0.025 rad isotropic (unless clipped at +-20 action units = +-5 rad target)",
+  "imagination": "imagine_action_noise from agent.yaml = 0.0",
+  "joints": [
+   {
+    "joint": "left_hip_pitch_joint",
+    "alpha_rad_per_action_unit": 0.5475464651829304,
+    "trainer_action_noise_std_target_rad": 0.05475464651829304,
+    "trainer_action_noise_std_action_units": 0.21901858607317215,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_hip_pitch_joint",
+    "alpha_rad_per_action_unit": 0.5475464651829304,
+    "trainer_action_noise_std_target_rad": 0.05475464651829304,
+    "trainer_action_noise_std_action_units": 0.21901858607317215,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_hip_roll_joint",
+    "alpha_rad_per_action_unit": 0.35066146635877904,
+    "trainer_action_noise_std_target_rad": 0.035066146635877905,
+    "trainer_action_noise_std_action_units": 0.14026458654351162,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_hip_roll_joint",
+    "alpha_rad_per_action_unit": 0.35066146635877904,
+    "trainer_action_noise_std_target_rad": 0.035066146635877905,
+    "trainer_action_noise_std_action_units": 0.14026458654351162,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_hip_yaw_joint",
+    "alpha_rad_per_action_unit": 0.5475464651829304,
+    "trainer_action_noise_std_target_rad": 0.05475464651829304,
+    "trainer_action_noise_std_action_units": 0.21901858607317215,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_hip_yaw_joint",
+    "alpha_rad_per_action_unit": 0.5475464651829304,
+    "trainer_action_noise_std_target_rad": 0.05475464651829304,
+    "trainer_action_noise_std_action_units": 0.21901858607317215,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_knee_joint",
+    "alpha_rad_per_action_unit": 0.35066146635877904,
+    "trainer_action_noise_std_target_rad": 0.035066146635877905,
+    "trainer_action_noise_std_action_units": 0.14026458654351162,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_knee_joint",
+    "alpha_rad_per_action_unit": 0.35066146635877904,
+    "trainer_action_noise_std_target_rad": 0.035066146635877905,
+    "trainer_action_noise_std_action_units": 0.14026458654351162,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_ankle_pitch_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_ankle_pitch_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_ankle_roll_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_ankle_roll_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "waist_yaw_joint",
+    "alpha_rad_per_action_unit": 0.5475464651829304,
+    "trainer_action_noise_std_target_rad": 0.05475464651829304,
+    "trainer_action_noise_std_action_units": 0.21901858607317215,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "waist_roll_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "waist_pitch_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_shoulder_pitch_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_shoulder_pitch_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_shoulder_roll_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_shoulder_roll_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_shoulder_yaw_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_shoulder_yaw_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "left_elbow_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   },
+   {
+    "joint": "right_elbow_joint",
+    "alpha_rad_per_action_unit": 0.43857731389829635,
+    "trainer_action_noise_std_target_rad": 0.04385773138982964,
+    "trainer_action_noise_std_action_units": 0.17543092555931855,
+    "eval_robust_noise_std_target_rad": 0.025,
+    "imagination_action_noise": 0.0
+   }
+  ],
+  "range_train_target_rad": [
+   0.035066146635877905,
+   0.05475464651829304
+  ]
+ },
+ "source_facts": {
+  "action_scale_025": true,
+  "decimation_4_sim_200hz": true,
+  "solver_iterations_10_ls_20": true,
+  "nconmax_128_njmax_700": true,
+  "ccd_iterations_128": true,
+  "delay_max_lag_4_physics_steps": true,
+  "delay_update_period_1e6": true,
+  "action_delay_paper_0_20ms": true,
+  "obs_noise_ranges_in_source": {
+   "base_ang_vel": true,
+   "projected_gravity": true,
+   "joint_pos": true,
+   "joint_vel": true,
+   "tracker_height_scan": true,
+   "contact_targets_internal": true,
+   "goal_command": true,
+   "planner_z_gaussian_003": true
+  },
+  "reset_noise_ranges_in_source": {
+   "pose_xy_005_z_001": true,
+   "roll_pitch_01_yaw_02": true,
+   "velocity_xy_05_z_02_rpy": true,
+   "joint_pos_01": true,
+   "penetration_reject_001_resample3_lift": true,
+   "odometry_drift_005_delay_50_100ms": true
+  },
+  "dr_startup": {
+   "friction_03_12": true,
+   "torso_added_mass_m2_p4": true,
+   "leg_mass_085_115": true,
+   "com_xyz_ranges": true,
+   "armature_09_11": true,
+   "pd_gains_09_11": true,
+   "joint_zero_bias_001_ankle_003": true
+  },
+  "history_length_5_all_proprio": true,
+  "history_buffer_backfills_first_frame": true,
+  "eval_tracker_noise_arg": true,
+  "eval_action_noise_line": true,
+  "eval_no_noise_in_history_terms_on_get_observations": true,
+  "stateful_goal_resample_on_reset_only": true,
+  "frame_index_floor_vs_current_frame_round": true,
+  "wm_nominal": true,
+  "trainer_skip_critic_obs": true,
+  "setup_training_non_intervention_reset_bins": true
+ },
+ "selected_motions": {
+  "motion_ids_requested": [
+   831,
+   208,
+   67,
+   829,
+   636,
+   418
+  ],
+  "rows_in_dataset_order": [
+   {
+    "motion_id": 831,
+    "motion_name": "box_jump_on_180_001__A361",
+    "motion_file": "motions/jumping/onto_platform/box_jump_on_180_001__A361.npz",
+    "terrain_id": 1045,
+    "frames": 218,
+    "duration_s": 4.34,
+    "group": "BONES-SEED · 双脚同时上箱",
+    "eval_family": "stepping",
+    "category_directory": "motions/jumping/onto_platform",
+    "in_fixed_set": false
+   },
+   {
+    "motion_id": 208,
+    "motion_name": "CTI_Obstacle_Crossing_00002",
+    "motion_file": "motions/obstacle_crossing/obstacles/CTI_Obstacle_Crossing_00002.npz",
+    "terrain_id": 306,
+    "frames": 569,
+    "duration_s": 11.36,
+    "group": "越障",
+    "eval_family": "stepping",
+    "category_directory": "motions/obstacle_crossing/obstacles",
+    "in_fixed_set": false
+   },
+   {
+    "motion_id": 67,
+    "motion_name": "left_90_walk0.6s_step0.7s",
+    "motion_file": "motions/climbing/left_90_walk0.6s_step0.7s.npz",
+    "terrain_id": 126,
+    "frames": 790,
+    "duration_s": 15.78,
+    "group": "攀爬",
+    "eval_family": "stepping",
+    "category_directory": "motions/climbing",
+    "in_fixed_set": false
+   },
+   {
+    "motion_id": 829,
+    "motion_name": "jump_on_50cm_R_002__A416",
+    "motion_file": "motions/jumping/onto_platform/jump_on_50cm_R_002__A416.npz",
+    "terrain_id": 1043,
+    "frames": 155,
+    "duration_s": 3.08,
+    "group": "BONES-SEED · 低箱·单步起跳上箱",
+    "eval_family": "stepping",
+    "category_directory": "motions/jumping/onto_platform",
+    "in_fixed_set": true
+   },
+   {
+    "motion_id": 636,
+    "motion_name": "gap__d20_g49_001_upright",
+    "motion_file": "motions/precision_stepping/gaps/gap__d20_g49_001_upright.npz",
+    "terrain_id": 841,
+    "frames": 269,
+    "duration_s": 5.36,
+    "group": "AME2 · 单宽沟",
+    "eval_family": "stepping",
+    "category_directory": "motions/precision_stepping/gaps",
+    "in_fixed_set": false
+   },
+   {
+    "motion_id": 418,
+    "motion_name": "CTI_Obstacle_Crossing_00942",
+    "motion_file": "motions/obstacle_crossing/obstacles/CTI_Obstacle_Crossing_00942.npz",
+    "terrain_id": 548,
+    "frames": 578,
+    "duration_s": 11.54,
+    "group": "越障",
+    "eval_family": "stepping",
+    "category_directory": "motions/obstacle_crossing/obstacles",
+    "in_fixed_set": false
+   }
+  ],
+  "regex": "^(?:box_jump_on_180_001__A361|CTI_Obstacle_Crossing_00002|left_90_walk0\\.6s_step0\\.7s|jump_on_50cm_R_002__A416|gap__d20_g49_001_upright|CTI_Obstacle_Crossing_00942)$",
+  "robust_argv_phase1_reference": [
+   "--mode",
+   "robust",
+   "--episodes",
+   "8",
+   "--num-envs",
+   "128",
+   "--max-steps",
+   "2500",
+   "--xy-end",
+   "0.5",
+   "--xy-max",
+   "1.0",
+   "--z-end",
+   "0.1",
+   "--strict-eps",
+   "0.35"
+  ],
+  "robust_argv_for_pair": [
+   "--mode",
+   "robust",
+   "--episodes",
+   "8",
+   "--num-envs",
+   "48",
+   "--max-steps",
+   "2500",
+   "--xy-end",
+   "0.5",
+   "--xy-max",
+   "1.0",
+   "--z-end",
+   "0.1",
+   "--strict-eps",
+   "0.35"
+  ],
+  "task": "Instinct-ACP-Track-G1-v1",
+  "dataset": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+  "seed": 42
+ },
+ "git_state": {
+  "InstinctMJ": {
+   "head": "bfe11a7e8c6200d67b936192b1fa52320a105326",
+   "status": "",
+   "recent": [
+    "bfe11a7 fix: 无环境结束时跳过空索引的回合统计",
+    "d83202f fix: 兼容 ACP 真实场景与运动学接口",
+    "8cb720f fix: 适配 mjlab 447b0ed 的事件接口和版本声明"
+   ],
+   "local_patch_commits": [
+    "bfe11a7e8c6200d67b936192b1fa52320a105326",
+    "d83202f6b627e98424614bd8488231b9611f898b",
+    "8cb720fc382b45723f468c6dd7052546f9feef2a"
+   ]
+  },
+  "mjlab": {
+   "head": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
+   "status": "",
+   "recent": [
+    "ffdc192 fix: 兼容 ACP 真实场景与运动学接口",
+    "447b0ed Update Cloud Training README doc link (#1389)",
+    "a982b21 Download demo assets from a GitHub release instead of GCS. (#1380)"
+   ],
+   "local_patch_commits": [
+    "ffdc192d23aea45b60a5193e6dd0dad89f280f95"
+   ]
+  },
+  "project_status": "",
+  "project_head": "7ef3ad06aabf8df8046774c3547afde8ef07a8d5"
+ },
+ "checkpoint": {
+  "dir": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic",
+  "model_30000_sha256": "170a6a494614cbd22217336d5e08d75413f06ac5117bda9d9e0dc9a0fac1aec0",
+  "acp_state_30000_sha256": "072ece2b18347a5cb0cdc612feceb83ba6f740f5a0b41386a67c33f922894628",
+  "agent_yaml_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
+  "env_yaml_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5"
+ },
+ "ok": true
+}

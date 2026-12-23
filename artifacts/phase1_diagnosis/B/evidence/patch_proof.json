@@ -1,0 +1,10 @@
+{
+ "eval_tracker_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+ "expected_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+ "hash_ok": true,
+ "main_sha256": "863dc0f58be7bec43425e7a6487e2d90bc7b0168c56506c015a9063b49afd65b",
+ "patched_main_sha256": "eaba1ec71e1415db78ace8537c023acda311f50ca599e380f8f2f3ffabb12d01",
+ "patch_anchor_count": 7,
+ "strip_equals_original": true,
+ "compiles": true
+}

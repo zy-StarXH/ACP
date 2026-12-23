@@ -109,3 +109,5 @@ H0_S1_HeightMap_Seed42 已完成。入口 docs/phase1_report.md 与 reports/ACP_
 829 ep0 地形实际高45.81cm，真姿态下右脚目标0帧起有效、左脚18帧起有效。C/targets 为未来目标图，尚需B实收观测校验。
 
 D CPU审查完成，A复核质心重算与起身判分上界。负对照2.686是全部随机化，单独COM为0.08394。保留项目内Warp缓存。B独占GPU配对，未授权新训练。
+
+B base 进程 33397 于 15:44:47 进入初始化，已核对 H0 双哈希。C ctx_d20f69c42a9c 准备配对分析。恢复先查 B/arm_*/run_meta.json 与 B/budget.json，勿重复启动。两组单批48环境，不能当作历史128环境原回合。

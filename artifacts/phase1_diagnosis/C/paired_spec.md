@@ -1,0 +1,2 @@
+先 cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh，按AGENTS.md恢复。仅CPU CUDA_VISIBLE_DEVICES=''，同模型Grok High。只写 artifacts/phase1_diagnosis/C/paired/，不训练、不碰GPU、不改原件/状态/Git。B/collect_format.md 已到，先按实际B/scripts/diag_capture.py准备配对轨迹分析，B/arm_base与arm_noise0的capture.npz均完整后再读取。若尚未就绪，完成脚本后发交接等我唤醒，不自行轮询。
+全6条各8次，按动作和回合对齐，区分动作前观测与步进后reset前状态，使用共同有效段，沿用首次连续3帧>10cm诊断线，区分初始偏差。给逐帧CSV(可压缩)、逐回合CSV和逐动作改善/退化/无变化，参考与实测脚XYZ骨盆、抬脚时机峰值/碰障碍、目标实收、关节指令响应、接触及地形、终止事件，逐部位正例精确率召回率F1与无正例分开。缺失明确标记。画关键时间曲线，检查829及831、208、67第一偏离因果顺序。保留复现命令与证据。B负责原始评分、配对随机流检验，你只做轨迹分析，不按seed假设配对成功。额度不足立即停报。
