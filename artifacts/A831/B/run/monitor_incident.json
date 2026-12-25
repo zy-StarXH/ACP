@@ -1,0 +1,18 @@
+{
+  "ts": 1798034094.9956717,
+  "ts_iso": "2026-12-23T21:54:54+0800",
+  "issue": "reviewed monitor_a831.py Monitor.poll() returned True while training alive, so launcher-spawned monitor pid 128201 exited immediately at 2026-12-23T21:53:15+08:00",
+  "reviewed_monitor_sha256": "e8fe79509b5cedbaddda3a2bac28f0d555d064593d91feb3ea41aa46ba7faba7",
+  "reviewed_sources_modified": false,
+  "launch_meta_monitor_pid": 128201,
+  "interim_wrapper": "/root/gpufree-data/ACP/artifacts/A831/B/run/interim_monitor.py",
+  "interim_wrapper_sha256": "383a62952f0f73c34996d8d43a9cd258ca589524992b9b9c42258641a71b2b2f",
+  "action": "training and all reviewed files kept unchanged; interim wrapper started from run dir to restore budget/pause/milestone monitoring; reported to A/D for post-run source fix review",
+  "interim_start_attempts": [
+    {
+      "ts_iso": "2026-12-23T21:54:55+0800",
+      "exit": 1,
+      "reason": "wrong sys.path in wrapper (ModuleNotFoundError) fixed immediately"
+    }
+  ]
+}

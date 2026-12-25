@@ -1,0 +1,17 @@
+{
+  "budget_limit_s": 9360.0,
+  "prior_gpu_used_s": 0.0,
+  "eval_reserve_s": 1200.0,
+  "budget_stop_margin_s": 60.0,
+  "soft_stop_threshold_s": 8100.0,
+  "training_wall_cap_s": 8160.0,
+  "hard_limit_wall_s": 9360.0,
+  "this_run_wall_s": 7338.596836805344,
+  "cumulative_gpu_wall_after_run_s": 7338.596836805344,
+  "within_hard_limit": true,
+  "exitcode": 0,
+  "exit_status": "completed",
+  "budget_stop": null,
+  "budget_fallback_sigint_sent": false,
+  "note": "only this training run wall is recorded here; A adds evaluation wall into PROJECT_STATE a831_gpu_used_s. budget_stop is distinct from completed."
+}

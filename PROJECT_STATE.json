@@ -70,16 +70,17 @@
     "C 831 历史指标核验，A 复核152帧",
     "E 评估入口与 A 单节点预检",
     "B 采样隔离 CPU 回归与启动命令比对",
-    "D 复现两项阻塞并验证局部修复，原CPU证据失效"
+    "D 复现两项阻塞并验证局部修复，原CPU证据失效",
+    "CPU回归和独立预审",
+    "A831 3000轮完成，三对权重SHA256通过"
   ],
   "running_tasks": [
-    "B 最终代码全套 CPU 回归",
-    "D 修订复查"
+    "B 831串行评估",
+    "C 轨迹分析准备",
+    "D 采样复核"
   ],
   "pending_tasks": [
-    "运行时核验和训练",
-    "A各节点和同轮H0小评估",
-    "运动分析和结果验收"
+    "结果验收"
   ],
   "failed_tasks": [],
   "workers": [
@@ -564,7 +565,7 @@
       "dispatchId": "ctx_eca16f6c87d9",
       "terminal": "term_46e59dcc-1bdd-4c8e-ab70-c1b9233805a7",
       "taskId": "task_e911c377c233",
-      "status": "in_progress",
+      "status": "succeeded",
       "task": "预算临界完整轮保存与CPU回归"
     },
     {
@@ -588,8 +589,54 @@
       "terminal": "structworker_f2d2d248-5b8e-47d4-bafc-21c63069808b",
       "taskId": "task_01d45959baee",
       "dispatchId": "ctx_00653bc344a9",
-      "status": "ready",
+      "status": "succeeded",
       "task": "实现修订独立复查"
+    },
+    {
+      "role": "B",
+      "model": "deepseek-v4.1-flash[1m]",
+      "agent": "Claude Code",
+      "effort": "max",
+      "permission": "auto",
+      "dispatchId": "ctx_173ea87940ec",
+      "terminal": "term_46e59dcc-1bdd-4c8e-ab70-c1b9233805a7",
+      "taskId": "task_9d846982e5ba",
+      "status": "succeeded",
+      "task": "831从零训练3000轮",
+      "report": "artifacts/A831/B/COMPLETION_REPORT.md"
+    },
+    {
+      "role": "B",
+      "model": "deepseek-v4.1-flash[1m]",
+      "agent": "Claude Code",
+      "effort": "max",
+      "dispatchId": "ctx_8ebe9e33f9b2",
+      "taskId": "task_890870980b62",
+      "terminal": "term_babfabcf-df4b-4e8c-90e6-642cc9748c75",
+      "task": "831串行评估",
+      "status": "in_progress"
+    },
+    {
+      "role": "C",
+      "model": "grok-4.7",
+      "agent": "Cursor",
+      "effort": "high",
+      "dispatchId": "ctx_f936a374c6d0",
+      "taskId": "task_260d4f946084",
+      "terminal": "term_279acab3-43d3-4232-91f0-fec48a4ce82d",
+      "task": "轨迹分析",
+      "status": "in_progress"
+    },
+    {
+      "role": "D",
+      "model": "claude-opus-5-6",
+      "agent": "Cursor",
+      "effort": "medium",
+      "dispatchId": "ctx_44b95e4b1d88",
+      "taskId": "task_b893a1e24718",
+      "terminal": "structworker_f2d2d248-5b8e-47d4-bafc-21c63069808b",
+      "task": "实际采样复核",
+      "status": "in_progress"
     }
   ],
   "pause_reason": null,
@@ -780,12 +827,15 @@
     "artifacts/A831/B/HANDOFF.md",
     "artifacts/A831/B/evidence/cpu_preflight.json",
     "artifacts/A831/A/dry_run.txt",
-    "artifacts/A831/D/review_impl.md"
+    "artifacts/A831/D/review_impl.md",
+    "artifacts/A831/B/run/completion_report.json",
+    "artifacts/A831/B/run/budget.json",
+    "artifacts/A831/B/run/monitor_incident.json"
   ],
   "active_processes": [],
   "status": "RUNNING",
-  "next_action": "全套回归成功且 A/check_release.py 核对最终文件哈希、预算保存测试和启动参数通过后，派B启动。",
-  "updated_at": "2026-12-23T21:46:21.812420+08:00",
+  "next_action": "核对评估预算与逐回合结果，禁止重复训练或重复评估",
+  "updated_at": "2026-12-25T14:34:45.122449+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -800,10 +850,18 @@
   "gpu_used_seconds_estimate": 76412,
   "experiment": "A831_S1_HeightMap_Seed42",
   "num_envs": 2048,
-  "training_start": "2026-12-21T16:40:09+08:00",
-  "training_log": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/train.log",
-  "last_verified_checkpoint": 30000,
-  "training_end": "2026-12-22T12:20:25+08:00",
+  "training_start": "2026-12-23T21:53:15+08:00",
+  "training_log": "experiments/phase1/A831_S1_HeightMap_Seed42/train.log",
+  "last_verified_checkpoint": {
+    "it": 3000,
+    "model": "experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_3000.pt",
+    "model_bytes": 5634485,
+    "model_sha256": "5484a09d541131622e5826aa470bc7af5969e901a5e70e6098cb575f8f426bc1",
+    "sidecar": "experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/acp_state_3000.pt",
+    "sidecar_bytes": 81313940,
+    "sidecar_sha256": "f2a3a1541adb55ad35c90f4fd88ea0de2e77035346f9675b6d4a1c3a98a51c78"
+  },
+  "training_end": "2026-12-23T23:55:33+08:00",
   "evaluation_start": "2026-12-22T12:26:35+08:00",
   "phase1_results": {
     "best_fixed_iteration": 30000,
@@ -865,7 +923,7 @@
   "diagnosis_report_commit": "55e314dd2fbe24cf070d9f4013dcad0011cc1134",
   "diagnosis_archive_sha256": "676bfae655bad664b81e6ab26cd4012496e02c56540d9f9e1abfbe2bca12cf48",
   "a831_gpu_limit_s": 9360,
-  "a831_gpu_used_s": 0,
+  "a831_gpu_used_s": 7338.596836805344,
   "prior_gpu_estimate_s": 78329.94,
   "h0_training_start": "2026-12-21T16:40:09+08:00",
   "h0_training_end": "2026-12-22T12:20:25+08:00",
