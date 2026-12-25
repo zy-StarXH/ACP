@@ -848,10 +848,18 @@
     "artifacts/A831/D/review_train.md",
     "artifacts/A831/B/run/notify_log.jsonl"
   ],
-  "active_processes": [],
+  "active_processes": [
+    {
+      "pid": 13807,
+      "ledger": "artifacts/A831/B/eval/eval_sequence_ledger.json",
+      "started": "2026-12-25T14:40:42+0800",
+      "hard_limit_s": 2021.0,
+      "task": "serial native robust eval (8 envs/8 episodes, seed42, phase0, clip831 only)"
+    }
+  ],
   "status": "RUNNING",
-  "next_action": "核对评估预算与逐回合结果，禁止重复训练或重复评估",
-  "updated_at": "2026-12-25T14:37:51.878933+08:00",
+  "next_action": "先核对 PID 13807 和评估账本。已记训练用量，恢复时另加实际评估墙钟，勿重跑。完成后唤醒C和D。",
+  "updated_at": "2026-12-25T14:41:42.090001+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -878,7 +886,7 @@
     "sidecar_sha256": "f2a3a1541adb55ad35c90f4fd88ea0de2e77035346f9675b6d4a1c3a98a51c78"
   },
   "training_end": "2026-12-23T23:55:33+08:00",
-  "evaluation_start": "2026-12-22T12:26:35+08:00",
+  "evaluation_start": "2026-12-25T14:40:42+0800",
   "phase1_results": {
     "best_fixed_iteration": 30000,
     "fixed_successes": 73,
