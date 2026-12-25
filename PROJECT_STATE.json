@@ -1025,5 +1025,16 @@
   },
   "evaluation_end": "2026-12-25T14:59:57+0800",
   "a831_verdict": "待确认，3/8，严格2/8",
-  "a831_archive_sha256": "c3582ffe574749f8b7864e867939c2fb423ca06aed7d77a69586bde583a52b0c"
+  "a831_archive_sha256": "c3582ffe574749f8b7864e867939c2fb423ca06aed7d77a69586bde583a52b0c",
+  "handoff": {
+    "entry": "HANDOFF.md",
+    "verified_at": "2026-12-25T15:19:32.388071+08:00",
+    "archive_commit": "0147567",
+    "historical_blocked_task": "task_84053e0ec815",
+    "superseded_by": [
+      "task_189097ad92ab",
+      "task_e911c377c233"
+    ],
+    "awaiting_new_authorization": true
+  }
 }

@@ -1,4 +1,7 @@
 # ACP-MBRL-Depth
+
+新会话先读 [HANDOFF.md](HANDOFF.md)。下文授权按时间归档，H0、诊断和 A831 均已结束。当前 D 使用 Opus 5.6 Medium，等待用户明确指令。
+
 项目根 /root/gpufree-data/ACP。用户已授权 Phase 1 高程图 H0_S1_HeightMap_Seed42 全量性能测试及一次 30000 轮正式训练、评估和视频，建议总预算36 GPU小时。禁止使用四地形、测试权重、改算法、深度或 Stage 2/3。
 先读本文件、PROGRESS.md、PROJECT_STATE.json、最近日志、Git 状态和未完任务，检查进程和证据再续跑。每个 shell 先 cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh。所有新增内容留在项目内，不改 HOME、系统、认证或其他环境。下载先预算含解压及并发写入，保留 5 GiB。禁止泄露凭证或公开数据。
 A 负责 Git、状态、调度和报告。B 独占 .conda/acp 依赖写入，负责环境、仿真和联合测试。C 独占数据、统计和动作可视化。D 独立只读复测。Worker 不提交、不改共享状态。每个关键检查点写 logs/workers/角色名.log。只用真实证据。
