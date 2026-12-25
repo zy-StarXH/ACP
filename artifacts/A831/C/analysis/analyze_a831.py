@@ -281,9 +281,10 @@ def foot_force(state: dict, body: int) -> float | None:
 
 
 def foot_impulse(state: dict, body: int, dt: float) -> float | None:
+    """Vertical support impulse. Contact Fz is negative in this capture, so use magnitude."""
     if state["force"] is None:
         return None
-    return float(np.sum(state["force"][body, :, 2]) * dt)
+    return float(np.sum(np.abs(state["force"][body, :, 2])) * dt)
 
 
 def on_box(state: dict, body: int, obstacle: dict) -> bool:
@@ -810,7 +811,7 @@ def run_analysis(eval_root: Path, out_dir: Path, nodes: tuple[str, ...], render:
             "double_support": "both feet meas_flag, |Fz|>1N; reference marker counted separately",
             "flight": "longest consecutive valid frames from frame 1 with both feet force flags off",
             "stable_box_landing": f"after that flight, both feet on obstacle top for {LAND_HOLD} consecutive valid frames",
-            "impulse": "sum of substep Fz times physics_dt",
+            "impulse": "sum of substep |Fz| times physics_dt; captured contact Fz is negative",
             "success_strict": "recomputed from capture with robust xy_end 0.5, xy_max 1.0, strict_eps 0.35; official rates remain robust_eval.json",
         },
     }

@@ -1,0 +1,60 @@
+{
+  "ready_nodes": [
+    "A831_1000",
+    "A831_2000"
+  ],
+  "missing_nodes": [],
+  "score_match": {
+    "A831_1000": true,
+    "A831_2000": true
+  },
+  "official": {
+    "A831_1000": {
+      "success": 0.0,
+      "strict_success": 0.0,
+      "survive": 0.0,
+      "episodes": 8,
+      "unfinished": 0
+    },
+    "A831_2000": {
+      "success": 0.0,
+      "strict_success": 0.0,
+      "survive": 0.0,
+      "episodes": 8,
+      "unfinished": 0
+    }
+  },
+  "recomputed": {
+    "A831_1000": {
+      "survive": 0.0,
+      "success": 0.0,
+      "strict_success": 0.0
+    },
+    "A831_2000": {
+      "survive": 0.0,
+      "success": 0.0,
+      "strict_success": 0.0
+    }
+  },
+  "common_frames": {
+    "0": 50,
+    "1": 48,
+    "2": 48,
+    "3": 47,
+    "4": 42,
+    "5": 48,
+    "6": 50,
+    "7": 49
+  },
+  "padded": 0,
+  "keyframes": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "definitions": {
+    "valid_frame": "frame 0 plus post-step frames while the episode is active, including the terminal pre-reset frame",
+    "padding": "absent frames are omitted, not filled",
+    "double_support": "both feet meas_flag, |Fz|>1N; reference marker counted separately",
+    "flight": "longest consecutive valid frames from frame 1 with both feet force flags off",
+    "stable_box_landing": "after that flight, both feet on obstacle top for 5 consecutive valid frames",
+    "impulse": "sum of substep |Fz| times physics_dt; captured contact Fz is negative",
+    "success_strict": "recomputed from capture with robust xy_end 0.5, xy_max 1.0, strict_eps 0.35; official rates remain robust_eval.json"
+  }
+}
