@@ -1,0 +1,68 @@
+{
+ "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+ "task": "Instinct-ACP-Track-G1-v1",
+ "mode": "robust",
+ "overall": {
+  "survive": 0.0,
+  "success": 0.0,
+  "strict_success": 0.0,
+  "label_agreement": 0.9055117964744568
+ },
+ "families": {
+  "stepping": {
+   "survive": 0.0,
+   "success": 0.0,
+   "strict_success": 0.0,
+   "label_agreement": 0.9055117964744568,
+   "clips": 1,
+   "max_xy_median_p90_p99": [
+    0.13715149462223053,
+    0.1875838041305542,
+    0.19937177002429962
+   ],
+   "episodes": 8,
+   "onset_err_median_p90": [
+    0.1351144164800644,
+    0.2677967846393585
+   ],
+   "final_xy_median": 0.12010830640792847,
+   "ended_by": {
+    "illegal_reset_contact": 0.0,
+    "base_pos_too_far": 0.375,
+    "base_pg_too_far": 0.0,
+    "base_xy_too_far": 0.0,
+    "foot_pos_too_far": 0.625,
+    "contact_violation": 0.0,
+    "nonfinite": 0.0
+   }
+  }
+ },
+ "clips": [
+  {
+   "clip": "box_jump_on_180_001__A361",
+   "family": "stepping",
+   "episodes": 8,
+   "unfinished": 0,
+   "survive": 0.0,
+   "success": 0.0,
+   "strict_success": 0.0,
+   "max_xy_median": 0.13652192056179047,
+   "label_agreement": 0.9055117964744568,
+   "onset_err_median": 0.13406112790107727,
+   "onset_err_p90": 0.2677967846393585,
+   "onsets": 52
+  }
+ ],
+ "max_xy_episodes": {
+  "box_jump_on_180_001__A361": [
+   0.20068153738975525,
+   0.13652192056179047,
+   0.16213320195674896,
+   0.1146208718419075,
+   0.1819704920053482,
+   0.1377810686826706,
+   0.08234205842018127,
+   0.13582278788089752
+  ]
+ }
+}

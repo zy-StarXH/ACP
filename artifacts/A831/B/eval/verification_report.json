@@ -1,0 +1,1862 @@
+{
+  "ts": 1798182259.973209,
+  "ts_iso": "2026-12-25T15:04:19+0800",
+  "ok": true,
+  "nodes": {
+    "A831_1000": {
+      "dir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_1000",
+      "errors": [],
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "n_errors": 0
+      },
+      "supervisor": {
+        "status": "returned",
+        "exitcode": 0,
+        "timed_out": false,
+        "paused_detected": null,
+        "wall_s": 225.0778284072876,
+        "time_limit_s": 650.0
+      },
+      "run_meta": {
+        "status": "returned",
+        "error": null,
+        "seed": 42,
+        "pythonhashseed": "42",
+        "eval_tracker_unchanged": true,
+        "isolation": {
+          "ok": true,
+          "checks": {
+            "pythonpath_is_only_metadata_hook": true,
+            "sitecustomize_is_metadata_hook": true,
+            "no_training_hook_sys_path": true,
+            "no_training_hook_env": true,
+            "no_training_hook_modules": true,
+            "metadata_hook_untouched_sha": true
+          },
+          "pythonpath": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook",
+          "sitecustomize_file": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+          "bad_sys_path": [],
+          "training_hook_env": {},
+          "loaded_training_modules": [],
+          "pythonhashseed": "42",
+          "acp_dataset": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+          "wandb_mode": "disabled"
+        },
+        "observed_seed": {
+          "cfg_seed_assigned": 42,
+          "cfg_seed_after_init": 42
+        },
+        "wall_s": 221.64739155769348,
+        "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_1000.pt",
+        "model_sha256": null,
+        "acp_state_sha256": "57655915143a38f1409e523080661fda82e303a22981c4c66dd505006147b881",
+        "gpu_processes_before": [
+          "964562, 593 MiB"
+        ],
+        "gpu_processes_after": [
+          "964562, 593 MiB",
+          "1200584, 4636 MiB"
+        ]
+      },
+      "seed_sidecar": {
+        "seed": 42,
+        "pythonhashseed": "42",
+        "noise": 0.1,
+        "node": "A831_1000"
+      },
+      "metadata_cache": {
+        "total_metadata_loads": 815,
+        "hits": 814,
+        "misses": 1,
+        "lossless_verified": true,
+        "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+        "canonical_equal": true
+      },
+      "patch_proof": {
+        "upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+        "strip_equals_original": true
+      },
+      "native_scores": {
+        "task": "Instinct-ACP-Track-G1-v1",
+        "mode": "robust",
+        "overall": {
+          "survive": 0.0,
+          "success": 0.0,
+          "strict_success": 0.0,
+          "label_agreement": 0.951277494430542
+        },
+        "clip": "box_jump_on_180_001__A361",
+        "family": "stepping",
+        "episodes": 8,
+        "unfinished": 0,
+        "survive": 0.0,
+        "success": 0.0,
+        "strict_success": 0.0,
+        "max_xy_median": 0.17283707857131958,
+        "label_agreement": 0.951277494430542,
+        "onset_err_median": 0.068562351167202,
+        "onset_err_p90": 0.3220154047012329
+      },
+      "checkpoint": {
+        "model": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_1000.pt",
+        "model_expected": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_1000.pt",
+        "model_hash_match": true,
+        "sidecar": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/acp_state_1000.pt",
+        "sidecar_expected": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/acp_state_1000.pt",
+        "sidecar_hash_match": true,
+        "model_sha256": "51a748091af2c2caeeb8ad104059e7c36a285444ce2c98943ff3017e4a71b1a6",
+        "sidecar_sha256": "57655915143a38f1409e523080661fda82e303a22981c4c66dd505006147b881"
+      },
+      "capture_meta": {
+        "steps_used": 49,
+        "errors": [],
+        "npz_sha_match": true,
+        "batch_clips": [
+          831
+        ],
+        "batch_end": {
+          "steps_total": 49,
+          "reset_calls_after_init": 5,
+          "wall_s_since_ready": 3.6511683464050293
+        },
+        "runner_subset": {
+          "mode": "robust",
+          "noise_arg": 0.1,
+          "episodes_arg": 8,
+          "num_envs_arg": 8,
+          "max_steps_arg": 2500,
+          "seed_cfg": 42,
+          "xy_end": 0.5,
+          "xy_max": 1.0,
+          "z_end": 0.1,
+          "strict_eps": 0.35,
+          "get_up_xy": false,
+          "auto_reset": false,
+          "selected_clip_indices": [
+            831
+          ],
+          "selected_clip_names": [
+            "box_jump_on_180_001__A361"
+          ],
+          "selected_clip_families": [
+            "stepping"
+          ]
+        }
+      },
+      "capture_arrays": {
+        "num_arrays": 126,
+        "T": 49,
+        "N": 8,
+        "all_float_arrays_finite": true,
+        "init_motion_ids": [
+          831
+        ],
+        "env_clip_global": [
+          831
+        ],
+        "motion_id": [
+          831
+        ],
+        "init_frame": [
+          391467
+        ],
+        "init_frame_local": [
+          0
+        ],
+        "init_phase": [
+          0.0
+        ],
+        "init_sidecar_frame": [
+          0
+        ],
+        "active_steps_per_env": [
+          49,
+          47,
+          47,
+          46,
+          41,
+          47,
+          49,
+          48
+        ],
+        "active0_all": true,
+        "dones_total": 8,
+        "first_done_active_total": 8,
+        "unfinished_active_total": 0,
+        "reset_event_total": 8,
+        "bad_total": 0,
+        "f0_range": [
+          391467,
+          391515
+        ],
+        "f1_range": [
+          391468,
+          391516
+        ],
+        "frame_local1_range": [
+          1,
+          49
+        ],
+        "frame_local1_matches_f1": true,
+        "init_reset_penetration_stats": [
+          32.0,
+          11.0,
+          3.0,
+          0.0
+        ],
+        "final_reset_penetration_stats": [
+          40.0,
+          15.0,
+          3.0,
+          0.0
+        ],
+        "contact_force_history_shape": [
+          49,
+          8,
+          9,
+          4,
+          3
+        ],
+        "contact_force_max_abs_fz": 616.913818359375,
+        "meas_flag_range": [
+          0.0,
+          1.0
+        ],
+        "ref_flag_true": 644,
+        "meas_flag_true": 720,
+        "link_err9_max": 1.040034532546997,
+        "solver_niter_range": [
+          1,
+          9
+        ],
+        "nefc_range": [
+          23,
+          119
+        ],
+        "overflow_max": 1536,
+        "nacon_range": [
+          24,
+          123
+        ],
+        "init_state": {
+          "init_ref_q_vs_qpos_joint_offset_max_abs": 0.09970006346702576,
+          "init_joint_offset_nonzero_std": 0.050529759377241135,
+          "init_root_xy_offset_max_abs_m": 0.049041748046875,
+          "init_root_z_offset_max_abs_m": 0.005915462970733643,
+          "init_qvel_nonzero_std": 0.11837401241064072,
+          "init_ref_link_pos_finite": true,
+          "init_meas_link_pos_finite": true,
+          "init_target_b_valid_true": 16,
+          "init_target_exists_true": 16,
+          "init_ref_flag_true": 16,
+          "init_meas_flag_true": 0
+        },
+        "perturbations": {
+          "init_odo_drift_std": 0.024092327803373337,
+          "init_odo_drift_xy_norm_max": 0.04916803166270256,
+          "init_odo_drift_z_abs_max": 0.04936036467552185,
+          "init_odo_delay_range": [
+            0.05723791942000389,
+            0.0994015783071518
+          ],
+          "init_xi_dyn_std": 0.008690731599926949,
+          "init_encoder_bias_std": 0.00887758657336235,
+          "xi_dyn_std": 0.5231451392173767,
+          "odo_drift_std": 0.0242775846272707,
+          "odo_delay_range": [
+            0.05378137156367302,
+            0.0994015783071518
+          ],
+          "actuator_lags_range": [
+            0.0,
+            4.0
+          ],
+          "encoder_bias_std": 0.008877587504684925
+        },
+        "action_noise": {
+          "a_eps_std": 1.0008749961853027,
+          "a_eps_max_abs": 3.8850796222686768,
+          "a_applied_eq_clamp_a_pre_plus_0.1_a_eps_max_abs_diff": 0.0,
+          "a_applied_min_max": [
+            -2.4444515705108643,
+            5.042220115661621
+          ],
+          "trainer_noise_std_units_range": [
+            0.1402645856142044,
+            0.2190185785293579
+          ]
+        },
+        "observation_noise": {
+          "noise_base_ang_vel": {
+            "std": 0.02910514548420906,
+            "max_abs": 0.04996234178543091,
+            "within_expected_bound": true
+          },
+          "noise_projected_gravity": {
+            "std": 0.007328694686293602,
+            "max_abs": 0.012494564056396484,
+            "within_expected_bound": true
+          },
+          "noise_joint_pos": {
+            "std": 0.005780140869319439,
+            "max_abs": 0.009999990463256836,
+            "within_expected_bound": true
+          },
+          "noise_joint_vel": {
+            "std": 0.862087607383728,
+            "max_abs": 1.4999938011169434,
+            "within_expected_bound": true
+          },
+          "noise_tracker_height_scan": {
+            "std": 0.05780312418937683,
+            "max_abs": 0.09999710321426392,
+            "within_expected_bound": true
+          },
+          "noise_contact_targets": {
+            "std": 0.02714826539158821,
+            "max_abs": 0.09999740123748779,
+            "within_expected_bound": true
+          },
+          "noise_goal_command": {
+            "std": 0.11561223119497299,
+            "max_abs": 0.1997697949409485,
+            "within_expected_bound": true
+          }
+        },
+        "trajectory": {
+          "qpos_finite": true,
+          "qvel_finite": true,
+          "ctrl_finite": true,
+          "joint_pos_target_finite": true,
+          "trajectory_episode_ends_first_done": 8,
+          "traj_steps": 49,
+          "envs": 8
+        }
+      }
+    },
+    "A831_2000": {
+      "dir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_2000",
+      "errors": [],
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "n_errors": 0
+      },
+      "supervisor": {
+        "status": "returned",
+        "exitcode": 0,
+        "timed_out": false,
+        "paused_detected": null,
+        "wall_s": 218.06727838516235,
+        "time_limit_s": 650.0
+      },
+      "run_meta": {
+        "status": "returned",
+        "error": null,
+        "seed": 42,
+        "pythonhashseed": "42",
+        "eval_tracker_unchanged": true,
+        "isolation": {
+          "ok": true,
+          "checks": {
+            "pythonpath_is_only_metadata_hook": true,
+            "sitecustomize_is_metadata_hook": true,
+            "no_training_hook_sys_path": true,
+            "no_training_hook_env": true,
+            "no_training_hook_modules": true,
+            "metadata_hook_untouched_sha": true
+          },
+          "pythonpath": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook",
+          "sitecustomize_file": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+          "bad_sys_path": [],
+          "training_hook_env": {},
+          "loaded_training_modules": [],
+          "pythonhashseed": "42",
+          "acp_dataset": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+          "wandb_mode": "disabled"
+        },
+        "observed_seed": {
+          "cfg_seed_assigned": 42,
+          "cfg_seed_after_init": 42
+        },
+        "wall_s": 214.44168186187744,
+        "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_2000.pt",
+        "model_sha256": null,
+        "acp_state_sha256": "e7fd422c43ac340d61c6ce379c9845ffc616dc217c31755f4f033d5c3d8ff0f9",
+        "gpu_processes_before": [
+          "964562, 593 MiB"
+        ],
+        "gpu_processes_after": [
+          "964562, 593 MiB",
+          "1210764, 4636 MiB"
+        ]
+      },
+      "seed_sidecar": {
+        "seed": 42,
+        "pythonhashseed": "42",
+        "noise": 0.1,
+        "node": "A831_2000"
+      },
+      "metadata_cache": {
+        "total_metadata_loads": 815,
+        "hits": 814,
+        "misses": 1,
+        "lossless_verified": true,
+        "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+        "canonical_equal": true
+      },
+      "patch_proof": {
+        "upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+        "strip_equals_original": true
+      },
+      "native_scores": {
+        "task": "Instinct-ACP-Track-G1-v1",
+        "mode": "robust",
+        "overall": {
+          "survive": 0.0,
+          "success": 0.0,
+          "strict_success": 0.0,
+          "label_agreement": 0.961527407169342
+        },
+        "clip": "box_jump_on_180_001__A361",
+        "family": "stepping",
+        "episodes": 8,
+        "unfinished": 0,
+        "survive": 0.0,
+        "success": 0.0,
+        "strict_success": 0.0,
+        "max_xy_median": 0.10003997385501862,
+        "label_agreement": 0.961527407169342,
+        "onset_err_median": 0.058430153876543045,
+        "onset_err_p90": 0.31817394495010376
+      },
+      "checkpoint": {
+        "model": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_2000.pt",
+        "model_expected": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_2000.pt",
+        "model_hash_match": true,
+        "sidecar": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/acp_state_2000.pt",
+        "sidecar_expected": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/acp_state_2000.pt",
+        "sidecar_hash_match": true,
+        "model_sha256": "3371b31241447a9ba6b37f7032258b05b087df0df22366f6859e3fc4de9f5528",
+        "sidecar_sha256": "e7fd422c43ac340d61c6ce379c9845ffc616dc217c31755f4f033d5c3d8ff0f9"
+      },
+      "capture_meta": {
+        "steps_used": 49,
+        "errors": [],
+        "npz_sha_match": true,
+        "batch_clips": [
+          831
+        ],
+        "batch_end": {
+          "steps_total": 49,
+          "reset_calls_after_init": 3,
+          "wall_s_since_ready": 3.427319288253784
+        },
+        "runner_subset": {
+          "mode": "robust",
+          "noise_arg": 0.1,
+          "episodes_arg": 8,
+          "num_envs_arg": 8,
+          "max_steps_arg": 2500,
+          "seed_cfg": 42,
+          "xy_end": 0.5,
+          "xy_max": 1.0,
+          "z_end": 0.1,
+          "strict_eps": 0.35,
+          "get_up_xy": false,
+          "auto_reset": false,
+          "selected_clip_indices": [
+            831
+          ],
+          "selected_clip_names": [
+            "box_jump_on_180_001__A361"
+          ],
+          "selected_clip_families": [
+            "stepping"
+          ]
+        }
+      },
+      "capture_arrays": {
+        "num_arrays": 126,
+        "T": 49,
+        "N": 8,
+        "all_float_arrays_finite": true,
+        "init_motion_ids": [
+          831
+        ],
+        "env_clip_global": [
+          831
+        ],
+        "motion_id": [
+          831
+        ],
+        "init_frame": [
+          391467
+        ],
+        "init_frame_local": [
+          0
+        ],
+        "init_phase": [
+          0.0
+        ],
+        "init_sidecar_frame": [
+          0
+        ],
+        "active_steps_per_env": [
+          49,
+          47,
+          48,
+          49,
+          47,
+          49,
+          49,
+          49
+        ],
+        "active0_all": true,
+        "dones_total": 8,
+        "first_done_active_total": 8,
+        "unfinished_active_total": 0,
+        "reset_event_total": 8,
+        "bad_total": 0,
+        "f0_range": [
+          391467,
+          391515
+        ],
+        "f1_range": [
+          391468,
+          391516
+        ],
+        "frame_local1_range": [
+          1,
+          49
+        ],
+        "frame_local1_matches_f1": true,
+        "init_reset_penetration_stats": [
+          32.0,
+          11.0,
+          3.0,
+          0.0
+        ],
+        "final_reset_penetration_stats": [
+          40.0,
+          15.0,
+          3.0,
+          0.0
+        ],
+        "contact_force_history_shape": [
+          49,
+          8,
+          9,
+          4,
+          3
+        ],
+        "contact_force_max_abs_fz": 684.124755859375,
+        "meas_flag_range": [
+          0.0,
+          1.0
+        ],
+        "ref_flag_true": 618,
+        "meas_flag_true": 707,
+        "link_err9_max": 0.9412400722503662,
+        "solver_niter_range": [
+          1,
+          10
+        ],
+        "nefc_range": [
+          23,
+          119
+        ],
+        "overflow_max": 1536,
+        "nacon_range": [
+          18,
+          118
+        ],
+        "init_state": {
+          "init_ref_q_vs_qpos_joint_offset_max_abs": 0.09970006346702576,
+          "init_joint_offset_nonzero_std": 0.050529759377241135,
+          "init_root_xy_offset_max_abs_m": 0.049041748046875,
+          "init_root_z_offset_max_abs_m": 0.005915462970733643,
+          "init_qvel_nonzero_std": 0.11837401241064072,
+          "init_ref_link_pos_finite": true,
+          "init_meas_link_pos_finite": true,
+          "init_target_b_valid_true": 16,
+          "init_target_exists_true": 16,
+          "init_ref_flag_true": 16,
+          "init_meas_flag_true": 0
+        },
+        "perturbations": {
+          "init_odo_drift_std": 0.024092327803373337,
+          "init_odo_drift_xy_norm_max": 0.04916803166270256,
+          "init_odo_drift_z_abs_max": 0.04936036467552185,
+          "init_odo_delay_range": [
+            0.05723791942000389,
+            0.0994015783071518
+          ],
+          "init_xi_dyn_std": 0.008690731599926949,
+          "init_encoder_bias_std": 0.00887758657336235,
+          "xi_dyn_std": 0.5251560211181641,
+          "odo_drift_std": 0.024200698360800743,
+          "odo_delay_range": [
+            0.05152973160147667,
+            0.0994015783071518
+          ],
+          "actuator_lags_range": [
+            0.0,
+            4.0
+          ],
+          "encoder_bias_std": 0.008877587504684925
+        },
+        "action_noise": {
+          "a_eps_std": 1.012062907218933,
+          "a_eps_max_abs": 3.8850796222686768,
+          "a_applied_eq_clamp_a_pre_plus_0.1_a_eps_max_abs_diff": 0.0,
+          "a_applied_min_max": [
+            -6.789421558380127,
+            6.220519542694092
+          ],
+          "trainer_noise_std_units_range": [
+            0.1402645856142044,
+            0.2190185785293579
+          ]
+        },
+        "observation_noise": {
+          "noise_base_ang_vel": {
+            "std": 0.028733128681778908,
+            "max_abs": 0.04996234178543091,
+            "within_expected_bound": true
+          },
+          "noise_projected_gravity": {
+            "std": 0.0073343501426279545,
+            "max_abs": 0.012494564056396484,
+            "within_expected_bound": true
+          },
+          "noise_joint_pos": {
+            "std": 0.00576874939724803,
+            "max_abs": 0.009999983012676239,
+            "within_expected_bound": true
+          },
+          "noise_joint_vel": {
+            "std": 0.8595890998840332,
+            "max_abs": 1.4999938011169434,
+            "within_expected_bound": true
+          },
+          "noise_tracker_height_scan": {
+            "std": 0.05772966891527176,
+            "max_abs": 0.09999710321426392,
+            "within_expected_bound": true
+          },
+          "noise_contact_targets": {
+            "std": 0.027264345437288284,
+            "max_abs": 0.09999740123748779,
+            "within_expected_bound": true
+          },
+          "noise_goal_command": {
+            "std": 0.11543774604797363,
+            "max_abs": 0.1997697949409485,
+            "within_expected_bound": true
+          }
+        },
+        "trajectory": {
+          "qpos_finite": true,
+          "qvel_finite": true,
+          "ctrl_finite": true,
+          "joint_pos_target_finite": true,
+          "trajectory_episode_ends_first_done": 8,
+          "traj_steps": 49,
+          "envs": 8
+        }
+      }
+    },
+    "A831_3000": {
+      "dir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_3000",
+      "errors": [],
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "n_errors": 0
+      },
+      "supervisor": {
+        "status": "returned",
+        "exitcode": 0,
+        "timed_out": false,
+        "paused_detected": null,
+        "wall_s": 232.1199722290039,
+        "time_limit_s": 650.0
+      },
+      "run_meta": {
+        "status": "returned",
+        "error": null,
+        "seed": 42,
+        "pythonhashseed": "42",
+        "eval_tracker_unchanged": true,
+        "isolation": {
+          "ok": true,
+          "checks": {
+            "pythonpath_is_only_metadata_hook": true,
+            "sitecustomize_is_metadata_hook": true,
+            "no_training_hook_sys_path": true,
+            "no_training_hook_env": true,
+            "no_training_hook_modules": true,
+            "metadata_hook_untouched_sha": true
+          },
+          "pythonpath": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook",
+          "sitecustomize_file": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+          "bad_sys_path": [],
+          "training_hook_env": {},
+          "loaded_training_modules": [],
+          "pythonhashseed": "42",
+          "acp_dataset": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+          "wandb_mode": "disabled"
+        },
+        "observed_seed": {
+          "cfg_seed_assigned": 42,
+          "cfg_seed_after_init": 42
+        },
+        "wall_s": 228.92559790611267,
+        "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_3000.pt",
+        "model_sha256": null,
+        "acp_state_sha256": "f2a3a1541adb55ad35c90f4fd88ea0de2e77035346f9675b6d4a1c3a98a51c78",
+        "gpu_processes_before": [
+          "964562, 593 MiB"
+        ],
+        "gpu_processes_after": [
+          "964562, 593 MiB",
+          "1222889, 4636 MiB"
+        ]
+      },
+      "seed_sidecar": {
+        "seed": 42,
+        "pythonhashseed": "42",
+        "noise": 0.1,
+        "node": "A831_3000"
+      },
+      "metadata_cache": {
+        "total_metadata_loads": 815,
+        "hits": 814,
+        "misses": 1,
+        "lossless_verified": true,
+        "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+        "canonical_equal": true
+      },
+      "patch_proof": {
+        "upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+        "strip_equals_original": true
+      },
+      "native_scores": {
+        "task": "Instinct-ACP-Track-G1-v1",
+        "mode": "robust",
+        "overall": {
+          "survive": 0.375,
+          "success": 0.375,
+          "strict_success": 0.25,
+          "label_agreement": 0.9711975455284119
+        },
+        "clip": "box_jump_on_180_001__A361",
+        "family": "stepping",
+        "episodes": 8,
+        "unfinished": 0,
+        "survive": 0.375,
+        "success": 0.375,
+        "strict_success": 0.25,
+        "max_xy_median": 0.3316415846347809,
+        "label_agreement": 0.9711975455284119,
+        "onset_err_median": 0.12234283983707428,
+        "onset_err_p90": 0.29907870292663574
+      },
+      "checkpoint": {
+        "model": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_3000.pt",
+        "model_expected": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_3000.pt",
+        "model_hash_match": true,
+        "sidecar": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/acp_state_3000.pt",
+        "sidecar_expected": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/acp_state_3000.pt",
+        "sidecar_hash_match": true,
+        "model_sha256": "5484a09d541131622e5826aa470bc7af5969e901a5e70e6098cb575f8f426bc1",
+        "sidecar_sha256": "f2a3a1541adb55ad35c90f4fd88ea0de2e77035346f9675b6d4a1c3a98a51c78"
+      },
+      "capture_meta": {
+        "steps_used": 217,
+        "errors": [],
+        "npz_sha_match": true,
+        "batch_clips": [
+          831
+        ],
+        "batch_end": {
+          "steps_total": 217,
+          "reset_calls_after_init": 10,
+          "wall_s_since_ready": 13.315966844558716
+        },
+        "runner_subset": {
+          "mode": "robust",
+          "noise_arg": 0.1,
+          "episodes_arg": 8,
+          "num_envs_arg": 8,
+          "max_steps_arg": 2500,
+          "seed_cfg": 42,
+          "xy_end": 0.5,
+          "xy_max": 1.0,
+          "z_end": 0.1,
+          "strict_eps": 0.35,
+          "get_up_xy": false,
+          "auto_reset": false,
+          "selected_clip_indices": [
+            831
+          ],
+          "selected_clip_names": [
+            "box_jump_on_180_001__A361"
+          ],
+          "selected_clip_families": [
+            "stepping"
+          ]
+        }
+      },
+      "capture_arrays": {
+        "num_arrays": 126,
+        "T": 217,
+        "N": 8,
+        "all_float_arrays_finite": true,
+        "init_motion_ids": [
+          831
+        ],
+        "env_clip_global": [
+          831
+        ],
+        "motion_id": [
+          831
+        ],
+        "init_frame": [
+          391467
+        ],
+        "init_frame_local": [
+          0
+        ],
+        "init_phase": [
+          0.0
+        ],
+        "init_sidecar_frame": [
+          0
+        ],
+        "active_steps_per_env": [
+          94,
+          43,
+          67,
+          217,
+          70,
+          217,
+          217,
+          78
+        ],
+        "active0_all": true,
+        "dones_total": 12,
+        "first_done_active_total": 8,
+        "unfinished_active_total": 0,
+        "reset_event_total": 12,
+        "bad_total": 0,
+        "f0_range": [
+          391467,
+          391683
+        ],
+        "f1_range": [
+          391468,
+          391683
+        ],
+        "frame_local1_range": [
+          1,
+          216
+        ],
+        "frame_local1_matches_f1": true,
+        "init_reset_penetration_stats": [
+          32.0,
+          11.0,
+          3.0,
+          0.0
+        ],
+        "final_reset_penetration_stats": [
+          44.0,
+          19.0,
+          5.0,
+          0.0
+        ],
+        "contact_force_history_shape": [
+          217,
+          8,
+          9,
+          4,
+          3
+        ],
+        "contact_force_max_abs_fz": 1487.8377685546875,
+        "meas_flag_range": [
+          0.0,
+          1.0
+        ],
+        "ref_flag_true": 2900,
+        "meas_flag_true": 2833,
+        "link_err9_max": 1.0422732830047607,
+        "solver_niter_range": [
+          1,
+          10
+        ],
+        "nefc_range": [
+          23,
+          147
+        ],
+        "overflow_max": 1536,
+        "nacon_range": [
+          0,
+          150
+        ],
+        "init_state": {
+          "init_ref_q_vs_qpos_joint_offset_max_abs": 0.09970006346702576,
+          "init_joint_offset_nonzero_std": 0.050529759377241135,
+          "init_root_xy_offset_max_abs_m": 0.049041748046875,
+          "init_root_z_offset_max_abs_m": 0.005915462970733643,
+          "init_qvel_nonzero_std": 0.11837401241064072,
+          "init_ref_link_pos_finite": true,
+          "init_meas_link_pos_finite": true,
+          "init_target_b_valid_true": 16,
+          "init_target_exists_true": 16,
+          "init_ref_flag_true": 16,
+          "init_meas_flag_true": 0
+        },
+        "perturbations": {
+          "init_odo_drift_std": 0.024092327803373337,
+          "init_odo_drift_xy_norm_max": 0.04916803166270256,
+          "init_odo_drift_z_abs_max": 0.04936036467552185,
+          "init_odo_delay_range": [
+            0.05723791942000389,
+            0.0994015783071518
+          ],
+          "init_xi_dyn_std": 0.008690731599926949,
+          "init_encoder_bias_std": 0.00887758657336235,
+          "xi_dyn_std": 0.6033403277397156,
+          "odo_drift_std": 0.022393392398953438,
+          "odo_delay_range": [
+            0.0511649064719677,
+            0.0994015783071518
+          ],
+          "actuator_lags_range": [
+            0.0,
+            4.0
+          ],
+          "encoder_bias_std": 0.00887758657336235
+        },
+        "action_noise": {
+          "a_eps_std": 1.0082446336746216,
+          "a_eps_max_abs": 4.194985389709473,
+          "a_applied_eq_clamp_a_pre_plus_0.1_a_eps_max_abs_diff": 0.0,
+          "a_applied_min_max": [
+            -12.299375534057617,
+            11.69872760772705
+          ],
+          "trainer_noise_std_units_range": [
+            0.1402645856142044,
+            0.2190185785293579
+          ]
+        },
+        "observation_noise": {
+          "noise_base_ang_vel": {
+            "std": 0.02877018228173256,
+            "max_abs": 0.04999047517776489,
+            "within_expected_bound": true
+          },
+          "noise_projected_gravity": {
+            "std": 0.007250270340591669,
+            "max_abs": 0.012498617172241211,
+            "within_expected_bound": true
+          },
+          "noise_joint_pos": {
+            "std": 0.005804046988487244,
+            "max_abs": 0.009999990463256836,
+            "within_expected_bound": true
+          },
+          "noise_joint_vel": {
+            "std": 0.8698016405105591,
+            "max_abs": 1.4999938011169434,
+            "within_expected_bound": true
+          },
+          "noise_tracker_height_scan": {
+            "std": 0.05780889838933945,
+            "max_abs": 0.09999972581863403,
+            "within_expected_bound": true
+          },
+          "noise_contact_targets": {
+            "std": 0.019635237753391266,
+            "max_abs": 0.09999740123748779,
+            "within_expected_bound": true
+          },
+          "noise_goal_command": {
+            "std": 0.11465263366699219,
+            "max_abs": 0.19993619620800018,
+            "within_expected_bound": true
+          }
+        },
+        "trajectory": {
+          "qpos_finite": true,
+          "qvel_finite": true,
+          "ctrl_finite": true,
+          "joint_pos_target_finite": true,
+          "trajectory_episode_ends_first_done": 8,
+          "traj_steps": 217,
+          "envs": 8
+        }
+      }
+    },
+    "H0_3000": {
+      "dir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/H0_3000",
+      "errors": [],
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "n_errors": 0
+      },
+      "supervisor": {
+        "status": "returned",
+        "exitcode": 0,
+        "timed_out": false,
+        "paused_detected": null,
+        "wall_s": 219.6271538734436,
+        "time_limit_s": 600.0
+      },
+      "run_meta": {
+        "status": "returned",
+        "error": null,
+        "seed": 42,
+        "pythonhashseed": "42",
+        "eval_tracker_unchanged": true,
+        "isolation": {
+          "ok": true,
+          "checks": {
+            "pythonpath_is_only_metadata_hook": true,
+            "sitecustomize_is_metadata_hook": true,
+            "no_training_hook_sys_path": true,
+            "no_training_hook_env": true,
+            "no_training_hook_modules": true,
+            "metadata_hook_untouched_sha": true
+          },
+          "pythonpath": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook",
+          "sitecustomize_file": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+          "bad_sys_path": [],
+          "training_hook_env": {},
+          "loaded_training_modules": [],
+          "pythonhashseed": "42",
+          "acp_dataset": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+          "wandb_mode": "disabled"
+        },
+        "observed_seed": {
+          "cfg_seed_assigned": 42,
+          "cfg_seed_after_init": 42
+        },
+        "wall_s": 216.10969829559326,
+        "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_3000.pt",
+        "model_sha256": null,
+        "acp_state_sha256": "eee4488144ff7ad8de66ed220be11ea918bfa9d72f840eab671e49295e5641aa",
+        "gpu_processes_before": [
+          "964562, 593 MiB"
+        ],
+        "gpu_processes_after": [
+          "964562, 593 MiB",
+          "1237269, 4636 MiB"
+        ]
+      },
+      "seed_sidecar": {
+        "seed": 42,
+        "pythonhashseed": "42",
+        "noise": 0.1,
+        "node": "H0_3000"
+      },
+      "metadata_cache": {
+        "total_metadata_loads": 815,
+        "hits": 814,
+        "misses": 1,
+        "lossless_verified": true,
+        "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+        "canonical_equal": true
+      },
+      "patch_proof": {
+        "upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+        "strip_equals_original": true
+      },
+      "native_scores": {
+        "task": "Instinct-ACP-Track-G1-v1",
+        "mode": "robust",
+        "overall": {
+          "survive": 0.0,
+          "success": 0.0,
+          "strict_success": 0.0,
+          "label_agreement": 0.9163058996200562
+        },
+        "clip": "box_jump_on_180_001__A361",
+        "family": "stepping",
+        "episodes": 8,
+        "unfinished": 0,
+        "survive": 0.0,
+        "success": 0.0,
+        "strict_success": 0.0,
+        "max_xy_median": 0.12481172382831573,
+        "label_agreement": 0.9163058996200562,
+        "onset_err_median": 0.13558372855186462,
+        "onset_err_p90": 0.20958951115608215
+      },
+      "checkpoint": {
+        "model": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_3000.pt",
+        "model_expected": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_3000.pt",
+        "model_hash_match": true,
+        "sidecar": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_3000.pt",
+        "sidecar_expected": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_3000.pt",
+        "sidecar_hash_match": true,
+        "model_sha256": "54afdca4fb402833df55ad7aa7156e85b9871f72266c397d05b7c75ab780318f",
+        "sidecar_sha256": "eee4488144ff7ad8de66ed220be11ea918bfa9d72f840eab671e49295e5641aa"
+      },
+      "capture_meta": {
+        "steps_used": 49,
+        "errors": [],
+        "npz_sha_match": true,
+        "batch_clips": [
+          831
+        ],
+        "batch_end": {
+          "steps_total": 49,
+          "reset_calls_after_init": 2,
+          "wall_s_since_ready": 3.6569273471832275
+        },
+        "runner_subset": {
+          "mode": "robust",
+          "noise_arg": 0.1,
+          "episodes_arg": 8,
+          "num_envs_arg": 8,
+          "max_steps_arg": 2500,
+          "seed_cfg": 42,
+          "xy_end": 0.5,
+          "xy_max": 1.0,
+          "z_end": 0.1,
+          "strict_eps": 0.35,
+          "get_up_xy": false,
+          "auto_reset": false,
+          "selected_clip_indices": [
+            831
+          ],
+          "selected_clip_names": [
+            "box_jump_on_180_001__A361"
+          ],
+          "selected_clip_families": [
+            "stepping"
+          ]
+        }
+      },
+      "capture_arrays": {
+        "num_arrays": 126,
+        "T": 49,
+        "N": 8,
+        "all_float_arrays_finite": true,
+        "init_motion_ids": [
+          831
+        ],
+        "env_clip_global": [
+          831
+        ],
+        "motion_id": [
+          831
+        ],
+        "init_frame": [
+          391467
+        ],
+        "init_frame_local": [
+          0
+        ],
+        "init_phase": [
+          0.0
+        ],
+        "init_sidecar_frame": [
+          0
+        ],
+        "active_steps_per_env": [
+          48,
+          48,
+          48,
+          49,
+          48,
+          48,
+          48,
+          48
+        ],
+        "active0_all": true,
+        "dones_total": 8,
+        "first_done_active_total": 8,
+        "unfinished_active_total": 0,
+        "reset_event_total": 8,
+        "bad_total": 0,
+        "f0_range": [
+          391467,
+          391515
+        ],
+        "f1_range": [
+          391468,
+          391516
+        ],
+        "frame_local1_range": [
+          1,
+          49
+        ],
+        "frame_local1_matches_f1": true,
+        "init_reset_penetration_stats": [
+          32.0,
+          11.0,
+          2.0,
+          0.0
+        ],
+        "final_reset_penetration_stats": [
+          40.0,
+          15.0,
+          2.0,
+          0.0
+        ],
+        "contact_force_history_shape": [
+          49,
+          8,
+          9,
+          4,
+          3
+        ],
+        "contact_force_max_abs_fz": 942.0768432617188,
+        "meas_flag_range": [
+          0.0,
+          1.0
+        ],
+        "ref_flag_true": 622,
+        "meas_flag_true": 630,
+        "link_err9_max": 0.9491369128227234,
+        "solver_niter_range": [
+          1,
+          10
+        ],
+        "nefc_range": [
+          23,
+          127
+        ],
+        "overflow_max": 1536,
+        "nacon_range": [
+          46,
+          90
+        ],
+        "init_state": {
+          "init_ref_q_vs_qpos_joint_offset_max_abs": 0.09937722235918045,
+          "init_joint_offset_nonzero_std": 0.05452318862080574,
+          "init_root_xy_offset_max_abs_m": 0.04571533203125,
+          "init_root_z_offset_max_abs_m": 0.006676375865936279,
+          "init_qvel_nonzero_std": 0.13595245778560638,
+          "init_ref_link_pos_finite": true,
+          "init_meas_link_pos_finite": true,
+          "init_target_b_valid_true": 16,
+          "init_target_exists_true": 16,
+          "init_ref_flag_true": 16,
+          "init_meas_flag_true": 0
+        },
+        "perturbations": {
+          "init_odo_drift_std": 0.030500376597046852,
+          "init_odo_drift_xy_norm_max": 0.04986735060811043,
+          "init_odo_drift_z_abs_max": 0.047917481511831284,
+          "init_odo_delay_range": [
+            0.05869472771883011,
+            0.0915321335196495
+          ],
+          "init_xi_dyn_std": 0.008690731599926949,
+          "init_encoder_bias_std": 0.00887758657336235,
+          "xi_dyn_std": 0.5784149765968323,
+          "odo_drift_std": 0.030448000878095627,
+          "odo_delay_range": [
+            0.05869472771883011,
+            0.09667379409074783
+          ],
+          "actuator_lags_range": [
+            0.0,
+            4.0
+          ],
+          "encoder_bias_std": 0.008877587504684925
+        },
+        "action_noise": {
+          "a_eps_std": 1.0050616264343262,
+          "a_eps_max_abs": 3.816446304321289,
+          "a_applied_eq_clamp_a_pre_plus_0.1_a_eps_max_abs_diff": 0.0,
+          "a_applied_min_max": [
+            -4.299077033996582,
+            8.545307159423828
+          ],
+          "trainer_noise_std_units_range": [
+            0.1402645856142044,
+            0.2190185785293579
+          ]
+        },
+        "observation_noise": {
+          "noise_base_ang_vel": {
+            "std": 0.02925463393330574,
+            "max_abs": 0.04989218711853027,
+            "within_expected_bound": true
+          },
+          "noise_projected_gravity": {
+            "std": 0.007106362842023373,
+            "max_abs": 0.012477338314056396,
+            "within_expected_bound": true
+          },
+          "noise_joint_pos": {
+            "std": 0.005710210185497999,
+            "max_abs": 0.009998051449656487,
+            "within_expected_bound": true
+          },
+          "noise_joint_vel": {
+            "std": 0.8659248352050781,
+            "max_abs": 1.4999977350234985,
+            "within_expected_bound": true
+          },
+          "noise_tracker_height_scan": {
+            "std": 0.057484496384859085,
+            "max_abs": 0.09999958425760269,
+            "within_expected_bound": true
+          },
+          "noise_contact_targets": {
+            "std": 0.02718762308359146,
+            "max_abs": 0.09993693232536316,
+            "within_expected_bound": true
+          },
+          "noise_goal_command": {
+            "std": 0.11601363122463226,
+            "max_abs": 0.19995981454849243,
+            "within_expected_bound": true
+          }
+        },
+        "trajectory": {
+          "qpos_finite": true,
+          "qvel_finite": true,
+          "ctrl_finite": true,
+          "joint_pos_target_finite": true,
+          "trajectory_episode_ends_first_done": 8,
+          "traj_steps": 49,
+          "envs": 8
+        }
+      }
+    },
+    "H0_30000": {
+      "dir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/H0_30000",
+      "errors": [],
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "n_errors": 0
+      },
+      "supervisor": {
+        "status": "returned",
+        "exitcode": 0,
+        "timed_out": false,
+        "paused_detected": null,
+        "wall_s": 217.11094522476196,
+        "time_limit_s": 600.0
+      },
+      "run_meta": {
+        "status": "returned",
+        "error": null,
+        "seed": 42,
+        "pythonhashseed": "42",
+        "eval_tracker_unchanged": true,
+        "isolation": {
+          "ok": true,
+          "checks": {
+            "pythonpath_is_only_metadata_hook": true,
+            "sitecustomize_is_metadata_hook": true,
+            "no_training_hook_sys_path": true,
+            "no_training_hook_env": true,
+            "no_training_hook_modules": true,
+            "metadata_hook_untouched_sha": true
+          },
+          "pythonpath": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook",
+          "sitecustomize_file": "/root/gpufree-data/ACP/artifacts/phase1/eval_queue/hook/sitecustomize.py",
+          "bad_sys_path": [],
+          "training_hook_env": {},
+          "loaded_training_modules": [],
+          "pythonhashseed": "42",
+          "acp_dataset": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+          "wandb_mode": "disabled"
+        },
+        "observed_seed": {
+          "cfg_seed_assigned": 42,
+          "cfg_seed_after_init": 42
+        },
+        "wall_s": 213.79147005081177,
+        "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+        "model_sha256": null,
+        "acp_state_sha256": "072ece2b18347a5cb0cdc612feceb83ba6f740f5a0b41386a67c33f922894628",
+        "gpu_processes_before": [
+          "964562, 593 MiB"
+        ],
+        "gpu_processes_after": [
+          "964562, 593 MiB",
+          "1251643, 4636 MiB"
+        ]
+      },
+      "seed_sidecar": {
+        "seed": 42,
+        "pythonhashseed": "42",
+        "noise": 0.1,
+        "node": "H0_30000"
+      },
+      "metadata_cache": {
+        "total_metadata_loads": 815,
+        "hits": 814,
+        "misses": 1,
+        "lossless_verified": true,
+        "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+        "canonical_equal": true
+      },
+      "patch_proof": {
+        "upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+        "strip_equals_original": true
+      },
+      "native_scores": {
+        "task": "Instinct-ACP-Track-G1-v1",
+        "mode": "robust",
+        "overall": {
+          "survive": 0.0,
+          "success": 0.0,
+          "strict_success": 0.0,
+          "label_agreement": 0.9055117964744568
+        },
+        "clip": "box_jump_on_180_001__A361",
+        "family": "stepping",
+        "episodes": 8,
+        "unfinished": 0,
+        "survive": 0.0,
+        "success": 0.0,
+        "strict_success": 0.0,
+        "max_xy_median": 0.13652192056179047,
+        "label_agreement": 0.9055117964744568,
+        "onset_err_median": 0.13406112790107727,
+        "onset_err_p90": 0.2677967846393585
+      },
+      "checkpoint": {
+        "model": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+        "model_expected": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/model_30000.pt",
+        "model_hash_match": true,
+        "sidecar": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_30000.pt",
+        "sidecar_expected": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/acp_state_30000.pt",
+        "sidecar_hash_match": true,
+        "model_sha256": "170a6a494614cbd22217336d5e08d75413f06ac5117bda9d9e0dc9a0fac1aec0",
+        "sidecar_sha256": "072ece2b18347a5cb0cdc612feceb83ba6f740f5a0b41386a67c33f922894628"
+      },
+      "capture_meta": {
+        "steps_used": 49,
+        "errors": [],
+        "npz_sha_match": true,
+        "batch_clips": [
+          831
+        ],
+        "batch_end": {
+          "steps_total": 49,
+          "reset_calls_after_init": 3,
+          "wall_s_since_ready": 3.622190475463867
+        },
+        "runner_subset": {
+          "mode": "robust",
+          "noise_arg": 0.1,
+          "episodes_arg": 8,
+          "num_envs_arg": 8,
+          "max_steps_arg": 2500,
+          "seed_cfg": 42,
+          "xy_end": 0.5,
+          "xy_max": 1.0,
+          "z_end": 0.1,
+          "strict_eps": 0.35,
+          "get_up_xy": false,
+          "auto_reset": false,
+          "selected_clip_indices": [
+            831
+          ],
+          "selected_clip_names": [
+            "box_jump_on_180_001__A361"
+          ],
+          "selected_clip_families": [
+            "stepping"
+          ]
+        }
+      },
+      "capture_arrays": {
+        "num_arrays": 126,
+        "T": 49,
+        "N": 8,
+        "all_float_arrays_finite": true,
+        "init_motion_ids": [
+          831
+        ],
+        "env_clip_global": [
+          831
+        ],
+        "motion_id": [
+          831
+        ],
+        "init_frame": [
+          391467
+        ],
+        "init_frame_local": [
+          0
+        ],
+        "init_phase": [
+          0.0
+        ],
+        "init_sidecar_frame": [
+          0
+        ],
+        "active_steps_per_env": [
+          48,
+          49,
+          49,
+          46,
+          48,
+          49,
+          46,
+          46
+        ],
+        "active0_all": true,
+        "dones_total": 8,
+        "first_done_active_total": 8,
+        "unfinished_active_total": 0,
+        "reset_event_total": 8,
+        "bad_total": 0,
+        "f0_range": [
+          391467,
+          391515
+        ],
+        "f1_range": [
+          391468,
+          391516
+        ],
+        "frame_local1_range": [
+          1,
+          49
+        ],
+        "frame_local1_matches_f1": true,
+        "init_reset_penetration_stats": [
+          32.0,
+          14.0,
+          2.0,
+          0.0
+        ],
+        "final_reset_penetration_stats": [
+          40.0,
+          19.0,
+          3.0,
+          0.0
+        ],
+        "contact_force_history_shape": [
+          49,
+          8,
+          9,
+          4,
+          3
+        ],
+        "contact_force_max_abs_fz": 1961.050048828125,
+        "meas_flag_range": [
+          0.0,
+          1.0
+        ],
+        "ref_flag_true": 630,
+        "meas_flag_true": 521,
+        "link_err9_max": 1.0012093782424927,
+        "solver_niter_range": [
+          1,
+          10
+        ],
+        "nefc_range": [
+          23,
+          119
+        ],
+        "overflow_max": 1024,
+        "nacon_range": [
+          34,
+          105
+        ],
+        "init_state": {
+          "init_ref_q_vs_qpos_joint_offset_max_abs": 0.09937722235918045,
+          "init_joint_offset_nonzero_std": 0.05452318862080574,
+          "init_root_xy_offset_max_abs_m": 0.04571533203125,
+          "init_root_z_offset_max_abs_m": 0.006676375865936279,
+          "init_qvel_nonzero_std": 0.13595245778560638,
+          "init_ref_link_pos_finite": true,
+          "init_meas_link_pos_finite": true,
+          "init_target_b_valid_true": 16,
+          "init_target_exists_true": 16,
+          "init_ref_flag_true": 16,
+          "init_meas_flag_true": 0
+        },
+        "perturbations": {
+          "init_odo_drift_std": 0.030500376597046852,
+          "init_odo_drift_xy_norm_max": 0.04986735060811043,
+          "init_odo_drift_z_abs_max": 0.047917481511831284,
+          "init_odo_delay_range": [
+            0.05869472771883011,
+            0.0915321335196495
+          ],
+          "init_xi_dyn_std": 0.008690731599926949,
+          "init_encoder_bias_std": 0.00887758657336235,
+          "xi_dyn_std": 0.5787503123283386,
+          "odo_drift_std": 0.030521709471940994,
+          "odo_delay_range": [
+            0.05296584591269493,
+            0.0915321335196495
+          ],
+          "actuator_lags_range": [
+            0.0,
+            4.0
+          ],
+          "encoder_bias_std": 0.008877587504684925
+        },
+        "action_noise": {
+          "a_eps_std": 1.0048213005065918,
+          "a_eps_max_abs": 3.816446304321289,
+          "a_applied_eq_clamp_a_pre_plus_0.1_a_eps_max_abs_diff": 0.0,
+          "a_applied_min_max": [
+            -6.357223033905029,
+            8.43293285369873
+          ],
+          "trainer_noise_std_units_range": [
+            0.1402645856142044,
+            0.2190185785293579
+          ]
+        },
+        "observation_noise": {
+          "noise_base_ang_vel": {
+            "std": 0.029262322932481766,
+            "max_abs": 0.04989218711853027,
+            "within_expected_bound": true
+          },
+          "noise_projected_gravity": {
+            "std": 0.007124465890228748,
+            "max_abs": 0.012477338314056396,
+            "within_expected_bound": true
+          },
+          "noise_joint_pos": {
+            "std": 0.005710799712687731,
+            "max_abs": 0.009998053312301636,
+            "within_expected_bound": true
+          },
+          "noise_joint_vel": {
+            "std": 0.8672918081283569,
+            "max_abs": 1.4999977350234985,
+            "within_expected_bound": true
+          },
+          "noise_tracker_height_scan": {
+            "std": 0.05765540525317192,
+            "max_abs": 0.09999958425760269,
+            "within_expected_bound": true
+          },
+          "noise_contact_targets": {
+            "std": 0.027345318347215652,
+            "max_abs": 0.09993693232536316,
+            "within_expected_bound": true
+          },
+          "noise_goal_command": {
+            "std": 0.11556120961904526,
+            "max_abs": 0.19995981454849243,
+            "within_expected_bound": true
+          }
+        },
+        "trajectory": {
+          "qpos_finite": true,
+          "qvel_finite": true,
+          "ctrl_finite": true,
+          "joint_pos_target_finite": true,
+          "trajectory_episode_ends_first_done": 8,
+          "traj_steps": 49,
+          "envs": 8
+        }
+      }
+    }
+  },
+  "errors": [],
+  "sequence": {
+    "status": "completed",
+    "elapsed_s": 1154.9866242408752,
+    "hard_limit_s": 2021.0,
+    "exit_reserve_s": 60.0,
+    "prior_gpu_used_s": 7338.596836805344,
+    "cumulative_gpu_wall_s": 8493.583461046219,
+    "within_hard_limit": true,
+    "mandatory_ok": {
+      "A831_1000": true,
+      "A831_2000": true,
+      "A831_3000": true
+    },
+    "attempts": [
+      {
+        "node": "A831_1000",
+        "state": "completed",
+        "timeout_s": 650.0,
+        "wall_actual_s": 225.57227778434753,
+        "supervisor_wall_s": 225.0778284072876,
+        "validation_ok": true,
+        "validation_errors": []
+      },
+      {
+        "node": "A831_2000",
+        "state": "completed",
+        "timeout_s": 650.0,
+        "wall_actual_s": 218.7264142036438,
+        "supervisor_wall_s": 218.06727838516235,
+        "validation_ok": true,
+        "validation_errors": []
+      },
+      {
+        "node": "A831_3000",
+        "state": "completed",
+        "timeout_s": 650.0,
+        "wall_actual_s": 232.61180210113525,
+        "supervisor_wall_s": 232.1199722290039,
+        "validation_ok": true,
+        "validation_errors": []
+      },
+      {
+        "node": "H0_3000",
+        "state": "completed",
+        "timeout_s": 600.0,
+        "wall_actual_s": 220.12306308746338,
+        "supervisor_wall_s": 219.6271538734436,
+        "validation_ok": true,
+        "validation_errors": []
+      },
+      {
+        "node": "H0_30000",
+        "state": "completed",
+        "timeout_s": 600.0,
+        "wall_actual_s": 217.71361303329468,
+        "supervisor_wall_s": 217.11094522476196,
+        "validation_ok": true,
+        "validation_errors": []
+      }
+    ],
+    "skipped": [],
+    "state_gates": {
+      "state_gate_before_A831_1000": {
+        "ok": true,
+        "reason": "ok",
+        "elapsed_s": 38.7406210899353,
+        "status": "RUNNING",
+        "pause_reason": "",
+        "quota_exhausted_agent": null,
+        "a831_gpu_limit_s": 9360,
+        "a831_gpu_used_s": 7338.596836805344
+      },
+      "state_gate_before_A831_2000": {
+        "ok": true,
+        "reason": "ok",
+        "elapsed_s": 264.5866582393646,
+        "status": "RUNNING",
+        "pause_reason": "",
+        "quota_exhausted_agent": null,
+        "a831_gpu_limit_s": 9360,
+        "a831_gpu_used_s": 7338.596836805344
+      },
+      "state_gate_before_A831_3000": {
+        "ok": true,
+        "reason": "ok",
+        "elapsed_s": 483.58729887008667,
+        "status": "RUNNING",
+        "pause_reason": "",
+        "quota_exhausted_agent": null,
+        "a831_gpu_limit_s": 9360,
+        "a831_gpu_used_s": 7338.596836805344
+      },
+      "state_gate_before_H0_3000": {
+        "ok": true,
+        "reason": "ok",
+        "elapsed_s": 716.4868814945221,
+        "status": "RUNNING",
+        "pause_reason": "",
+        "quota_exhausted_agent": null,
+        "a831_gpu_limit_s": 9360,
+        "a831_gpu_used_s": 7338.596836805344
+      },
+      "state_gate_before_H0_30000": {
+        "ok": true,
+        "reason": "ok",
+        "elapsed_s": 936.8922297954559,
+        "status": "RUNNING",
+        "pause_reason": "",
+        "quota_exhausted_agent": null,
+        "a831_gpu_limit_s": 9360,
+        "a831_gpu_used_s": 7338.596836805344
+      }
+    },
+    "orca_checks": {
+      "orca_check_before_A831_1000": {
+        "ok": true,
+        "reason": "ok"
+      },
+      "orca_check_before_A831_2000": {
+        "ok": true,
+        "reason": "ok"
+      },
+      "orca_check_before_A831_3000": {
+        "ok": true,
+        "reason": "ok"
+      },
+      "orca_check_before_H0_3000": {
+        "ok": true,
+        "reason": "ok"
+      },
+      "orca_check_before_H0_30000": {
+        "ok": true,
+        "reason": "ok"
+      }
+    },
+    "gpu_before": {
+      "ok": true,
+      "compute_apps": [
+        "964562, [Not Found], 593 MiB"
+      ],
+      "gpu": [
+        "0, NVIDIA GeForce RTX 4090, 674 MiB, 24564 MiB, 2 %"
+      ]
+    },
+    "gpu_after": {
+      "ok": true,
+      "compute_apps": [
+        "964562, [Not Found], 593 MiB"
+      ],
+      "gpu": [
+        "0, NVIDIA GeForce RTX 4090, 674 MiB, 24564 MiB, 3 %"
+      ]
+    }
+  },
+  "budget": {
+    "extra_hard_limit_s": 2021.0,
+    "extra_used_wall_s": 1154.9866242408752,
+    "within_extra_limit": true,
+    "prior_gpu_used_s": 7338.596836805344,
+    "cumulative_gpu_wall_s": 8493.583461046219,
+    "gpu_limit_s": 9360.0,
+    "remaining_gpu_s": 866.4165389537811,
+    "sum_node_supervisor_wall_s": 1112.0031781196594,
+    "failures": []
+  },
+  "evidence_integrity": {
+    "eval_tracker_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+    "metadata_hook_sha256": "b1642e61c8f2e552e0125f456fbadd578112870461fdef535d0bf594a9a557ae",
+    "E_script_sha256": "cd98bc6eba13fdfca0e3360b61c4c6acd558d999abb9a01fdf03c29e3de37ead",
+    "A831_weights_hashes_match": true,
+    "H0_weights_hashes_match": true,
+    "B_preflight_source_hashes_current": {
+      "match_preflight": true,
+      "changed": [],
+      "current_hashes": {
+        "hook/a831_lock.py": "bb382dfb4d392c62bbb7ceef3059d7aff42af9c06b5403999d3a0b674ca07f78",
+        "hook/sitecustomize.py": "69820dfe70830b33dc023485a7e8586c7632a0141b46e0cb25c0e6e8a4182a02",
+        "cpu_preflight.py": "b4371adea4362ba10877cc99c4ee1fc07217c14ad6d3e692354f3a88f6b5a6d0",
+        "tests/hook_selftest.py": "7cfc412b65848f0d2444b67b97e2fec5e95e606e96b4ab8e67dbd5e2c5ca0a5e",
+        "tests/parity_worker.py": "65be5917a36a49a976644bce5c4833661e2ace21f6e20e5075b83317fc443db5",
+        "tests/failure_worker.py": "0bb7ab1b8d192f183f93e83a958586a6aa6c4ec55ba2a1606c1b2588ce75ac7d",
+        "tests/user_code_probe.py": "2f03cb2d4f3f719d16117c2f17abfc49c3e2839afa7393a712ebd2849c690294",
+        "a831_launch.py": "e4d0583633b3f1e1cb291092135f209dd9c716d953488b26554d58a39799488d",
+        "monitor_a831.py": "e8fe79509b5cedbaddda3a2bac28f0d555d064593d91feb3ea41aa46ba7faba7",
+        "tests/monitor_selftest.py": "e00324592f4177a66f3a15083b225825b295c1349b4851e8ab33552bad76f980",
+        "tests/budget_stop_selftest.py": "580e8f2c3f659e0dfa1ea140dc974d8d874931eb0436750a2e4d950ce6a3b3ac"
+      }
+    }
+  }
+}

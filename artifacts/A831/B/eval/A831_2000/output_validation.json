@@ -1,0 +1,295 @@
+{
+ "ok": true,
+ "errors": [],
+ "checks": {
+  "metadata_cache": {
+   "total_metadata_loads": 815,
+   "hits": 814,
+   "misses": 1,
+   "lossless_verified": true,
+   "raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
+   "canonical_sha256_parse1": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+   "canonical_sha256_parse2": "9df59847ee8a232b0b8680ccbd6b70471f47e0048e2c490246d941f57274054b",
+   "path": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e/metadata.yaml"
+  },
+  "run_meta": {
+   "status": "returned",
+   "error": null,
+   "wall_s": 214.44168186187744,
+   "seed": 42,
+   "pythonhashseed": "42",
+   "eval_tracker_unchanged": true,
+   "observed_seed": {
+    "cfg_seed_assigned": 42,
+    "cfg_seed_after_init": 42
+   },
+   "isolation_ok": true
+  },
+  "raw_eval": {
+   "checkpoint": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/model_2000.pt",
+   "task": "Instinct-ACP-Track-G1-v1",
+   "mode": "robust",
+   "clips": 1,
+   "clip": "box_jump_on_180_001__A361",
+   "family": "stepping",
+   "episodes": 8,
+   "unfinished": 0,
+   "survive": 0.0,
+   "success": 0.0,
+   "strict_success": 0.0,
+   "overall": {
+    "survive": 0.0,
+    "success": 0.0,
+    "strict_success": 0.0,
+    "label_agreement": 0.961527407169342
+   },
+   "max_xy_median": 0.10003997385501862
+  },
+  "patch_proof": {
+   "upstream_path": "/root/gpufree-data/ACP/InstinctMJ/src/instinct_mj/scripts/acp/eval_tracker.py",
+   "upstream_sha256": "9a562aa50b9d82c47ff3f477d1f917ac5625a81227827d44195b49448d58d46e",
+   "main_sha256": "863dc0f58be7bec43425e7a6487e2d90bc7b0168c56506c015a9063b49afd65b",
+   "patched_main_sha256": "eaba1ec71e1415db78ace8537c023acda311f50ca599e380f8f2f3ffabb12d01",
+   "strip_equals_original": true,
+   "patch_replacements": 7
+  },
+  "capture_meta": {
+   "steps_used": 49,
+   "errors": [],
+   "npz_bytes": 3100978,
+   "npz_bytes_meta": 3100978,
+   "npz_sha256_match": true,
+   "missing_required_keys": [],
+   "runner": {
+    "mode": "robust",
+    "noise_arg": 0.1,
+    "episodes_arg": 8,
+    "num_envs_arg": 8,
+    "max_steps_arg": 2500,
+    "seed_cfg": 42,
+    "xy_end": 0.5,
+    "xy_max": 1.0,
+    "z_end": 0.1,
+    "strict_eps": 0.35,
+    "get_up_xy": false,
+    "selected_clip_indices": [
+     831
+    ],
+    "selected_clip_names": [
+     "box_jump_on_180_001__A361"
+    ],
+    "selected_clip_families": [
+     "stepping"
+    ],
+    "auto_reset": false
+   },
+   "batch": {
+    "first": 0,
+    "clips": [
+     831
+    ],
+    "env_clip": [
+     831,
+     831,
+     831,
+     831,
+     831,
+     831,
+     831,
+     831
+    ],
+    "batch_begin_time": 0.032782793045043945
+   },
+   "batch_end": {
+    "steps_total": 49,
+    "reset_calls_after_init": 3,
+    "wall_s_since_ready": 3.427319288253784
+   }
+  },
+  "capture_arrays": {
+   "T": 49,
+   "N": 8,
+   "steps_used_matches": true,
+   "init_motion_ids": [
+    831
+   ],
+   "env_clip_global": [
+    831
+   ],
+   "init_frame_local": [
+    0
+   ],
+   "init_phase": [
+    0.0
+   ],
+   "init_sidecar_frame": [
+    0
+   ],
+   "active_steps_per_env": [
+    49,
+    47,
+    48,
+    49,
+    47,
+    49,
+    49,
+    49
+   ],
+   "shapes": {
+    "qpos": [
+     49,
+     8,
+     30
+    ],
+    "qvel": [
+     49,
+     8,
+     29
+    ],
+    "ctrl": [
+     49,
+     8,
+     46
+    ],
+    "a_pre": [
+     49,
+     8,
+     23
+    ],
+    "a_eps": [
+     49,
+     8,
+     23
+    ],
+    "a_applied": [
+     49,
+     8,
+     23
+    ],
+    "processed_action": [
+     49,
+     8,
+     23
+    ],
+    "joint_pos_target": [
+     49,
+     8,
+     23
+    ],
+    "joint_vel_target": [
+     49,
+     8,
+     23
+    ],
+    "joint_effort_target": [
+     49,
+     8,
+     23
+    ],
+    "acp_force_history": [
+     49,
+     8,
+     9,
+     4,
+     3
+    ],
+    "all_force_history": [
+     49,
+     8,
+     30,
+     4,
+     3
+    ],
+    "meas_flag": [
+     49,
+     8,
+     9
+    ],
+    "ref_flag": [
+     49,
+     8,
+     9
+    ],
+    "cp_found": [
+     49,
+     8,
+     9
+    ],
+    "term_flags": [
+     49,
+     8,
+     8
+    ],
+    "init_qpos": [
+     8,
+     30
+    ],
+    "init_qvel": [
+     8,
+     29
+    ],
+    "init_obs_policy": [
+     8,
+     468
+    ],
+    "init_ref_flag": [
+     8,
+     9
+    ],
+    "init_meas_flag": [
+     8,
+     9
+    ],
+    "init_origin": [
+     8,
+     3
+    ],
+    "init_xi_dyn": [
+     8,
+     24
+    ]
+   },
+   "finite": {
+    "init_qpos": true,
+    "init_qvel": true,
+    "init_obs_policy": true,
+    "qpos": true,
+    "qvel": true,
+    "a_pre": true,
+    "a_eps": true,
+    "a_applied": true,
+    "ctrl": true,
+    "processed_action": true,
+    "joint_pos_target": true
+   },
+   "contact_force_max_abs_fz": {
+    "max_abs_fz": 684.124755859375,
+    "substeps": 4,
+    "force_xyz": 3
+   }
+  },
+  "eval_log": {
+   "bytes": 26738,
+   "cache_marker": true,
+   "batch_lines": [
+    [
+     "49",
+     "0"
+    ]
+   ],
+   "traceback": false,
+   "overall_line": "overall (mean over 1 clips, 8 episodes, 0 unfinished): survive 0.000 success 0.000 strict 0.000 label agreement 0.962"
+  },
+  "supervisor": {
+   "status": "returned",
+   "exitcode": 0,
+   "timed_out": false,
+   "paused_detected": null,
+   "wall_s": 218.06727838516235,
+   "time_limit_s": 650.0
+  }
+ },
+ "node": "A831_2000",
+ "outdir": "/root/gpufree-data/ACP/artifacts/A831/B/eval/A831_2000",
+ "validated_at": "2026-12-25T14:48:45+0800"
+}

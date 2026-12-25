@@ -1,0 +1,20 @@
+A831 三档 不同的初态字段: []
+   A831_1000 A831_2000 共同存活步 374 逐回合参数不同步数 {'odo_drift': 0, 'odo_delay': 0, 'xi_dyn': 0, 'actuator_lags_all': 0, 'encoder_bias': 0} 首个不同步: 动作噪声 42 关节观测噪声 42 高度 42 目标 42
+   A831_1000 A831_3000 共同存活步 370 逐回合参数不同步数 {'odo_drift': 0, 'odo_delay': 0, 'xi_dyn': 0, 'actuator_lags_all': 0, 'encoder_bias': 0} 首个不同步: 动作噪声 42 关节观测噪声 42 高度 42 目标 42
+H0 两档 不同的初态字段: ['init_reset_penetration_stats']
+   H0_3000 H0_30000 共同存活步 378 逐回合参数不同步数 {'odo_drift': 0, 'odo_delay': 0, 'xi_dyn': 0, 'actuator_lags_all': 0, 'encoder_bias': 0} 首个不同步: 动作噪声 47 关节观测噪声 47 高度 47 目标 47
+A831 对 H0 不同的初态字段: ['init_qpos', 'init_qvel', 'init_obs_policy', 'init_goal', 'init_odo_drift', 'init_odo_delay', 'init_meas_link_pos', 'init_target_b_pos', 'init_reset_penetration_stats', 'init_rng_torch_cuda_state']
+   A831_3000 H0_3000 共同存活步 380 逐回合参数不同步数 {'odo_drift': 380, 'odo_delay': 380, 'xi_dyn': 332, 'actuator_lags_all': 332, 'encoder_bias': 0} 首个不同步: 动作噪声 1 关节观测噪声 1 高度 1 目标 1
+静态随机化五组相同 True
+A831_3000 初始根偏移 xy(m) [0.02800000086426735, 0.04800000041723251, 0.05400000140070915, 0.050999999046325684, 0.05299999937415123, 0.0, 0.0, 0.03500000014901161] 关节偏差RMS 0.0505 速度std 0.118 漂移 [0.03099999949336052, 0.019999999552965164, 0.04800000041723251, 0.04899999871850014, 0.02800000086426735, 0.041999999433755875, 0.003000000026077032, 0.009999999776482582]
+H0_3000 初始根偏移 xy(m) [0.02800000086426735, 0.028999999165534973, 0.04500000178813934, 0.014999999664723873, 0.0, 0.04699999839067459, 0.03099999949336052, 0.027000000700354576] 关节偏差RMS 0.0545 速度std 0.136 漂移 [0.026000000536441803, 0.04800000041723251, 0.03400000184774399, 0.03799999877810478, 0.04100000113248825, 0.00800000037997961, 0.05000000074505806, 0.0430000014603138]
+ep 3 静立双脚|Fz|均值 321.5 N；最大高度偏差 帧 51 部位 8 0.439
+ep 5 静立双脚|Fz|均值 318.1 N；最大高度偏差 帧 64 部位 7 0.22
+ep 6 静立双脚|Fz|均值 317.5 N；最大高度偏差 帧 77 部位 8 0.284
+子步历史跨控制步重复 False Fz 符号 min/max -1487.8377685546875 678.3912963867188
+A831_1000 权重 True sidecar True capture True iter目录 model_1000.pt A831_S1_HeightMap_Seed42
+A831_2000 权重 True sidecar True capture True iter目录 model_2000.pt A831_S1_HeightMap_Seed42
+A831_3000 权重 True sidecar True capture True iter目录 model_3000.pt A831_S1_HeightMap_Seed42
+H0_3000 权重 True sidecar True capture True iter目录 model_3000.pt H0_S1_HeightMap_Seed42
+H0_30000 权重 True sidecar True capture True iter目录 model_30000.pt H0_S1_HeightMap_Seed42
+日志首末间隔 1155.0
