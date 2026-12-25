@@ -1,38 +1,35 @@
 # ACP 新会话交接
 
-**截至 2026-12-25 15:18（北京时间），Phase 1 高程图 Tracker 基线、诊断和实验 A 已归档。当前状态 COMPLETED，实验 A 的科研判定为待确认。等用户新指令。** 新会话只做恢复核对，历史授权均已用完。
+**截至 2026-12-25 19:25（北京时间），Phase 1A 基线恢复与失败定位（T1/T2/T3）已完成验收并归档，当前状态 `COMPLETED`，等待用户明确批准启动 Phase 1B 训练。** 本轮 1.0 卡时诊断授权已结束，禁止在新会话未经用户批准前启动训练或额外 GPU 评估。
 
-## 研究结论与证据
+## Phase 1A 核心结论与证据
 
-目标是建立可复现的 G1 全身跟踪基线，后续研究基于模型的强化学习（MBRL）和深度感知。当前采用第三方 InstinctMJ ACP + SuperMimic，结果不能等同于原作者 PPO 复现。
+详见总报告 [docs/phase1a_report.md](docs/phase1a_report.md)，所有原始证据隔离在 `artifacts/phase1a/`：
 
-- [Phase 0](docs/phase0_report.md) 和 [训练链路补验](docs/phase0_supplement.md) 已完成环境、863 条动作与 815 块地形、GPU 仿真、参数更新和配对权重续训验证。四地形仅用于历史冒烟。
-- [H0 报告](docs/phase1_report.md) 和 [独立审查](artifacts/phase1/review/final.md) 记录 seed 42、2048 环境、30000 轮。全量已见动作 robust 成功 825/6904（11.95%），固定 55 条为 73/440（16.59%）。训练完成，尚不足以进入 Stage 2。
-- [单动作 A831 报告](docs/experiment_A831.md) 和 [40 回合明细](artifacts/A831/A/episodes.csv) 记录只允许抽取 831、地形 1045，保留完整布局，从零训练 3000 轮。三个千轮节点从片头成功 0、0、3 次，各 8 回合，末档严格成功 2/8。同协议 H0 的 3000 和 30000 轮均 0/8。A 与 H0 初态及扰动不同，不能逐回合归因。
-- A3000 有 6/8 双踝投影在箱内且连续支撑至少 5 帧，边界放宽 3 cm 则为 7/8，差在回合 4。仅 3/8 站到片尾。另有 3 次明确落箱后失败、1 次箱边失稳、1 次早跳。见[轨迹与图表](artifacts/A831/C/analysis/report.md)、[采样审查](artifacts/A831/D/review_train.md)、[评分审查](artifacts/A831/D/review_eval.md)。
+1. **T1 跳箱失败定位（A831_3000 冻结权重，原生 `robust` 8 回合）**：
+   - **F0（第 0 帧起）**：历史与本次复跑均为 **3/8（37.5%）存活/成功、2/8（25.0%）严格成功**（初态/RNG/`t=0` 控制逐位一致，首步后 MuJoCo-Warp 浮点微差 `1.22e-6`）。
+   - **F65（第 65 帧箱顶起步）**：**8/8（100%）存活/成功、5/8（62.5%）严格成功**（`output_validation ok=true`，7/8 含完整重置噪声，3 次非严格均仅在 `right_wrist_yaw_link` 超 1.9–8.9 mm；参考动作 831 第 49 帧右肩有 `52.97 rad/s` 尖峰）。
+   - **第 65 帧状态鸿沟**：F0 后续失败回合在第 65 帧已累积 **0.248–0.303 m** 骨盆水平误差与 **1.18–1.21 m/s** 速度误差，远超 F0 成功组（0.058–0.062 m）与 F65 初态（0.040 m / 0.296 m/s）。**结论**：策略已具备箱顶平衡能力，失败主因是起跳–落箱段（0–64 帧）误差累积超出恢复域。*F65 仅作诊断，不替代 F0 评分。*
+   - 证据：[gpu_eval_summary.md](artifacts/phase1a/T1_B/gpu_eval_summary.md)、[f0_f65_analysis_report.md](artifacts/phase1a/T1_C/f0_f65_analysis_report.md)、[t1_post_gpu_review.md](artifacts/phase1a/T1_review/t1_post_gpu_review.md)。
+2. **T2 差异核查与 `paper` 模式审计**：
+   - 历史 `171e83c` 155 条 Vault 未公开清单，无法与本地 140 条 `motions/vaulting/` 映射；93.3%/86.8% 在数据、自碰撞（关 vs 开）、MuJoCo（3.11 vs 4.0.1）和环境数（4096 vs 2048）上均不可直接对比。H0 单动作回放池份额较历史 155 低 **11.1×**（2,373 vs 26,426）。
+   - **发现两项上游 `paper` 模式 Bug**：(a) `eval_tracker.py --mode paper` 保留全部 5 项失败终止，文档失实（根因 `4846ba9`）；(b) 原生 `paper` 模式加载 `robust` 权重会在 `runner.py:1690` 因 sidecar `xi` 不匹配崩溃（需评估态内存对齐 shim）。
+   - **冻结权重 3 动作（`636/829/831`）`paper` 补充诊断**：`H0_30000` 在 `829/831` 仍为 **0/8**（`636` 8/8），说明 H0 未学会起跳而非仅怕噪声；`A831_3000` 在 `831` 从 `robust` 3/8 升至 **`paper` 8/8（0 严）**，证实存在名义可行轨迹但抗扰鲁棒性不足。
+   - 证据：[t2_audit_report.md](artifacts/phase1a/T2/t2_audit_report.md)、[eval_mode_audit.md](artifacts/phase1a/T2/eval_mode_audit.md)、[paper_eval_summary.md](artifacts/phase1a/T2/paper_eval/paper_eval_summary.md)。
+3. **T3 Phase 1B 方案定稿（经 C-T3 工程核查与 Opus 5.5 Medium 科研审查）**：
+   - 锁定 **8 训练动作**（`636, 310, 621, 812, 45, 831, 846, 62`，全第 0 帧零穿入）+ **4 未见描述动作**（`746, 674, 829, 852`，12 块独立地形）。
+   - **唯一优先改进改选 RWIS（Return-Weighted Imagination Starts, α=0.5）**，放弃倒序 CSI：实测 ReturnBins 已给 831 前 0–49 帧 52.2% 重置，73.5% 想象起点落于 50–216 帧系回放池占据偏差所致；倒序 CSI 在 SuperMimic MBRL 中会造成 500 轮 WM 预热盲区与短动作（如 45）8 步窗口饥饿；RWIS 仅在 `runner.py:sample_valid_starts` 改 ~20 行（50% 均匀 + 50% 按 `bin_p/n_b` 加权），零 WM 风险且直击 MBRL 想象梯度分配。
+   - **预算**：2 组 × 4,000 轮（seed 42）+ 2000/4000 轮评估约 **6.3 卡时**，完全在剩余 11.626 卡时内（留 ~5.3 卡时余量）。
+   - 证据：[phase1b_final_decision.md](artifacts/phase1a/T3/phase1b_final_decision.md)、[opus_scientific_review.md](artifacts/phase1a/T3/opus_scientific_review.md)、[phase1b_plan_draft.md](artifacts/phase1a/T3/phase1b_plan_draft.md)。
 
-## 版本与恢复资产
+## 版本、预算与运行状态
 
-项目根为 /root/gpufree-data/ACP，分支 experiment/a831-seed42。交接前归档提交 0147567，A831 训练采样修订 66df49c。InstinctMJ 从 a79a540 到 bfe11a7，mjlab 从 447b0ed 到 ffdc192。两子仓核对时干净。A831 通过进程内 hook 限制采样，首次重置和 ReturnBins 重算都会写回权重，单改首次分配会失效。评估隔离训练 hook。
+- **代码版本**：项目根 `/root/gpufree-data/ACP`（`experiment/a831-seed42`）；子仓 `InstinctMJ` @ `bfe11a7`（干净）、`mjlab` @ `ffdc192`（干净）。H0 与 A831 权重/配置/原评分均原封保留。
+- **GPU 预算**：Phase 1A 新增 **924.495 / 3600.0 秒**（0.257 卡时：T1 F0 `228.643 s` + F65 `225.618 s` + T2 `paper` 含首试报错 `470.233 s`）；项目累计 **87,748.018 / 129,600 秒**（24.374 / 36.0 卡时），**剩余约 11.626 卡时**。
+- **硬件与进程**：RTX 4090 空闲（0 进程），数据盘余 **32 GiB**。Orca Run `run_74ce405d4e08` 全部 11 项任务均 `completed`，无活动 Worker。
+- **角色与规范**：见最新 [AGENTS.md](AGENTS.md)（A Gemini Neon High；B Claude Code DeepSeek V4.1 Flash `xhigh`/`max` 按需开 UltraCode；C Gemini Helium/Hydrogen High；D Codex GPT-6.3 Astra Medium；E Antigravity Claude Opus 5.5 Medium；Cursor 暂不主动调用）。
 
-| 权重目录 | 核验 |
-|---|---|
-| [H0](experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/) | 30 对文件齐全，3000、30000 轮对照与[预检哈希](artifacts/A831/A/preflight.json)一致 |
-| [A831](experiments/phase1/A831_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-23_21-53-28_g1AcpTrackV1_supermimic/) | 1000、2000、3000 三对与[训练记录](artifacts/A831/B/run/completion_report.json)哈希一致 |
-
-每个节点必须保留同轮 model_N.pt、acp_state_N.pt 和目录内 params/ 配置。续训缺完整回放池和随机状态。保留全部原件。另见 [H0 启动记录](artifacts/phase1/train/launch_meta.json)、[A 配置差异](artifacts/A831/B/evidence/config_diff.json)和[已校验的 A 证据包](artifacts/A831/ACP_A831.zip)。
-
-## 排查边界及下一步
-
-[诊断报告](docs/phase1_diagnosis.md)在抽检范围排除了脚与骨盆终止阈值算错、高程原点和方向错误、COM 重算补丁造成可测动力学差异。H0 有全局采样覆盖，缺少 831 历史连续曝光计数。六动作关闭动作噪声后 9/48 变为 8/48，第 47 步后随机流分叉，唯一翻转无法单独归因。多任务冲突、准备段覆盖、长时模型误差及落地初态影响均待验证。单动作结果不能解释全量低分。
-
-1. **再次使用后台监控前**核验暂停链路。原监控退出后由临时脚本接管，137.8 秒空档在首次采集前。Orca 额度耗尽时 8 次通知返回码为 0 且正文提示排队，项目状态仍为 RUNNING，训练未按约定暂停。详见[原始通知](artifacts/A831/B/run/notify_log.jsonl)。[候选补丁](artifacts/A831/E/monitor_fix/README.md)仅离线验证，10 个回归场景通过，未应用。验收应以模拟限额能阻止新任务、完整轮配对存档可加载、状态与 PID 可恢复、网络错误不误停及恢复不重复为准。SIGINT 停机本身不能证明已保存。
-2. **获授权后唯一建议**是冻结 A3000，比较片头和参考第 65 帧起步。先验姿态、速度、接触和历史缓存，再按原协议分别报告第 95 帧及片尾存活、骨盆水平误差、脚部超限。中途起步明显改善支持检查落地前累积偏差，否则优先查落地后跟踪。两种起点的物理状态和历史不同。原 A 初步通过仍要求连续两个节点各至少 6/8，诊断不能替代验收。
-
-## 资源、人员和防重复
-
-- [预算账本](artifacts/A831/B/eval/eval_sequence_ledger.json)含训练 7338.60 秒、评估 1154.99 秒。A 共 8493.58/9360 秒，余 866.42 秒。项目按历史估计 78329.94 秒加 A，累计约 24.12/36 卡时，余约 **11.88 卡时**。余量不构成新授权。
-- RTX 4090，数据盘剩约 32 GiB。核对时无 GPU 计算进程，项目训练、监控和评估 PID 均已退出。Orca 1.4.310，历史 run_cabe7fa23821 无活动 Worker。B 训练和评估、C 轨迹、D 复核、E 评估入口及监控补丁均已完成。详见 [状态与派发记录](PROJECT_STATE.json)。
-- Orca 的 44 个任务中 43 项完成。历史 task_84053e0ec815 仍显示 blocked，断线后由 task_189097ad92ab 和 task_e911c377c233 完成，勿重试。早期 Claude Full access 启动失败也已由 auto 模式解决。保留终端不代表任务在跑。
-- 新会话先读 [AGENTS.md](AGENTS.md)、[进度](PROGRESS.md)、状态、[最近评估日志](artifacts/A831/B/eval/logs/orchestrator.log)和 Git 状态，核对磁盘、进程、锁、额度及完成证据。每个 shell 先执行 `cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh`，复用 .conda/acp。下载、缓存、临时文件仅留项目盘。禁止自动安装、重下、重训、重评、启动实验 B/C、Planner、Stage 2/3 或深度改造。
-- 新任务用原生 Orca，先查本机帮助和 orchestration skill。Codex A 统筹、核验、提交和原子更新状态。B 为 Claude Code DeepSeek V4.1 Flash Max，auto 模式，独占 GPU 和环境写入。C 用已登录 Cursor Grok 4.7 High，D 用 Cursor Opus 5.6 Medium 独立只读复核，Cursor 使用 Run Everything。E 为 Claude Code CPU 助手。单文件单写者，子任务也经 Orca。仅 Grok 额度耗尽时按用户指令转交 Claude Code DeepSeek 同配置。其他明确限额全局安全暂停，保存进度，等待用户或 Bot 恢复。
+## 历史资产索引
+- Phase 0：[docs/phase0_report.md](docs/phase0_report.md) · [docs/phase0_supplement.md](docs/phase0_supplement.md)
+- Phase 1 H0：[docs/phase1_report.md](docs/phase1_report.md) · [docs/phase1_diagnosis.md](docs/phase1_diagnosis.md)
+- 实验 A831：[docs/experiment_A831.md](docs/experiment_A831.md)

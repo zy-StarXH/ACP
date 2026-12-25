@@ -1,9 +1,9 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "A831",
+  "phase": "phase1a",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
-  "run_id": "run_cabe7fa23821",
+  "run_id": "run_74ce405d4e08",
   "git_commits": {
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
@@ -80,7 +80,19 @@
     "831 五节点40回合已完成",
     "D 独立复算 40 回合，原生评分一致",
     "C 五组轨迹和箱面核验",
-    "A831 报告和证据归档"
+    "A831 报告和证据归档",
+    "Phase 1A 接管核验与 Orca Run run_74ce405d4e08 启动",
+    "T1_B 隔离 F0/F65 诊断入口与 14/14 CPU 预检",
+    "T2 上游差异矩阵（原论文 vs 171e83c vs bfe11a7）与 paper/robust 终止项审计",
+    "T1_C 863 动作全量清册与 F0/F65 渲染分析管线自检",
+    "D(Codex) GPU 前独立预审（CONDITIONAL-GO）",
+    "T1 F0 GPU 一致性校验（228.643s，初态/RNG 逐位一致，3/8成 2/8严）",
+    "T1 F65 中途起步 GPU 诊断（225.618s，8/8存活成功 5/8严格，validation ok=true）",
+    "T1_C F0 vs F65 全量轨迹、第65帧误差鸿沟图表与同视角关键帧",
+    "T1_D 独立 MuJoCo FK 复算与 F65 完整性验收（PASS）",
+    "T2 冻结权重 3 动作 paper 模式补充诊断（470.233s，定位 runner.py:1690 xi Bug；H0 829/831 0/8，A831 831 8/8）",
+    "T3 8训+4未见动作集锁定、原生 CSI 审计与 Opus 5.5 Medium 独立科研审查（确定 Phase 1B 改用 RWIS）",
+    "Phase 1A 报告（docs/phase1a_report.md）与项目状态归档"
   ],
   "running_tasks": [],
   "pending_tasks": [],
@@ -687,6 +699,133 @@
       "task": "独立验收",
       "status": "succeeded",
       "report": "artifacts/A831/D/review_eval.md"
+    },
+    {
+      "role": "B-main",
+      "taskId": "task_2e5bac7ec91f",
+      "dispatchId": "ctx_e4e1faafc160",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "ultracode": true,
+      "status": "succeeded",
+      "task": "T1-B F0/F65 诊断入口与 CPU 预检",
+      "report": "artifacts/phase1a/T1_B/design_and_preflight.md"
+    },
+    {
+      "role": "B-t2",
+      "taskId": "task_a1a50e900770",
+      "dispatchId": "ctx_d7d3f2ad45b3",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "ultracode": true,
+      "status": "succeeded",
+      "task": "T2 上游差异与 paper/robust 审计",
+      "report": "artifacts/phase1a/T2/t2_audit_report.md"
+    },
+    {
+      "role": "C-1",
+      "taskId": "task_b55bea8694ee",
+      "dispatchId": "ctx_0ce81dff2554",
+      "agent": "Antigravity",
+      "model": "gemini-helium-high",
+      "status": "succeeded",
+      "task": "863 动作清单与 F0/F65 分析管线自检",
+      "report": "artifacts/phase1a/T3/catalog_summary.md"
+    },
+    {
+      "role": "D",
+      "taskId": "task_401c936efe98",
+      "dispatchId": "ctx_d16e6d029c9e",
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "status": "succeeded",
+      "task": "GPU 前独立代码预审",
+      "report": "artifacts/phase1a/T1_review/pre_gpu_review.md"
+    },
+    {
+      "role": "B-main",
+      "taskId": "task_5f590bf98d26",
+      "dispatchId": "ctx_057cb6729d2f",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "ultracode": true,
+      "status": "succeeded",
+      "task": "T1 F0 GPU 一致性校验",
+      "report": "artifacts/phase1a/T1_B/gpu_eval_summary.md"
+    },
+    {
+      "role": "B-main",
+      "taskId": "task_c2a6d2dd2e91",
+      "dispatchId": "ctx_9436ba06a804",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "ultracode": true,
+      "status": "succeeded",
+      "task": "T1 F65 中途起步 GPU 诊断",
+      "report": "artifacts/phase1a/T1_B/gpu_eval_summary.md"
+    },
+    {
+      "role": "B-main",
+      "taskId": "task_bd7a99f94785",
+      "dispatchId": "ctx_c30d4a35446a",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "ultracode": true,
+      "status": "succeeded",
+      "task": "T2 3 动作 paper 模式补充诊断",
+      "report": "artifacts/phase1a/T2/paper_eval/paper_eval_summary.md"
+    },
+    {
+      "role": "C-1",
+      "taskId": "task_e06e2a8e95c7",
+      "dispatchId": "ctx_bf5a37097fe5",
+      "agent": "Antigravity",
+      "model": "gemini-helium-high",
+      "status": "succeeded",
+      "task": "T1 F0 vs F65 全量轨迹、第65帧误差鸿沟与关键帧",
+      "report": "artifacts/phase1a/T1_C/f0_f65_analysis_report.md"
+    },
+    {
+      "role": "D",
+      "taskId": "task_34c68bf22199",
+      "dispatchId": "ctx_435bc21bb7e0",
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "status": "succeeded",
+      "task": "T1 独立 MuJoCo FK 复算与验收",
+      "report": "artifacts/phase1a/T1_review/t1_post_gpu_review.md"
+    },
+    {
+      "role": "C-T3",
+      "taskId": "task_7a1151c299f7",
+      "dispatchId": "ctx_0154a34eede7",
+      "agent": "Antigravity",
+      "model": "gemini-helium-high",
+      "status": "succeeded",
+      "task": "T3 Phase 1B 工程方案与原生 CSI 核查",
+      "report": "artifacts/phase1a/T3/phase1b_plan_draft.md"
+    },
+    {
+      "role": "E-Opus",
+      "taskId": "task_67f054ce0844",
+      "dispatchId": "ctx_91f18d850939",
+      "agent": "Antigravity",
+      "model": "claude-opus-5-5-medium",
+      "status": "succeeded",
+      "task": "T3 独立科研审查与 RWIS 决策",
+      "report": "artifacts/phase1a/T3/opus_scientific_review.md"
     }
   ],
   "pause_reason": null,
@@ -890,12 +1029,39 @@
     "docs/experiment_A831.md",
     "artifacts/A831/ACP_A831.zip",
     "artifacts/A831/A/episodes.csv",
-    "artifacts/A831/C/analysis/report.md"
+    "artifacts/A831/C/analysis/report.md",
+    "artifacts/phase1a/T1_B/run_f0_f65_diag.py",
+    "artifacts/phase1a/T1_B/design_and_preflight.md",
+    "artifacts/phase1a/T1_B/cpu_preflight.json",
+    "artifacts/phase1a/T1_B/budget_ledger.json",
+    "artifacts/phase1a/T1_B/gpu_eval_summary.md",
+    "artifacts/phase1a/T1_B/f0/robust_eval.json",
+    "artifacts/phase1a/T1_B/f65/robust_eval.json",
+    "artifacts/phase1a/T1_C/f0_f65_analysis_report.md",
+    "artifacts/phase1a/T1_C/frame65_state_gap.csv",
+    "artifacts/phase1a/T1_C/keyframes/f0_vs_f65_comparison_panel.png",
+    "artifacts/phase1a/T1_C/plots/frame65_state_gap.png",
+    "artifacts/phase1a/T1_C/plots/pelvis_errors_f0_vs_f65.png",
+    "artifacts/phase1a/T1_review/pre_gpu_review.md",
+    "artifacts/phase1a/T1_review/t1_post_gpu_review.md",
+    "artifacts/phase1a/T2/t2_audit_report.md",
+    "artifacts/phase1a/T2/diff_matrix.md",
+    "artifacts/phase1a/T2/eval_mode_audit.md",
+    "artifacts/phase1a/T2/eval_mode_audit.json",
+    "artifacts/phase1a/T2/paper_eval/paper_budget_ledger.json",
+    "artifacts/phase1a/T2/paper_eval/paper_eval_summary.md",
+    "artifacts/phase1a/T3/dataset_catalog.csv",
+    "artifacts/phase1a/T3/catalog_summary.md",
+    "artifacts/phase1a/T3/motion_set_locked.json",
+    "artifacts/phase1a/T3/phase1b_plan_draft.md",
+    "artifacts/phase1a/T3/opus_scientific_review.md",
+    "artifacts/phase1a/T3/phase1b_final_decision.md",
+    "docs/phase1a_report.md"
   ],
   "active_processes": [],
   "status": "COMPLETED",
-  "next_action": "实验A结束，等待用户明确授权。",
-  "updated_at": "2026-12-25T15:12:13.948652+08:00",
+  "next_action": "Phase 1A 已完成归档，等待用户批准 Phase 1B（8动作小规模基线对照：ReturnBins vs ReturnBins+RWIS，预计6.3卡时）。",
+  "updated_at": "2026-12-25T19:23:30+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -907,7 +1073,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 86823.52346104622,
+  "gpu_used_seconds_estimate": 87748.018,
   "experiment": "A831_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-23T21:53:15+08:00",
@@ -1028,13 +1194,83 @@
   "a831_archive_sha256": "c3582ffe574749f8b7864e867939c2fb423ca06aed7d77a69586bde583a52b0c",
   "handoff": {
     "entry": "HANDOFF.md",
-    "verified_at": "2026-12-25T15:19:32.388071+08:00",
-    "archive_commit": "0147567",
-    "historical_blocked_task": "task_84053e0ec815",
-    "superseded_by": [
-      "task_189097ad92ab",
-      "task_e911c377c233"
-    ],
+    "verified_at": "2026-12-25T19:23:30+08:00",
+    "phase1a_report": "docs/phase1a_report.md",
+    "orca_run_id": "run_74ce405d4e08",
     "awaiting_new_authorization": true
+  },
+  "prior_run_id": "run_cabe7fa23821",
+  "phase1a_gpu_limit_s": 3600.0,
+  "phase1a_gpu_used_s": 924.495,
+  "phase1a_gpu_breakdown_s": {
+    "T1_F0": 228.643,
+    "T1_F65": 225.618,
+    "T2_paper_H0_failed_xi": 149.552,
+    "T2_paper_H0_30000": 161.1,
+    "T2_paper_A831_3000": 159.581
+  },
+  "phase1a_gpu_remaining_s": 2675.505,
+  "gpu_remaining_seconds_estimate": 41851.982,
+  "phase1a_results": {
+    "report": "docs/phase1a_report.md",
+    "t1_f0_rerun": {
+      "survive": "3/8",
+      "success": "3/8",
+      "strict": "2/8",
+      "max_xy_median": 0.3335
+    },
+    "t1_f65": {
+      "survive": "8/8",
+      "success": "8/8",
+      "strict": "5/8",
+      "max_xy_median": 0.1504,
+      "diagnostic_only": true
+    },
+    "t1_frame65_pelvis_xy_gap_m": {
+      "f0_fail_fresh": 0.2477,
+      "f0_fail_hist": 0.3032,
+      "f0_success_fresh": 0.0577,
+      "f65_init": 0.0404
+    },
+    "t2_paper_mode_bugs": [
+      "5 failure terminations remain active (stale docstring since 4846ba9)",
+      "runner.py:1690 sidecar xi ValueError on robust-trained checkpoints"
+    ],
+    "t2_paper_eval_h0_30000": {
+      "636": "8/8",
+      "829": "0/8",
+      "831": "0/8"
+    },
+    "t2_paper_eval_a831_3000": {
+      "636": "0/8",
+      "829": "0/8",
+      "831": "8/8 (0/8 strict)"
+    },
+    "t3_recommended_phase1b": {
+      "train_clips_8": [
+        636,
+        310,
+        621,
+        812,
+        45,
+        831,
+        846,
+        62
+      ],
+      "unseen_clips_4": [
+        746,
+        674,
+        829,
+        852
+      ],
+      "arms": [
+        "Arm A: ReturnBins (31 active bins)",
+        "Arm B: ReturnBins + RWIS (alpha=0.5 in sample_valid_starts)"
+      ],
+      "rejected_candidate": "Reverse CSI (WM warmup starvation, short-clip 8-step window starvation on clip 45, occupancy mismatch, 6 coupled changes)",
+      "iters_per_arm": 4000,
+      "estimated_gpu_h": 6.3,
+      "reserve_after_phase1b_gpu_h": 5.3
+    }
   }
 }

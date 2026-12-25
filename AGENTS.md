@@ -1,20 +1,24 @@
 # ACP-MBRL-Depth
 
-新会话先读 [HANDOFF.md](HANDOFF.md)。下文授权按时间归档，H0、诊断和 A831 均已结束。当前 D 使用 Opus 5.6 Medium，等待用户明确指令。
+新会话先读 [HANDOFF.md](HANDOFF.md)。历史 Phase 0、Phase 1 (H0)、Phase 1 诊断与 A831 均已结束归档，禁止重跑历史任务。
 
-项目根 /root/gpufree-data/ACP。用户已授权 Phase 1 高程图 H0_S1_HeightMap_Seed42 全量性能测试及一次 30000 轮正式训练、评估和视频，建议总预算36 GPU小时。禁止使用四地形、测试权重、改算法、深度或 Stage 2/3。
-先读本文件、PROGRESS.md、PROJECT_STATE.json、最近日志、Git 状态和未完任务，检查进程和证据再续跑。每个 shell 先 cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh。所有新增内容留在项目内，不改 HOME、系统、认证或其他环境。下载先预算含解压及并发写入，保留 5 GiB。禁止泄露凭证或公开数据。
-A 负责 Git、状态、调度和报告。B 独占 .conda/acp 依赖写入，负责环境、仿真和联合测试。C 独占数据、统计和动作可视化。D 独立只读复测。Worker 不提交、不改共享状态。每个关键检查点写 logs/workers/角色名.log。只用真实证据。
-明确额度耗尽即全局停止新工作，安全完成原子操作，保存进度并通知 A，禁止换账号或模型。发现 PROJECT_STATE.json 为 PAUSING、PAUSED_QUOTA 或 PAUSED_USER 即安全暂停。仅用户或 Bot 恢复后核验额度和环境再继续。COMPLETED 不自动进入下一阶段。
+## 公共工程规范
+- 项目根：`/root/gpufree-data/ACP`
+- 每个项目终端先执行：`cd /root/gpufree-data/ACP && source scripts/setup_project_env.sh`，复用 `.conda/acp`。
+- 所有下载、缓存、临时文件留在项目盘，磁盘至少保留 5 GiB，不改 HOME、系统、认证或其他环境，禁止泄露凭证或公开数据。
+- 保留原 H0/A831 代码、配置、权重和评分只读；本轮输出严格隔离在 `artifacts/phase1a/` 下对应子目录，单文件单写者。
+- Worker 不提交 Git、不改共享状态（`AGENTS.md` / `PROGRESS.md` / `PROJECT_STATE.json` / `HANDOFF.md` 由 A 原子维护）。
+- 强制使用 Orca 原生 Orchestration（真实 Run/Task/Worker/Dispatch），不得单会话模拟角色。
+- 明确额度耗尽即全局暂停（`PROJECT_STATE.json` 置为 `PAUSED_QUOTA`），安全完成原子操作并通知 A；发现 `PAUSING` / `PAUSED_QUOTA` / `PAUSED_USER` 即停止新工作。不得静默切换未经指定的模型。
 
-用户指定 Cursor Opus 5.5 使用 Medium（claude-opus-5-5-medium），Grok 4.7 仍为 High。
+## 当前角色分工与模型限制（Phase 1A 生效）
+- **A — 总指挥**：Gemini Neon High（`gemini-4-neon-high`）。负责科研路线、实验设计、任务拆分、Orca 调度、GPU 预算、结果验收、Git 与状态维护及最终报告。
+- **B — 主力工程师**：Claude Code + DeepSeek V4.1 Flash（`deepseek-v4.1-flash[1M]`），`--permission-mode auto`，effort 仅允许 `xhigh`（常规）与 `max`（复杂），根据任务实际情况决定是否开启 UltraCode（开启时通过 `--settings '{"ultracode": true}'` 并核验实际生效状态）。可并行派发多个 DeepSeek Worker，指定主 Worker 独占 GPU 及 `.conda/acp` 写入权限，其余 B Worker 仅 CPU（`CUDA_VISIBLE_DEVICES=""`）。
+- **C — 常规开发与代码审查**：Antigravity Gemini Helium High（`gemini-helium-high`，备选 `gemini-4-hydrogen-high`）。负责数据分析、轨迹分析、测试、可视化与独立审查（CPU-only）。
+- **D — 高级工程辅助**：Codex GPT-6.3 Astra Medium（`gpt-6.3-astra`，effort `medium`），仅在 Codex 额度可用时调用。负责复杂代码实现、跨模块排错和关键技术复核（CPU-only）。
+- **E — 疑难科研专家**：Antigravity Claude Opus 5.5 Medium（`claude-opus-5-5-medium`，不使用 Sonnet）。按需短时调用，负责重大科研决策、MBRL 算法、世界模型、复杂 Bug 及实质性技术分歧。
+- **Cursor**：暂不主动调用。
 
-Phase 1 由 B 独占 GPU 执行性能测试、训练与监控。A 不接手 Worker 任务，负责决策、核验、状态与报告。Claude 必须以 --permission-mode auto --model 'deepseek-v4.1-flash[1m]' --effort max 在 Orca 终端启动，再用 worker-start --terminal 派发，核实 auto mode on。Cursor 使用已登录原版及 Run Everything。
-
-Phase 1 已验收归档。仅授权的一次 30000 轮训练和 8 组评估均已完成。已有结果见 docs/phase1_report.md。不得由恢复流程再次启动训练、评估、Stage 2 或深度改造。等待用户下一阶段指令。
-
-2026-12-23 新授权仅限 Phase1 诊断，允许 H0 30000 配套权重最多六条动作配对评估与必要推理，禁止训练和全量重评。B 独占 GPU，新增上限10800秒。各人只写 artifacts/phase1_diagnosis/ 个人子目录，A 统一状态和提交。原始文件只读。遇额度耗尽全局暂停。
-
-Phase 1 诊断完成。状态和报告已归档。A–D 对照训练仅为设计，必须等用户新授权，恢复时不得重跑。
-
-2026-12-23 仅授权 A831_S1_HeightMap_Seed42 从零一次，2048 环境，最多 3000 轮，全部 GPU 操作累计硬限 9360 秒。禁止其他训练。B 独占 GPU，C Grok 4.7 high 仅 CPU（Grok 额度耗尽时按用户最新指令由 Claude Code DeepSeek V4.1 Flash Max 接替 C），D Cursor Opus 5.6 medium 独立 CPU 审查。其他额度限制按原规则暂停。各角色仅写 artifacts/A831/个人目录，B另可写 experiments/phase1/A831_S1_HeightMap_Seed42。A 统一状态与版本。H0 只读。详见各 spec.md。
+## Phase 1A 归档状态（2026-12-25 完成）
+- Phase 1A 诊断与方案设计（T1 F0/F65、T2 上游差异与 `paper` 模式核查、T3 Phase 1B 方案与 Opus 5.5 审查）已完成并归档（见 [docs/phase1a_report.md](docs/phase1a_report.md)），实际新增 GPU 用时 **924.495 / 3600 秒**（0.257 卡时），项目累计余约 **11.626 卡时**。
+- 本轮诊断授权已结束（`COMPLETED`），**严禁在用户明确批准前启动 Phase 1B 训练、额外 GPU 评估、购买算力或 Stage 2/3 / 深度训练**。
