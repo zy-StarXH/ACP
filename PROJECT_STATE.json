@@ -76,15 +76,15 @@
     "D 独立核验训练和采样",
     "C 轨迹脚本合成自测",
     "E 离线补丁及回归，保留运行版本",
-    "A831 1000与2000轮轨迹分析"
+    "A831 1000与2000轮轨迹分析",
+    "831 五节点40回合已完成",
+    "D 独立复算 40 回合，原生评分一致"
   ],
   "running_tasks": [
-    "B 串行评估，已完成 A1000 与 A2000，A3000 运行中"
+    "C 落箱判定交叉验证与关键帧"
   ],
   "pending_tasks": [
-    "C 其余已验证轨迹",
-    "D 评估独立复核",
-    "结果验收"
+    "提交报告"
   ],
   "failed_tasks": [],
   "workers": [
@@ -618,7 +618,8 @@
       "taskId": "task_890870980b62",
       "terminal": "term_babfabcf-df4b-4e8c-90e6-642cc9748c75",
       "task": "831串行评估",
-      "status": "in_progress"
+      "status": "succeeded",
+      "report": "artifacts/A831/B/eval/verification_report.md"
     },
     {
       "role": "C",
@@ -664,6 +665,29 @@
       "task": "真实轨迹分析",
       "status": "succeeded",
       "report": "artifacts/A831/C/analysis/report.md"
+    },
+    {
+      "role": "C",
+      "model": "grok-4.7",
+      "agent": "Cursor",
+      "effort": "high",
+      "dispatchId": "ctx_1beee205f957",
+      "taskId": "task_e999cb84a91c",
+      "terminal": "term_279acab3-43d3-4232-91f0-fec48a4ce82d",
+      "task": "五节点真实轨迹",
+      "status": "in_progress"
+    },
+    {
+      "role": "D",
+      "model": "claude-opus-5-6",
+      "agent": "Cursor",
+      "effort": "medium",
+      "dispatchId": "ctx_c936bb902e3e",
+      "taskId": "task_c770ed4fe769",
+      "terminal": "structworker_f2d2d248-5b8e-47d4-bafc-21c63069808b",
+      "task": "独立验收",
+      "status": "succeeded",
+      "report": "artifacts/A831/D/review_eval.md"
     }
   ],
   "pause_reason": null,
@@ -860,20 +884,15 @@
     "artifacts/A831/B/run/monitor_incident.json",
     "artifacts/A831/D/review_train.md",
     "artifacts/A831/B/run/notify_log.jsonl",
-    "artifacts/A831/E/monitor_fix/offline_results.json"
+    "artifacts/A831/E/monitor_fix/offline_results.json",
+    "artifacts/A831/B/eval/eval_sequence_ledger.json",
+    "artifacts/A831/B/eval/verification_report.md",
+    "artifacts/A831/D/review_eval.md"
   ],
-  "active_processes": [
-    {
-      "pid": 13807,
-      "ledger": "artifacts/A831/B/eval/eval_sequence_ledger.json",
-      "started": "2026-12-25T14:40:42+0800",
-      "hard_limit_s": 2021.0,
-      "task": "serial native robust eval (8 envs/8 episodes, seed42, phase0, clip831 only)"
-    }
-  ],
-  "status": "RUNNING",
-  "next_action": "先核对 PID 13807 和评估账本。已记训练用量，恢复时另加实际评估墙钟，勿重跑。完成后唤醒C和D。",
-  "updated_at": "2026-12-25T14:52:32.359586+08:00",
+  "active_processes": [],
+  "status": "REVIEWING",
+  "next_action": "验收C图表和CSV，整理实验A，等待新授权。",
+  "updated_at": "2026-12-25T15:10:07.962245+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -961,7 +980,7 @@
   "diagnosis_report_commit": "55e314dd2fbe24cf070d9f4013dcad0011cc1134",
   "diagnosis_archive_sha256": "676bfae655bad664b81e6ab26cd4012496e02c56540d9f9e1abfbe2bca12cf48",
   "a831_gpu_limit_s": 9360,
-  "a831_gpu_used_s": 7338.596836805344,
+  "a831_gpu_used_s": 8493.583461046219,
   "prior_gpu_estimate_s": 78329.94,
   "h0_training_start": "2026-12-21T16:40:09+08:00",
   "h0_training_end": "2026-12-22T12:20:25+08:00",
@@ -978,5 +997,28 @@
       0,
       8
     ]
-  }
+  },
+  "a831_scores": {
+    "A831_1000": {
+      "success": 0.0,
+      "strict_success": 0.0
+    },
+    "A831_2000": {
+      "success": 0.0,
+      "strict_success": 0.0
+    },
+    "A831_3000": {
+      "success": 3.0,
+      "strict_success": 2.0
+    },
+    "H0_3000": {
+      "success": 0.0,
+      "strict_success": 0.0
+    },
+    "H0_30000": {
+      "success": 0.0,
+      "strict_success": 0.0
+    }
+  },
+  "evaluation_end": "2026-12-25T14:59:57+0800"
 }
