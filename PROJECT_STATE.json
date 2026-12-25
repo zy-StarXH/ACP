@@ -74,14 +74,14 @@
     "CPU回归和独立预审",
     "A831 3000轮完成，三对权重SHA256通过",
     "D 独立核验训练和采样",
-    "C 轨迹脚本合成自测"
+    "C 轨迹脚本合成自测",
+    "E 离线补丁及回归，保留运行版本"
   ],
   "running_tasks": [
     "B 串行评估",
-    "E 监控离线修复"
+    "C 真实轨迹分析"
   ],
   "pending_tasks": [
-    "C 真轨迹分析",
     "D 评估独立复核",
     "结果验收"
   ],
@@ -650,6 +650,17 @@
       "taskId": "task_47ad1a579f11",
       "terminal": "term_41cd2978-291e-4f7a-b392-9e68512a9572",
       "task": "监控离线修复",
+      "status": "succeeded"
+    },
+    {
+      "role": "C",
+      "model": "grok-4.7",
+      "agent": "Cursor",
+      "effort": "high",
+      "dispatchId": "ctx_8f09ae23a3cc",
+      "taskId": "task_14b8d793c6b0",
+      "terminal": "term_279acab3-43d3-4232-91f0-fec48a4ce82d",
+      "task": "真实轨迹分析",
       "status": "in_progress"
     }
   ],
@@ -846,7 +857,8 @@
     "artifacts/A831/B/run/budget.json",
     "artifacts/A831/B/run/monitor_incident.json",
     "artifacts/A831/D/review_train.md",
-    "artifacts/A831/B/run/notify_log.jsonl"
+    "artifacts/A831/B/run/notify_log.jsonl",
+    "artifacts/A831/E/monitor_fix/offline_results.json"
   ],
   "active_processes": [
     {
@@ -859,7 +871,7 @@
   ],
   "status": "RUNNING",
   "next_action": "先核对 PID 13807 和评估账本。已记训练用量，恢复时另加实际评估墙钟，勿重跑。完成后唤醒C和D。",
-  "updated_at": "2026-12-25T14:41:42.090001+08:00",
+  "updated_at": "2026-12-25T14:50:54.135863+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",

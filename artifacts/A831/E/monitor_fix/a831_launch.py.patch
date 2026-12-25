@@ -1,0 +1,105 @@
+--- a/artifacts/A831/B/a831_launch.py
++++ b/artifacts/A831/B/a831_launch.py
+@@ -35,6 +35,7 @@
+ H0_ENV_SHA = "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5"
+ H0_AGENT_SHA = "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76"
+ PAUSE_STATES = {"PAUSING", "PAUSED_QUOTA", "PAUSED_USER"}
++PAUSE_MARKER_NAME = "pause_marker.json"
+ TASK = "Instinct-ACP-Track-G1-v1"
+ 
+ 
+@@ -64,6 +65,47 @@
+         f.write(line.rstrip("\n") + "\n")
+ 
+ 
++def read_pause_marker(evidence_dir: Path) -> dict | None:
++    p = Path(evidence_dir) / PAUSE_MARKER_NAME
++    if not p.is_file():
++        return None
++    try:
++        body = json.loads(p.read_text(encoding="utf-8"))
++    except Exception as exc:  # noqa: BLE001
++        body = {"error": f"{type(exc).__name__}: {exc}"}
++    if not isinstance(body, dict):
++        body = {"value": body}
++    out = dict(body)
++    out["path"] = str(p)
++    return out
++
++
++def stop_for_pause_marker(evidence_dir: Path, pgid: int, worker_log: Path, meta: dict | None = None, meta_path: Path | None = None) -> dict | None:
++    marker = read_pause_marker(evidence_dir)
++    if marker is None:
++        return None
++    reason = marker.get("reason") or marker.get("kind") or "unspecified"
++    append_log(worker_log, f"[{now_iso()}] PAUSE MARKER {marker['path']} reason={reason} event={marker.get('notify_event')}: SIGINT pgid {pgid} (priority check)")
++    ok = False
++    err = None
++    try:
++        os.killpg(int(pgid), signal.SIGINT)
++        ok = True
++    except Exception as exc:  # noqa: BLE001
++        err = f"{type(exc).__name__}: {exc}"
++        append_log(worker_log, f"[{now_iso()}] PAUSE MARKER SIGINT failed: {err}")
++    if meta is not None:
++        meta["pause_marker_stop_sigint_sent"] = ok
++        meta["pause_marker_stop_reason"] = reason
++        meta["pause_marker_path"] = marker["path"]
++        meta["pause_marker_stop_ts"] = now_iso()
++        if err:
++            meta["pause_marker_stop_error"] = err
++        if meta_path is not None:
++            atomic_json(meta_path, meta)
++    return marker
++
++
+ def scan_training_procs() -> list[dict]:
+     out = []
+     mypid = os.getpid()
+@@ -105,6 +147,11 @@
+ def check_preconditions(args) -> tuple[list[str], dict]:
+     errors = []
+     info = {}
++    # Explicit pause marker (quota-safe-stop) is checked FIRST, before state/GPU/process checks.
++    pause_marker = read_pause_marker(Path(args.evidence_dir).resolve())
++    info["pause_marker"] = pause_marker
++    if pause_marker is not None:
++        errors.append(f"explicit pause marker present (priority check): {pause_marker['path']} reason={pause_marker.get('reason') or pause_marker.get('kind')} event={pause_marker.get('notify_event')}")
+     try:
+         state = json.loads(Path(args.project_state).read_text(encoding="utf-8"))
+         info["project_state_status"] = state.get("status")
+@@ -480,11 +527,17 @@
+     signal.signal(signal.SIGINT, _on_sig)
+     budget_stopped = False
+     budget_fallback_sigint = False
++    pause_marker_stopped = False
+     try:
+         while True:
+             rc = proc.poll()
+             if rc is not None:
+                 break
++            # Explicit monitor quota pause marker has priority over state/budget checks.
++            if not pause_marker_stopped:
++                marker = stop_for_pause_marker(evid, meta["pgid"], worker_log, meta, meta_path)
++                if marker is not None:
++                    pause_marker_stopped = True
+             now = time.time()
+             elapsed = now - t_start
+             # pause state check
+@@ -532,6 +585,7 @@
+             "wall_s": time.time() - t_start,
+             "exitcode": rc,
+             "supervisor_stop_signal": stop_sig["sig"],
++            "pause_marker_stopped": bool(pause_marker_stopped),
+         })
+         atomic_json(meta_path, meta)
+         passive_final = None
+@@ -557,6 +611,8 @@
+             "exit_status": exit_status,
+             "budget_stop": (passive_final or {}).get("budget_stop"),
+             "budget_fallback_sigint_sent": bool(budget_fallback_sigint),
++            "pause_marker_stopped": bool(pause_marker_stopped),
++            "pause_marker_stop_sigint_sent": bool(meta.get("pause_marker_stop_sigint_sent", False)),
+             "note": "only this training run wall is recorded here; A adds evaluation wall into PROJECT_STATE a831_gpu_used_s. budget_stop is distinct from completed.",
+         })
+         append_log(worker_log, f"[{end_time}] END A831 pid={proc.pid} exit={rc} wall_s={meta['wall_s']:.1f}")

@@ -1,0 +1,183 @@
+--- a/artifacts/A831/B/monitor_a831.py
++++ b/artifacts/A831/B/monitor_a831.py
+@@ -27,6 +27,9 @@
+ from pathlib import Path
+ 
+ PAUSE_STATES = {"PAUSING", "PAUSED_QUOTA", "PAUSED_USER"}
++PAUSE_MARKER_NAME = "pause_marker.json"
++QUOTA_USAGE_LIMIT_RE = re.compile(r"stopped at its usage limit", re.IGNORECASE)
++NETWORK_ERROR_HINTS = ("connection", "network", "timed out", "timeout", "unreachable", "temporary failure", "name or service", "econn", "socket")
+ ITER_RE = re.compile(
+     r"^it (\d+) \| ([\d.eE+-]+) h \| wm (\S+) e8 (\S+) bce (\S+) \| pi (\S+) v (\S+) imag_r (\S+) surv (\S+) \| "
+     r"ep_len (\S+) term (\S+) eta (\S+)/(\S+) .*?\| ([\d.eE+-]+) it/s mem ([\d.eE+-]+)G(?: \| skipped (\d+))?"
+@@ -91,6 +94,15 @@
+         return float("nan")
+ 
+ 
++def quota_warning_in_text(text: str) -> bool:
++    return bool(QUOTA_USAGE_LIMIT_RE.search(text or ""))
++
++
++def looks_like_network_error(text: str) -> bool:
++    low = (text or "").lower()
++    return any(hint in low for hint in NETWORK_ERROR_HINTS)
++
++
+ class Monitor:
+     def __init__(self, meta_path: Path, interval: float):
+         self.meta_path = meta_path.resolve()
+@@ -125,6 +137,8 @@
+         self.lock_path = self.evidence_dir / "monitor.lock"
+         self.st = load_json(self.state_path) or {"sent": {}, "polls": 0}
+         self.st.setdefault("sent", {})
++        self.st.setdefault("quota_limited_events", {})
++        self.pause_marker_path = self.evidence_dir / PAUSE_MARKER_NAME
+         self.log_pos = int(self.st.get("log_pos", 0))
+         self.log_partial = self.st.get("log_partial", "")
+         self.last_row = self.st.get("last_row")
+@@ -189,10 +203,32 @@
+             append_line(self.evidence_dir / "worker.log", f"[{now_iso()}] monitor {reason}: signal failed {type(exc).__name__}: {exc}")
+             return False
+ 
++    def _write_pause_marker(self, reason: str, details: dict | None = None) -> dict:
++        rec = {
++            "kind": "a831_pause_marker",
++            "reason": reason,
++            "source": "monitor_a831",
++            "ts": time.time(),
++            "ts_iso": now_iso(),
++            "monitor_pid": os.getpid(),
++            "training_pid": self.pid,
++            "evidence_dir": str(self.evidence_dir),
++            "note": "explicit quota signal; launcher must check this marker first and stop training safely",
++        }
++        rec.update(details or {})
++        try:
++            if not self.pause_marker_path.exists():
++                atomic_json(self.pause_marker_path, clean_json(rec))
++            return {"path": str(self.pause_marker_path), "written": True, "reason": reason}
++        except Exception as exc:  # noqa: BLE001
++            append_line(self.evidence_dir / "worker.log", f"[{now_iso()}] monitor pause marker write failed: {type(exc).__name__}: {exc}")
++            return {"path": str(self.pause_marker_path), "written": False, "reason": reason, "error": f"{type(exc).__name__}: {exc}"}
++
+     def _notify(self, event: str, kind: str, subject: str, body: str):
+-        if event in self.st["sent"]:
++        if event in self.st["sent"] or event in self.st.get("quota_limited_events", {}):
+             return
+-        rec = {"ts": time.time(), "event": event, "kind": kind, "subject": subject, "body": body, "sent": False}
++        rec = {"ts": time.time(), "event": event, "kind": kind, "subject": subject, "body": body, "sent": False,
++               "delivery": "not_attempted", "error_kind": None}
+         if self.orca_enabled:
+             cmd = [self.orca_bin, "orchestration", "send", "--from", self.from_handle, "--type", kind, "--subject", subject, "--body", body]
+             if self.task_id:
+@@ -201,16 +237,68 @@
+                 cmd += ["--dispatch-id", self.dispatch_id]
+             try:
+                 r = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
+-                rec["sent"] = r.returncode == 0
++                stdout = r.stdout or ""
++                stderr = r.stderr or ""
++                combined = stdout + "\n" + stderr
+                 rec["exitcode"] = r.returncode
+-                rec["stdout_tail"] = r.stdout[-300:]
+-                rec["stderr_tail"] = r.stderr[-300:]
++                rec["stdout_tail"] = stdout[-300:]
++                rec["stderr_tail"] = stderr[-300:]
++                if quota_warning_in_text(combined):
++                    rec["sent"] = False
++                    rec["delivery"] = "quota_limited"
++                    rec["error_kind"] = "quota_limit"
++                    rec["retryable"] = False
++                    marker = self._write_pause_marker("orca_usage_limit", {
++                        "source_detail": "monitor_a831._notify",
++                        "notify_event": event,
++                        "notify_kind": kind,
++                        "subject": subject,
++                        "orca_exitcode": r.returncode,
++                        "stdout_tail": rec["stdout_tail"],
++                        "stderr_tail": rec["stderr_tail"],
++                    })
++                    rec["pause_marker"] = marker["path"]
++                    rec["pause_marker_written"] = bool(marker.get("written"))
++                    if marker.get("error"):
++                        rec["pause_marker_error"] = marker["error"]
++                elif r.returncode == 0:
++                    rec["sent"] = True
++                    rec["delivery"] = "sent"
++                else:
++                    kind_err = "network_error" if looks_like_network_error(combined) else "orca_error"
++                    rec["sent"] = False
++                    rec["delivery"] = kind_err
++                    rec["error_kind"] = kind_err
++                    rec["retryable"] = True
++            except subprocess.TimeoutExpired as exc:
++                rec["sent"] = False
++                rec["delivery"] = "network_error"
++                rec["error_kind"] = "network_error"
++                rec["retryable"] = True
++                rec["error"] = f"TimeoutExpired: {exc}"
++            except OSError as exc:
++                rec["sent"] = False
++                rec["delivery"] = "network_error"
++                rec["error_kind"] = "network_error"
++                rec["retryable"] = True
++                rec["error"] = f"{type(exc).__name__}: {exc}"
+             except Exception as exc:  # noqa: BLE001
++                rec["sent"] = False
++                rec["delivery"] = "notify_error"
++                rec["error_kind"] = "notify_error"
++                rec["retryable"] = True
+                 rec["error"] = f"{type(exc).__name__}: {exc}"
++        else:
++            rec["delivery"] = "orca_disabled"
+         append_line(self.notify_log, json.dumps(clean_json(rec)))
+         if rec["sent"] or not self.orca_enabled:
+             self.st["sent"][event] = {"ts": rec["ts"], "subject": subject, "sent": rec["sent"]}
+-        print(f"[A831MON] notify {event} kind={kind} sent={rec['sent']} subject={subject}", flush=True)
++        elif rec.get("delivery") == "quota_limited":
++            self.st.setdefault("quota_limited_events", {})[event] = {
++                "ts": rec["ts"], "subject": subject, "delivery": "quota_limited",
++                "error_kind": "quota_limit", "pause_marker": rec.get("pause_marker"), "sent": False,
++            }
++        print(f"[A831MON] notify {event} kind={kind} sent={rec['sent']} delivery={rec.get('delivery')} subject={subject}", flush=True)
+ 
+     def _read_state(self):
+         st = load_json(self.project_state)
+@@ -345,11 +433,20 @@
+         state = self._read_state()
+         status = str(state.get("status", ""))
+         pause_reason = str(state.get("pause_reason", "") or "")
+-        paused = status.upper() in PAUSE_STATES or pause_reason.upper() in PAUSE_STATES
++        quota_agent = state.get("quota_exhausted_agent")
++        quota_state = status.upper() == "PAUSED_QUOTA" or pause_reason.upper() == "PAUSED_QUOTA" or bool(quota_agent)
++        paused = status.upper() in PAUSE_STATES or pause_reason.upper() in PAUSE_STATES or bool(quota_agent)
+         pause_msg = None
+         if paused and not self.pause_signaled:
+             self.pause_signaled = True
+-            pause_msg = f"PROJECT_STATE pause detected status={status!r} pause_reason={pause_reason!r}"
++            pause_msg = f"PROJECT_STATE pause detected status={status!r} pause_reason={pause_reason!r} quota_exhausted_agent={quota_agent!r}"
++            if quota_state:
++                marker = self._write_pause_marker("project_state_quota", {
++                    "source_detail": "monitor_a831._check_budget_and_pause",
++                    "state_status": status, "pause_reason": pause_reason,
++                    "quota_exhausted_agent": quota_agent,
++                })
++                pause_msg += f" pause_marker={marker['path']} written={marker.get('written')}"
+             self._alert("pause_state", pause_msg)
+             if self.alive():
+                 self._signal_group(signal.SIGINT, "pause state")
+@@ -459,11 +556,13 @@
+             "budget": budget,
+             "errors_recent": self.errors[-10:],
+             "notifications_sent": sorted(self.st.get("sent", {}).keys()),
++            "quota_limited_events": sorted(self.st.get("quota_limited_events", {}).keys()),
++            "pause_marker": {"path": str(self.pause_marker_path), "present": self.pause_marker_path.is_file()},
+             "note": "monitor reads log/passive/state only; never touches GPU kernels; budget soft stop is done by the hook (paired save at complete iteration boundary at train_wall_cap - margin); monitor SIGINT at train_wall_cap is fallback only; budget_stop is distinct from completed",
+         }
+         atomic_json(self.status_path, clean_json(status))
+         append_line(self.monitor_jsonl, json.dumps(clean_json(status)))
+-        return not (not alive and self.exit_seen)
++        return bool((not alive) and self.exit_seen)
+ 
+     def run(self) -> int:
+         self.evidence_dir.mkdir(parents=True, exist_ok=True)

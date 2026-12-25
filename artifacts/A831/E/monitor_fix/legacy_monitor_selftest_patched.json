@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "checks": {
+    "warmup_policy_nan_allowed": true,
+    "nonfinite_wm_detected": true,
+    "nonfinite_policy_after_501_detected": true,
+    "pause_state_detected": true,
+    "budget_safe_stop_sigint": true,
+    "budget_hard_kill_fallback": true,
+    "budget_stop_handoff_distinct": true,
+    "monitor_json_serializable": true
+  }
+}

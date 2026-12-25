@@ -1,0 +1,707 @@
+{
+ "kind": "offline_cpu_test_monitor_fix",
+ "ts": "2026-12-25T14:50:00+0800",
+ "cpu_only": true,
+ "cuda_visible_devices": "",
+ "real_orca_invoked": false,
+ "source_files_modified": false,
+ "source_current_sha256": {
+  "monitor_a831.py": "e8fe79509b5cedbaddda3a2bac28f0d555d064593d91feb3ea41aa46ba7faba7",
+  "a831_launch.py": "e4d0583633b3f1e1cb291092135f209dd9c716d953488b26554d58a39799488d"
+ },
+ "source_original_snapshot_sha256": {
+  "monitor_a831.py": "e8fe79509b5cedbaddda3a2bac28f0d555d064593d91feb3ea41aa46ba7faba7",
+  "a831_launch.py": "e4d0583633b3f1e1cb291092135f209dd9c716d953488b26554d58a39799488d"
+ },
+ "patched_sha256": {
+  "monitor_a831.py": "0b09e5c1c035fd6d8b05999050818f0a0f15cee0814e8bd6ac12739d37284dbe",
+  "a831_launch.py": "a2f73de18301c9ed73e5c41239789f4adda6271e4482e07c8103452246283ed4"
+ },
+ "source_unchanged_vs_snapshot": true,
+ "patch_apply": {
+  "files": {
+   "monitor_a831.py": {
+    "patch_exit": 0,
+    "patch_stdout": "patching file artifacts/A831/B/monitor_a831.py\n",
+    "patch_stderr": "",
+    "applied_sha256": "0b09e5c1c035fd6d8b05999050818f0a0f15cee0814e8bd6ac12739d37284dbe",
+    "patched_sha256": "0b09e5c1c035fd6d8b05999050818f0a0f15cee0814e8bd6ac12739d37284dbe",
+    "equals_patched": true,
+    "patch_tool": "/usr/bin/patch"
+   },
+   "a831_launch.py": {
+    "patch_exit": 0,
+    "patch_stdout": "patching file artifacts/A831/B/a831_launch.py\n",
+    "patch_stderr": "",
+    "applied_sha256": "a2f73de18301c9ed73e5c41239789f4adda6271e4482e07c8103452246283ed4",
+    "patched_sha256": "a2f73de18301c9ed73e5c41239789f4adda6271e4482e07c8103452246283ed4",
+    "equals_patched": true,
+    "patch_tool": "/usr/bin/patch"
+   }
+  },
+  "ok": true
+ },
+ "quota_stdout_source": "/root/gpufree-data/ACP/artifacts/A831/B/run/notify_log.jsonl",
+ "scenarios": {
+  "normal_multi_round_exit": {
+   "old": {
+    "run_rc_0": true,
+    "poll_calls": 1,
+    "returns": [
+     {
+      "call": 1,
+      "alive_before": true,
+      "poll_ret": true
+     }
+    ],
+    "never_done_while_alive": false,
+    "done_after_exit": false,
+    "kept_polling_past_one_alive_round": false,
+    "final_status_alive_false": false,
+    "final_exitcode_0": false,
+    "final_passive_completed": false,
+    "state_polls_equal_calls": true,
+    "completed_notify_logged": false,
+    "no_pause_marker": true,
+    "ok": false
+   },
+   "new": {
+    "run_rc_0": true,
+    "poll_calls": 4,
+    "returns": [
+     {
+      "call": 1,
+      "alive_before": true,
+      "poll_ret": false
+     },
+     {
+      "call": 2,
+      "alive_before": true,
+      "poll_ret": false
+     },
+     {
+      "call": 3,
+      "alive_before": true,
+      "poll_ret": false
+     },
+     {
+      "call": 4,
+      "alive_before": false,
+      "poll_ret": true
+     }
+    ],
+    "never_done_while_alive": true,
+    "done_after_exit": true,
+    "kept_polling_past_one_alive_round": true,
+    "final_status_alive_false": true,
+    "final_exitcode_0": true,
+    "final_passive_completed": true,
+    "state_polls_equal_calls": true,
+    "completed_notify_logged": true,
+    "no_pause_marker": true,
+    "ok": true
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "notify_quota_rc0": {
+   "old": {
+    "scenario": "quota_rc0",
+    "scenario_source": "/root/gpufree-data/ACP/artifacts/A831/B/run/notify_log.jsonl",
+    "fake_orca_calls": 1,
+    "notify_entries": 1,
+    "entries": [
+     {
+      "ts": 1798181400.1248317,
+      "event": "evt_quota",
+      "kind": "handoff",
+      "subject": "A831 quota test",
+      "body": "body",
+      "sent": true,
+      "exitcode": 0,
+      "stdout_tail": "messageId=msg_2400638f02ba warnings=\"Queued. run:run_cabe7fa23821 stopped at its usage limit; Orca continues it at Thu, Dec 24, 1:04 AM, then delivers this.\"\n",
+      "stderr_tail": ""
+     }
+    ],
+    "marker_exists": false,
+    "marker": null,
+    "tmp_left": [],
+    "state_sent": [
+     "evt_quota"
+    ],
+    "state_quota_events": [],
+    "check": {
+     "not_sent": false,
+     "delivery_quota_limited": false,
+     "error_kind_quota_limit": false,
+     "not_retryable": false,
+     "rc0_preserved": true,
+     "stdout_has_warning": true,
+     "deduped_single_call": true,
+     "single_log_entry": true,
+     "marker_present": false,
+     "marker_reason": false,
+     "marker_event": false,
+     "marker_kind": false,
+     "marker_atomic_no_tmp": true,
+     "not_in_sent_state": false,
+     "in_quota_state": false
+    },
+    "ok": false
+   },
+   "new": {
+    "scenario": "quota_rc0",
+    "scenario_source": "/root/gpufree-data/ACP/artifacts/A831/B/run/notify_log.jsonl",
+    "fake_orca_calls": 1,
+    "notify_entries": 1,
+    "entries": [
+     {
+      "ts": 1798181400.125704,
+      "event": "evt_quota",
+      "kind": "handoff",
+      "subject": "A831 quota test",
+      "body": "body",
+      "sent": false,
+      "delivery": "quota_limited",
+      "error_kind": "quota_limit",
+      "exitcode": 0,
+      "stdout_tail": "messageId=msg_2400638f02ba warnings=\"Queued. run:run_cabe7fa23821 stopped at its usage limit; Orca continues it at Thu, Dec 24, 1:04 AM, then delivers this.\"\n",
+      "stderr_tail": "",
+      "retryable": false,
+      "pause_marker": "/root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/notify_new_quota_rc0/pause_marker.json",
+      "pause_marker_written": true
+     }
+    ],
+    "marker_exists": true,
+    "marker": {
+     "kind": "a831_pause_marker",
+     "reason": "orca_usage_limit",
+     "source": "monitor_a831",
+     "ts": 1798181400.1257153,
+     "ts_iso": "2026-12-25T14:50:00+08:00",
+     "monitor_pid": 18736,
+     "training_pid": 99999999,
+     "evidence_dir": "/root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/notify_new_quota_rc0",
+     "note": "explicit quota signal; launcher must check this marker first and stop training safely",
+     "source_detail": "monitor_a831._notify",
+     "notify_event": "evt_quota",
+     "notify_kind": "handoff",
+     "subject": "A831 quota test",
+     "orca_exitcode": 0,
+     "stdout_tail": "messageId=msg_2400638f02ba warnings=\"Queued. run:run_cabe7fa23821 stopped at its usage limit; Orca continues it at Thu, Dec 24, 1:04 AM, then delivers this.\"\n",
+     "stderr_tail": ""
+    },
+    "tmp_left": [],
+    "state_sent": [],
+    "state_quota_events": [
+     "evt_quota"
+    ],
+    "check": {
+     "not_sent": true,
+     "delivery_quota_limited": true,
+     "error_kind_quota_limit": true,
+     "not_retryable": true,
+     "rc0_preserved": true,
+     "stdout_has_warning": true,
+     "deduped_single_call": true,
+     "single_log_entry": true,
+     "marker_present": true,
+     "marker_reason": true,
+     "marker_event": true,
+     "marker_kind": true,
+     "marker_atomic_no_tmp": true,
+     "not_in_sent_state": true,
+     "in_quota_state": true
+    },
+    "ok": true
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "notify_network_timeout_then_ok": {
+   "old": {
+    "scenario": "network_timeout_then_ok",
+    "scenario_source": "fixture",
+    "fake_orca_calls": 2,
+    "notify_entries": 2,
+    "entries": [
+     {
+      "ts": 1798181400.1324446,
+      "event": "evt_net",
+      "kind": "handoff",
+      "subject": "A831 net test",
+      "body": "body",
+      "sent": false,
+      "error": "TimeoutExpired: Command '['/root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/notify_old_network_timeout_then_ok/fake_orca_binary_not_real', 'orchestration', 'send', '--from', 'term_selftest', '--type', 'handoff', '--subject', 'A831 net test', '--body', 'body']' timed out after 25 seconds"
+     },
+     {
+      "ts": 1798181400.13253,
+      "event": "evt_net",
+      "kind": "handoff",
+      "subject": "A831 net test",
+      "body": "body",
+      "sent": true,
+      "exitcode": 0,
+      "stdout_tail": "messageId=msg_ok\n",
+      "stderr_tail": ""
+     }
+    ],
+    "marker_exists": false,
+    "marker": null,
+    "tmp_left": [],
+    "state_sent": [
+     "evt_net"
+    ],
+    "state_quota_events": [],
+    "check": {
+     "two_attempts": true,
+     "two_log_entries": true,
+     "first_not_sent": true,
+     "first_network_error": false,
+     "first_retryable": false,
+     "first_error_timeout": true,
+     "second_sent": false,
+     "no_marker": true,
+     "in_sent_state": true,
+     "not_in_quota_state": true
+    },
+    "ok": false
+   },
+   "new": {
+    "scenario": "network_timeout_then_ok",
+    "scenario_source": "fixture",
+    "fake_orca_calls": 2,
+    "notify_entries": 2,
+    "entries": [
+     {
+      "ts": 1798181400.133365,
+      "event": "evt_net",
+      "kind": "handoff",
+      "subject": "A831 net test",
+      "body": "body",
+      "sent": false,
+      "delivery": "network_error",
+      "error_kind": "network_error",
+      "retryable": true,
+      "error": "TimeoutExpired: Command '['/root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/notify_new_network_timeout_then_ok/fake_orca_binary_not_real', 'orchestration', 'send', '--from', 'term_selftest', '--type', 'handoff', '--subject', 'A831 net test', '--body', 'body']' timed out after 25 seconds"
+     },
+     {
+      "ts": 1798181400.13345,
+      "event": "evt_net",
+      "kind": "handoff",
+      "subject": "A831 net test",
+      "body": "body",
+      "sent": true,
+      "delivery": "sent",
+      "error_kind": null,
+      "exitcode": 0,
+      "stdout_tail": "messageId=msg_ok\n",
+      "stderr_tail": ""
+     }
+    ],
+    "marker_exists": false,
+    "marker": null,
+    "tmp_left": [],
+    "state_sent": [
+     "evt_net"
+    ],
+    "state_quota_events": [],
+    "check": {
+     "two_attempts": true,
+     "two_log_entries": true,
+     "first_not_sent": true,
+     "first_network_error": true,
+     "first_retryable": true,
+     "first_error_timeout": true,
+     "second_sent": true,
+     "no_marker": true,
+     "in_sent_state": true,
+     "not_in_quota_state": true
+    },
+    "ok": true
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "notify_network_nonzero": {
+   "old": {
+    "scenario": "network_nonzero",
+    "scenario_source": "fixture",
+    "fake_orca_calls": 1,
+    "notify_entries": 1,
+    "entries": [
+     {
+      "ts": 1798181400.1343052,
+      "event": "evt_neterr",
+      "kind": "handoff",
+      "subject": "A831 neterr test",
+      "body": "body",
+      "sent": false,
+      "exitcode": 1,
+      "stdout_tail": "",
+      "stderr_tail": "Error: connection refused (network unreachable)\n"
+     }
+    ],
+    "marker_exists": false,
+    "marker": null,
+    "tmp_left": [],
+    "state_sent": [],
+    "state_quota_events": [],
+    "check": {
+     "not_sent": true,
+     "delivery_network_error": false,
+     "error_kind_network_error": false,
+     "retryable": false,
+     "no_marker": true
+    },
+    "ok": false
+   },
+   "new": {
+    "scenario": "network_nonzero",
+    "scenario_source": "fixture",
+    "fake_orca_calls": 1,
+    "notify_entries": 1,
+    "entries": [
+     {
+      "ts": 1798181400.1351032,
+      "event": "evt_neterr",
+      "kind": "handoff",
+      "subject": "A831 neterr test",
+      "body": "body",
+      "sent": false,
+      "delivery": "network_error",
+      "error_kind": "network_error",
+      "exitcode": 1,
+      "stdout_tail": "",
+      "stderr_tail": "Error: connection refused (network unreachable)\n",
+      "retryable": true
+     }
+    ],
+    "marker_exists": false,
+    "marker": null,
+    "tmp_left": [],
+    "state_sent": [],
+    "state_quota_events": [],
+    "check": {
+     "not_sent": true,
+     "delivery_network_error": true,
+     "error_kind_network_error": true,
+     "retryable": true,
+     "no_marker": true
+    },
+    "ok": true
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "notify_normal_ok": {
+   "old": {
+    "scenario": "normal_ok",
+    "scenario_source": "fixture",
+    "fake_orca_calls": 1,
+    "notify_entries": 1,
+    "entries": [
+     {
+      "ts": 1798181400.135901,
+      "event": "evt_ok",
+      "kind": "handoff",
+      "subject": "A831 ok test",
+      "body": "body",
+      "sent": true,
+      "exitcode": 0,
+      "stdout_tail": "messageId=msg_ok\n",
+      "stderr_tail": ""
+     }
+    ],
+    "marker_exists": false,
+    "marker": null,
+    "tmp_left": [],
+    "state_sent": [
+     "evt_ok"
+    ],
+    "state_quota_events": [],
+    "check": {
+     "sent": true,
+     "no_marker": true,
+     "in_sent_state": true
+    },
+    "ok": true
+   },
+   "new": {
+    "scenario": "normal_ok",
+    "scenario_source": "fixture",
+    "fake_orca_calls": 1,
+    "notify_entries": 1,
+    "entries": [
+     {
+      "ts": 1798181400.1367178,
+      "event": "evt_ok",
+      "kind": "handoff",
+      "subject": "A831 ok test",
+      "body": "body",
+      "sent": true,
+      "delivery": "sent",
+      "error_kind": null,
+      "exitcode": 0,
+      "stdout_tail": "messageId=msg_ok\n",
+      "stderr_tail": ""
+     }
+    ],
+    "marker_exists": false,
+    "marker": null,
+    "tmp_left": [],
+    "state_sent": [
+     "evt_ok"
+    ],
+    "state_quota_events": [],
+    "check": {
+     "sent": true,
+     "no_marker": true,
+     "in_sent_state": true
+    },
+    "ok": true
+   },
+   "old_fails": false,
+   "new_passes": true
+  },
+  "state_paused_quota": {
+   "old": {
+    "checks": {
+     "paused": true,
+     "pause_signaled": true,
+     "sigint_sent": true,
+     "marker_present": false,
+     "marker_reason": false,
+     "marker_atomic_no_tmp": true,
+     "ok": false
+    },
+    "signals": [
+     [
+      2,
+      "pause state"
+     ]
+    ],
+    "marker": null
+   },
+   "new": {
+    "checks": {
+     "paused": true,
+     "pause_signaled": true,
+     "sigint_sent": true,
+     "marker_present": true,
+     "marker_reason": true,
+     "marker_atomic_no_tmp": true,
+     "ok": true
+    },
+    "signals": [
+     [
+      2,
+      "pause state"
+     ]
+    ],
+    "marker": {
+     "kind": "a831_pause_marker",
+     "reason": "project_state_quota",
+     "source": "monitor_a831",
+     "ts": 1798181400.1385682,
+     "ts_iso": "2026-12-25T14:50:00+08:00",
+     "monitor_pid": 18736,
+     "training_pid": 99999999,
+     "evidence_dir": "/root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/state_new_paused_quota",
+     "note": "explicit quota signal; launcher must check this marker first and stop training safely",
+     "source_detail": "monitor_a831._check_budget_and_pause",
+     "state_status": "PAUSED_QUOTA",
+     "pause_reason": "PAUSED_QUOTA",
+     "quota_exhausted_agent": null
+    }
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "state_quota_agent": {
+   "old": {
+    "checks": {
+     "paused": false,
+     "pause_signaled": false,
+     "sigint_sent": false,
+     "marker_present": false,
+     "marker_reason": false,
+     "marker_atomic_no_tmp": true,
+     "ok": false
+    },
+    "signals": [],
+    "marker": null
+   },
+   "new": {
+    "checks": {
+     "paused": true,
+     "pause_signaled": true,
+     "sigint_sent": true,
+     "marker_present": true,
+     "marker_reason": true,
+     "marker_atomic_no_tmp": true,
+     "ok": true
+    },
+    "signals": [
+     [
+      2,
+      "pause state"
+     ]
+    ],
+    "marker": {
+     "kind": "a831_pause_marker",
+     "reason": "project_state_quota",
+     "source": "monitor_a831",
+     "ts": 1798181400.1400585,
+     "ts_iso": "2026-12-25T14:50:00+08:00",
+     "monitor_pid": 18736,
+     "training_pid": 99999999,
+     "evidence_dir": "/root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/state_new_quota_agent",
+     "note": "explicit quota signal; launcher must check this marker first and stop training safely",
+     "source_detail": "monitor_a831._check_budget_and_pause",
+     "state_status": "RUNNING",
+     "pause_reason": "",
+     "quota_exhausted_agent": "A"
+    }
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "launcher_marker_priority_running": {
+   "old": {
+    "errors": [],
+    "marker_errors": [],
+    "state_errors": [],
+    "marker_error_first": false,
+    "info_has_pause_marker": false,
+    "info_pause_marker_reason": null,
+    "ready": true,
+    "ok": false
+   },
+   "new": {
+    "errors": [
+     "explicit pause marker present (priority check): /root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/launch_prio_new_running/evidence/pause_marker.json reason=orca_usage_limit event=evt_quota"
+    ],
+    "marker_errors": [
+     "explicit pause marker present (priority check): /root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/launch_prio_new_running/evidence/pause_marker.json reason=orca_usage_limit event=evt_quota"
+    ],
+    "state_errors": [],
+    "marker_error_first": true,
+    "info_has_pause_marker": true,
+    "info_pause_marker_reason": "orca_usage_limit",
+    "ready": false,
+    "ok": true
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "launcher_marker_priority_pausing": {
+   "old": {
+    "errors": [
+     "PROJECT_STATE pause state status='PAUSING' pause_reason='PAUSED_QUOTA'",
+     "PROJECT_STATE status is 'PAUSING', expected RUNNING"
+    ],
+    "marker_errors": [],
+    "state_errors": [
+     "PROJECT_STATE pause state status='PAUSING' pause_reason='PAUSED_QUOTA'",
+     "PROJECT_STATE status is 'PAUSING', expected RUNNING"
+    ],
+    "marker_error_first": false,
+    "info_has_pause_marker": false,
+    "info_pause_marker_reason": null,
+    "ready": false,
+    "ok": false
+   },
+   "new": {
+    "errors": [
+     "explicit pause marker present (priority check): /root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/launch_prio_new_pausing/evidence/pause_marker.json reason=orca_usage_limit event=evt_quota",
+     "PROJECT_STATE pause state status='PAUSING' pause_reason='PAUSED_QUOTA'",
+     "PROJECT_STATE status is 'PAUSING', expected RUNNING"
+    ],
+    "marker_errors": [
+     "explicit pause marker present (priority check): /root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/launch_prio_new_pausing/evidence/pause_marker.json reason=orca_usage_limit event=evt_quota"
+    ],
+    "state_errors": [
+     "PROJECT_STATE pause state status='PAUSING' pause_reason='PAUSED_QUOTA'",
+     "PROJECT_STATE status is 'PAUSING', expected RUNNING"
+    ],
+    "marker_error_first": true,
+    "info_has_pause_marker": true,
+    "info_pause_marker_reason": "orca_usage_limit",
+    "ready": false,
+    "ok": true
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "launcher_marker_stop_helper": {
+   "old": {
+    "ok": false,
+    "error": "stop_for_pause_marker absent in old version"
+   },
+   "new": {
+    "ok": true,
+    "checks": {
+     "returned_marker": true,
+     "sigint_to_pgid": true,
+     "log_mentions_marker": true,
+     "meta_flag_sent": true,
+     "meta_reason": true,
+     "atomic_no_tmp": true,
+     "ok": true
+    },
+    "sigs": [
+     [
+      23456,
+      2
+     ]
+    ],
+    "meta_after": {
+     "pid": 12345,
+     "pgid": 23456,
+     "pause_marker_stop_sigint_sent": true,
+     "pause_marker_stop_reason": "orca_usage_limit",
+     "pause_marker_path": "/root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/launch_stop_new/evidence/pause_marker.json",
+     "pause_marker_stop_ts": "2026-12-25T14:50:00+08:00"
+    },
+    "log_lines": [
+     "[2026-12-25T14:50:00+08:00] PAUSE MARKER /root/gpufree-data/ACP/artifacts/A831/E/monitor_fix/test_work/launch_stop_new/evidence/pause_marker.json reason=orca_usage_limit event=evt_quota: SIGINT pgid 23456 (priority check)"
+    ]
+   },
+   "old_fails": true,
+   "new_passes": true
+  },
+  "launcher_priority_static": {
+   "old": {
+    "has_helper": false,
+    "has_read": false,
+    "preconditions_marker_before_state": false,
+    "loop_marker_before_state_and_budget": false,
+    "ok": false
+   },
+   "new": {
+    "has_helper": true,
+    "has_read": true,
+    "preconditions_marker_before_state": true,
+    "loop_marker_before_state_and_budget": true,
+    "ok": true
+   },
+   "old_fails": true,
+   "new_passes": true
+  }
+ },
+ "old_failed_as_expected": {
+  "normal_multi_round_exit": true,
+  "notify_quota_rc0": true,
+  "notify_network_timeout_then_ok": true,
+  "notify_network_nonzero": true,
+  "state_paused_quota": true,
+  "state_quota_agent": true,
+  "launcher_marker_priority_running": true,
+  "launcher_marker_priority_pausing": true,
+  "launcher_marker_stop_helper": true,
+  "launcher_priority_static": true
+ },
+ "old_fails_new_passes": true,
+ "ok": true
+}
