@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "errors": [],
+  "fixture": "/root/gpufree-data/ACP/artifacts/A831/C/analysis/selftest/fixture_NOT_EVAL/eval",
+  "fixture_is_eval": false,
+  "real_eval_ready": false,
+  "ep0": {
+    "success": "1",
+    "strict_success": "1",
+    "double_support_force_27_39": "13",
+    "pelvis_rise_f45_minus_f32_m": "0.280000",
+    "double_air_force_41_45": "5",
+    "flight_frames": "18",
+    "stable_box_landing_frame": "59"
+  },
+  "ep1_no_padding": {
+    "last_frame": "35",
+    "window_27_39_observed": "9",
+    "pelvis_rise": "NONE"
+  },
+  "keyframe": "/root/gpufree-data/ACP/artifacts/A831/C/analysis/selftest/out/keyframes/ep0_f032.png",
+  "curve": "/root/gpufree-data/ACP/artifacts/A831/C/analysis/selftest/out/curves/ep0_pelvis_knee_contact.png"
+}
