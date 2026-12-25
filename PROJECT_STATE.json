@@ -78,14 +78,12 @@
     "E 离线补丁及回归，保留运行版本",
     "A831 1000与2000轮轨迹分析",
     "831 五节点40回合已完成",
-    "D 独立复算 40 回合，原生评分一致"
+    "D 独立复算 40 回合，原生评分一致",
+    "C 五组轨迹和箱面核验",
+    "A831 报告和证据归档"
   ],
-  "running_tasks": [
-    "C 落箱判定交叉验证与关键帧"
-  ],
-  "pending_tasks": [
-    "提交报告"
-  ],
+  "running_tasks": [],
+  "pending_tasks": [],
   "failed_tasks": [],
   "workers": [
     {
@@ -675,7 +673,8 @@
       "taskId": "task_e999cb84a91c",
       "terminal": "term_279acab3-43d3-4232-91f0-fec48a4ce82d",
       "task": "五节点真实轨迹",
-      "status": "in_progress"
+      "status": "succeeded",
+      "report": "artifacts/A831/C/analysis/report.md"
     },
     {
       "role": "D",
@@ -887,12 +886,16 @@
     "artifacts/A831/E/monitor_fix/offline_results.json",
     "artifacts/A831/B/eval/eval_sequence_ledger.json",
     "artifacts/A831/B/eval/verification_report.md",
-    "artifacts/A831/D/review_eval.md"
+    "artifacts/A831/D/review_eval.md",
+    "docs/experiment_A831.md",
+    "artifacts/A831/ACP_A831.zip",
+    "artifacts/A831/A/episodes.csv",
+    "artifacts/A831/C/analysis/report.md"
   ],
   "active_processes": [],
-  "status": "REVIEWING",
-  "next_action": "验收C图表和CSV，整理实验A，等待新授权。",
-  "updated_at": "2026-12-25T15:10:07.962245+08:00",
+  "status": "COMPLETED",
+  "next_action": "实验A结束，等待用户明确授权。",
+  "updated_at": "2026-12-25T15:12:13.948652+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -904,7 +907,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 76412,
+  "gpu_used_seconds_estimate": 86823.52346104622,
   "experiment": "A831_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-23T21:53:15+08:00",
@@ -1020,5 +1023,7 @@
       "strict_success": 0.0
     }
   },
-  "evaluation_end": "2026-12-25T14:59:57+0800"
+  "evaluation_end": "2026-12-25T14:59:57+0800",
+  "a831_verdict": "待确认，3/8，严格2/8",
+  "a831_archive_sha256": "c3582ffe574749f8b7864e867939c2fb423ca06aed7d77a69586bde583a52b0c"
 }
