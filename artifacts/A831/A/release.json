@@ -1,0 +1,87 @@
+{
+  "verified": [
+    "a831_launch.py",
+    "cpu_preflight.py",
+    "hook/a831_lock.py",
+    "hook/sitecustomize.py",
+    "monitor_a831.py",
+    "tests/budget_stop_selftest.py",
+    "tests/failure_worker.py",
+    "tests/hook_selftest.py",
+    "tests/monitor_selftest.py",
+    "tests/parity_worker.py",
+    "tests/user_code_probe.py"
+  ],
+  "passed": [
+    "budget_stop_selftest",
+    "fault_injection",
+    "hook_selftest",
+    "launcher_dry_run_refusals",
+    "monitor_selftest",
+    "no_upstream_h0_changes",
+    "rng_parity_counters_on_off"
+  ],
+  "dry_run": {
+    "mode": "dry_run",
+    "ready": true,
+    "plan": {
+      "command": [
+        "/root/gpufree-data/ACP/.conda/acp/bin/python",
+        "-u",
+        "-m",
+        "instinct_mj.scripts.acp.train_on_dataset",
+        "Instinct-ACP-Track-G1-v1",
+        "--num-envs",
+        "2048",
+        "--device",
+        "cuda:0",
+        "--agent.seed",
+        "42",
+        "--agent.max-iterations",
+        "3000",
+        "--agent.wm-only-iters",
+        "500",
+        "--agent.save-interval",
+        "1000",
+        "--agent.log-interval",
+        "10"
+      ],
+      "experiment_dir": "/root/gpufree-data/ACP/experiments/phase1/A831_S1_HeightMap_Seed42",
+      "evidence_dir": "/root/gpufree-data/ACP/artifacts/A831/B/run",
+      "passive_dir": "/root/gpufree-data/ACP/artifacts/A831/B/run/passive",
+      "budget": {
+        "gpu_wall_limit_s": 9360.0,
+        "prior_gpu_used_s": 0.0,
+        "eval_reserve_s": 1200.0,
+        "training_wall_cap_s": 8160.0,
+        "budget_stop_margin_s": 60.0,
+        "soft_stop_threshold_s": 8100.0,
+        "hard_remaining_s": 9360.0,
+        "note": "cumulative GPU wall from launch includes init/compile/train; hook saves paired checkpoint at complete iteration boundary before collect when elapsed >= training_wall_cap - margin (default 60s); SIGINT at training_wall_cap is fallback only; evaluation reserve is protected"
+      },
+      "env_overrides": {
+        "HOME": "/root/gpufree-data/ACP/tmp/home",
+        "ACP_DATASET": "/root/gpufree-data/ACP/datasets/raw/unitree_g1_parkour_94201b8e",
+        "A831_TAG": "A831_S1_HeightMap_Seed42",
+        "A831_PASSIVE_DIR": "/root/gpufree-data/ACP/artifacts/A831/B/run/passive",
+        "A831_METADATA_CACHE": "1",
+        "A831_H0_PARAMS_DIR": "/root/gpufree-data/ACP/experiments/phase1/H0_S1_HeightMap_Seed42/logs/instinct_rl/g1AcpTrackV1/2026-12-21_16-40-22_g1AcpTrackV1_supermimic/params",
+        "PYTHONPATH_prefix": "/root/gpufree-data/ACP/artifacts/A831/B/hook",
+        "PYTHONUNBUFFERED": "1",
+        "CUDA_VISIBLE_DEVICES": "<unset>",
+        "cleared_env_prefixes": [
+          "P1TRAIN_",
+          "P1BENCH_",
+          "P1CAPTURE"
+        ],
+        "A831_FORCE_HOOK": "<unset>",
+        "A831_BUDGET_STOP_MARGIN_S": "60.0",
+        "A831_TRAIN_WALL_CAP_S": "<set from budget.training_wall_cap_s at execute>",
+        "A831_BUDGET_HARD_LIMIT_WALL_S": "<set from budget.hard_remaining_s at execute>",
+        "A831_LAUNCH_EPOCH": "<set at execute right before Popen>"
+      },
+      "requires": "--execute --authorized-by-a"
+    }
+  },
+  "baseline_sha": "433a2e0eefc656cdcf23189c9dcd72a31823b5399659f04dfcd4d42fcb2b0497"
+}

@@ -210,6 +210,253 @@ def _require(cond, code: str, message: str) -> None:
         fatal(code, f"{message} (assert launch failed: {type(exc).__name__}: {exc})")
 
 
+_ORIG_SAVE = None
+
+
+class _A831BudgetStop(Exception):
+    """Controlled safe-stop raised at a complete iteration boundary before collect."""
+
+    def __init__(self, record: dict):
+        super().__init__(f"budget_stop at it={record.get('it')}")
+        self.record = record
+
+
+def _classify_learn_exception(exc: BaseException) -> tuple[str, str | None, bool]:
+    if isinstance(exc, _A831BudgetStop):
+        return "budget_stop", None, True
+    return "error", f"{type(exc).__name__}: {exc}", False
+
+
+def _checkpoint_paths(runner, it: int) -> tuple[Path, Path]:
+    log_dir = getattr(runner, "log_dir", None)
+    if not log_dir:
+        raise HookError("budget stop save requires runner.log_dir")
+    model = Path(log_dir) / f"model_{int(it)}.pt"
+    try:
+        side = Path(runner._sidecar(str(model)))
+    except Exception:
+        side = model.with_name("acp_state_" + model.name[len("model_") :])
+    return model, side
+
+
+def _validate_checkpoint_file(path: Path, kind: str, expected_it: int) -> tuple[bool, str | None]:
+    import torch
+
+    try:
+        if not path.is_file() or path.stat().st_size <= 0:
+            return False, "missing_or_empty"
+        d = torch.load(str(path), map_location="cpu", weights_only=False)
+        if not isinstance(d, dict):
+            return False, f"not_a_dict:{type(d).__name__}"
+        if kind == "model":
+            ok = d.get("iter") == int(expected_it) and "model_state_dict" in d and "optimizer_state_dict" in d
+            got = d.get("iter")
+        else:
+            ok = (
+                d.get("iteration") == int(expected_it)
+                and all(k in d for k in ("wm", "critic", "opt_wm", "opt_v"))
+            )
+            got = d.get("iteration")
+        return bool(ok), None if ok else f"iter_mismatch_or_missing_keys:{got}"
+    except Exception as exc:  # noqa: BLE001
+        return False, f"{type(exc).__name__}: {exc}"
+
+
+def _register_checkpoint_event(rec: dict) -> None:
+    STATE["checkpoints"].append(rec)
+    STATE["counts"]["save_events"] = int(STATE["counts"].get("save_events", 0)) + 1
+    _append_jsonl("checkpoints.jsonl", rec)
+    _atomic_json("checkpoints_latest.json", {"events": STATE["checkpoints"]})
+
+
+def _budget_save_checkpoint(runner, rec: dict) -> dict:
+    """Save the paired checkpoint at the current completed iteration via original self.save.
+
+    Existing valid files for the same iteration are never overwritten (reused if both
+    are valid; only a missing/invalid member is completed via temp save + replace).
+    """
+    it = int(rec["it"])
+    model_path, side_path = _checkpoint_paths(runner, it)
+    m_ok, m_chk = _validate_checkpoint_file(model_path, "model", it)
+    s_ok, s_chk = _validate_checkpoint_file(side_path, "sidecar", it)
+    rec.update(
+        {
+            "checkpoint_it": it,
+            "checkpoint_model": str(model_path),
+            "checkpoint_sidecar": str(side_path),
+            "existing_model_valid_before": bool(m_ok),
+            "existing_model_check_before": m_chk,
+            "existing_sidecar_valid_before": bool(s_ok),
+            "existing_sidecar_check_before": s_chk,
+            "overwrote_existing_valid_files": False,
+        }
+    )
+    if m_ok and s_ok:
+        rec.update(
+            {
+                "checkpoint_saved": False,
+                "checkpoint_reused_existing_valid_pair": True,
+                "checkpoint_completed_partial_pair": False,
+                "checkpoint_note": "existing valid same-iteration model+sidecar pair kept untouched (no overwrite)",
+            }
+        )
+        print(
+            f"[A831] budget_stop checkpoint reuse existing valid pair it={it} model={model_path.name} sidecar={side_path.name}",
+            flush=True,
+        )
+        return rec
+    if _ORIG_SAVE is None:
+        raise HookError("original ACPRunner.save not registered for budget stop")
+    # keep wall_time semantics close to upstream learn() save
+    if STATE.get("learn_t_start") is not None:
+        try:
+            runner.wall_offset = max(0.0, time.time() - float(STATE["learn_t_start"]))
+        except Exception:
+            pass
+    suffix = f"budget_tmp_{os.getpid()}_{time.time_ns()}"
+    tmp_model = model_path.with_name(f"model_{it}.{suffix}.pt")
+    try:
+        tmp_side = Path(runner._sidecar(str(tmp_model)))
+    except Exception:
+        tmp_side = tmp_model.with_name("acp_state_" + tmp_model.name[len("model_") :])
+    try:
+        _ORIG_SAVE(runner, str(tmp_model), None)
+        tm_ok, tm_chk = _validate_checkpoint_file(tmp_model, "model", it)
+        ts_ok, ts_chk = _validate_checkpoint_file(tmp_side, "sidecar", it)
+        if not (tm_ok and ts_ok):
+            raise HookError(
+                f"temporary budget checkpoint invalid: model={tm_ok}:{tm_chk} sidecar={ts_ok}:{ts_chk}"
+            )
+        if m_ok and not s_ok:
+            # existing valid model kept; only complete the invalid/missing sidecar
+            os.replace(tmp_side, side_path)
+            if tmp_model.exists():
+                os.unlink(tmp_model)
+            partial = True
+        elif s_ok and not m_ok:
+            # existing valid sidecar kept; only complete the invalid/missing model
+            os.replace(tmp_model, model_path)
+            if tmp_side.exists():
+                os.unlink(tmp_side)
+            partial = True
+        else:
+            # neither file is valid (both missing, or only invalid leftovers): replace both
+            os.replace(tmp_side, side_path)
+            os.replace(tmp_model, model_path)
+            partial = False
+    except Exception as exc:  # noqa: BLE001
+        for pth in (tmp_model, tmp_side):
+            try:
+                if pth.exists():
+                    os.unlink(pth)
+            except Exception:
+                pass
+        fatal("budget_stop_save_failed", f"budget stop checkpoint save failed: {type(exc).__name__}: {exc}")
+    fm_ok, fm_chk = _validate_checkpoint_file(model_path, "model", it)
+    fs_ok, fs_chk = _validate_checkpoint_file(side_path, "sidecar", it)
+    if not (fm_ok and fs_ok):
+        fatal(
+            "budget_stop_save_final_invalid",
+            f"final budget checkpoint pair invalid: model={fm_ok}:{fm_chk} sidecar={fs_ok}:{fs_chk}",
+        )
+    rec.update(
+        {
+            "checkpoint_saved": True,
+            "checkpoint_reused_existing_valid_pair": False,
+            "checkpoint_completed_partial_pair": bool(partial),
+            "preserved_existing_model": bool(m_ok),
+            "preserved_existing_sidecar": bool(s_ok),
+        }
+    )
+    ck_rec = {
+        "ts": time.time(),
+        "ts_iso": _now_iso(),
+        "pid": os.getpid(),
+        "it": it,
+        "model": str(model_path),
+        "sidecar": str(side_path),
+        "model_bytes": int(model_path.stat().st_size),
+        "sidecar_bytes": int(side_path.stat().st_size),
+        "wall_since_process_start_s": time.time() - STATE["start_epoch"],
+        "wall_since_setup_end_s": (time.time() - STATE["setup_end_epoch"]) if STATE.get("setup_end_epoch") else None,
+        "budget_stop_save": True,
+        "completed_partial_pair": bool(partial),
+        "preserved_existing_valid_member": bool(m_ok or s_ok),
+    }
+    _register_checkpoint_event(ck_rec)
+    print(
+        f"[A831] budget_stop checkpoint saved it={it} model={model_path.name} sidecar={side_path.name} "
+        f"bytes={ck_rec['model_bytes']}/{ck_rec['sidecar_bytes']} partial={partial}",
+        flush=True,
+    )
+    return rec
+
+
+def _maybe_budget_stop(runner) -> bool:
+    """Check the cumulative-GPU-wall soft cap at a complete-iteration boundary.
+
+    Called before orig collect.  Returns False on the normal path (no side effects).
+    When elapsed >= (train_wall_cap - margin), saves the current completed-iteration
+    paired checkpoint via original self.save and raises _A831BudgetStop.
+    """
+    cap_raw = os.environ.get("A831_TRAIN_WALL_CAP_S")
+    if not cap_raw:
+        return False
+    try:
+        cap = float(cap_raw)
+        margin = float(os.environ.get("A831_BUDGET_STOP_MARGIN_S", "60"))
+        launch = float(os.environ.get("A831_LAUNCH_EPOCH", STATE.get("setup_start_epoch") or STATE["start_epoch"]))
+        hard = float(os.environ["A831_BUDGET_HARD_LIMIT_WALL_S"]) if os.environ.get("A831_BUDGET_HARD_LIMIT_WALL_S") else None
+    except Exception as exc:  # noqa: BLE001
+        raise HookError(f"invalid budget stop environment: {exc}")
+    if cap <= 0:
+        return False
+    now = time.time()
+    elapsed = now - launch
+    threshold = cap - margin
+    if elapsed < threshold:
+        return False
+    if STATE.get("budget_stop") is not None:
+        raise _A831BudgetStop(STATE["budget_stop"])
+    it = int(getattr(runner, "it", 0))
+    rec = {
+        "event": "budget_stop",
+        "ts": now,
+        "ts_iso": _now_iso(),
+        "pid": os.getpid(),
+        "trigger": "before_collect_full_iteration_boundary",
+        "it": it,
+        "completed_iterations": it,
+        "soft_limit_wall_cap_s": cap,
+        "margin_s": margin,
+        "threshold_s": threshold,
+        "hard_limit_wall_s": hard,
+        "elapsed_s": elapsed,
+        "remaining_before_soft_limit_s": cap - elapsed,
+        "remaining_before_threshold_s": threshold - elapsed,
+        "launch_epoch": launch,
+        "checkpoint_saved": False,
+        "checkpoint_reused_existing_valid_pair": False,
+        "checkpoint_it": None,
+        "fallback_sigint_required": False,
+        "note": "safe stop at complete iteration boundary before next collect; saved via original self.save paired checkpoint; SIGINT remains fallback only",
+    }
+    if it >= 1:
+        rec = _budget_save_checkpoint(runner, rec)
+    else:
+        rec["checkpoint_note"] = "budget stop before any completed iteration; no checkpoint saved"
+    STATE["budget_stop"] = rec
+    _atomic_json("budget_stop.json", rec)
+    _append_jsonl("budget_stop.jsonl", rec)
+    print(
+        f"[A831] budget_stop trigger=before_collect it={it} elapsed={elapsed:.2f}s threshold={threshold:.2f}s "
+        f"cap={cap:.2f}s margin={margin:.2f}s ckpt_saved={rec.get('checkpoint_saved')} "
+        f"reused={rec.get('checkpoint_reused_existing_valid_pair')} path={rec.get('checkpoint_model')}",
+        flush=True,
+    )
+    raise _A831BudgetStop(rec)
+
+
 def _weights_onehot(w) -> bool:
     import torch
 
@@ -305,9 +552,12 @@ def _bucket_sums(arr: list[float]) -> dict:
         "40-49": float(sum(s[40:50])),
         "50+": float(sum(s[50:])),
         "frame0": float(s[0]),
+        # A decision 2026-12-23: before the preparation segment = frames 0..26 inclusive
+        "prep_before_0_26_inclusive": float(sum(s[0:27])),
         "boundary_sensitivity": {
             "lt_20": float(sum(s[0:20])),
             "lt_27": float(sum(s[0:27])),
+            "le_26": float(sum(s[0:27])),
             "lt_40": float(sum(s[0:40])),
             "lt_45": float(sum(s[0:45])),
         },
@@ -498,7 +748,7 @@ def _build_stats_record(runner, reason: str, log_it, snap: dict, delta_arr: dict
                 "reset_start": "frame drawn by ReturnBins.set_start_phase (floor(time*fps), 0..215)",
                 "reached45_state_by_start": "episodes (keyed by their reset start frame) with a collected transition whose pre-step reference frame f == 45; continuous within one episode (ep_step = f - start)",
                 "reached45_step_by_start": "episodes with a collected transition stepping into frame 45 (post-step f1 == 45)",
-                "frame0_and_preparation": "exact per-frame columns 0..216 are stored; bucket sums also include frame0 and boundary sensitivity sums (lt_20/lt_27/lt_40/lt_45) so any preparation-boundary definition is recoverable without loss",
+                "frame0_and_preparation": "exact per-frame columns 0..216 are stored; A decision: before the preparation segment = frames 0..26 inclusive (prep_before_0_26_inclusive = lt_27 = le_26); original multi-boundary sensitivity sums lt_20/lt_27/le_26/lt_40/lt_45 are retained",
             },
         },
         "wm_windows": {
@@ -640,6 +890,7 @@ def _write_summary_and_csv(runner=None, reason="final") -> dict:
             "mean_imagination_reward": (scal["imag_r_sum"] / scal["policy_count"]) if scal["policy_count"] > 0 else None,
         },
         "checkpoints": STATE.get("checkpoints", []),
+        "budget_stop": STATE.get("budget_stop"),
         "checks": {
             "all_clip_ids_831": all(
                 _ids_summary(arr[k])["clip831_only"]
@@ -1478,10 +1729,17 @@ def _verify_runtime_config(runner) -> dict:
             allowed_agent.append({"path": path, "runtime": cur, "h0": ref, "reason": "authorized max_iterations 3000"})
         elif path == "/run_name":
             allowed_agent.append({"path": path, "runtime": cur, "h0": ref, "reason": "runtime name field allowed (V9)"})
+        elif path == "/policy/class_name" and cur == "<MISSING>" and ref == "ActorCritic":
+            # runner.py:222-223 pops class_name from self.cfg["policy"] when building the policy;
+            # the actual class is verified below on runner.ac instead.
+            allowed_agent.append({"path": path, "runtime": cur, "h0": ref, "reason": "popped by build_actor_critic; runner.ac class name verified separately"})
         else:
             unexpected_agent.append({"path": path, "runtime": cur, "h0": ref})
     if unexpected_agent:
         fatal("unexpected_config_agent_diff", f"runtime agent config differs from H0: {unexpected_agent[:10]}", {"diffs": unexpected_agent[:50]})
+    ac_cls_name = type(getattr(runner, "ac", None)).__name__
+    if ac_cls_name != "ActorCritic":
+        fatal("unexpected_policy_class", f"runner.ac class {ac_cls_name!r} != 'ActorCritic'")
 
     # env dict vs H0 env yaml: exact after env creation mutations
     try:
@@ -1503,6 +1761,7 @@ def _verify_runtime_config(runner) -> dict:
         "unexpected_agent_diffs": [],
         "env_diff_count": 0,
         "agent_required_checked": len([k for k in required_agent if k != "actor_critic_missing_sentinel"]),
+        "runner_ac_class_name": ac_cls_name,
         "env_dimensions": {"num_envs": runner.N, "max_iterations": c["max_iterations"], "wm_only_iters": c["wm_only_iters"]},
     }
     STATE["config_check"] = info
@@ -1539,6 +1798,9 @@ def _patch_runner(mod) -> None:
     orig_starts = cls.sample_valid_starts
     orig_sidecar = cls._load_sidecar
     orig_save = cls.save
+    global _ORIG_SAVE
+    _ORIG_SAVE = orig_save
+    cls._a831_orig_save = orig_save
 
     def setup_training(self, *a, **k):
         if STATE["setup_started"]:
@@ -1724,6 +1986,8 @@ def _patch_runner(mod) -> None:
         return _collect_rows_update(self, int(n_steps))
 
     def collect(self, n_steps, stats):
+        if STATE.get("setup_done"):
+            _maybe_budget_stop(self)
         idx = STATE["counts"]["collect_calls"]
         if idx == 0:
             STATE["warmup_start_epoch"] = time.time()
@@ -1795,14 +2059,17 @@ def _patch_runner(mod) -> None:
         it = int(getattr(self, "it", -1))
         if out is None:
             STATE["counts"]["wm_skipped"] = int(STATE["counts"].get("wm_skipped", 0)) + 1
-            if STATE["last_skip_it"] != it:
-                STATE["skipped_streak"] = int(STATE.get("skipped_streak", 0)) + 1
-                STATE["last_skip_it"] = it
-                if STATE["skipped_streak"] >= MAX_SKIPPED_STREAK:
-                    fatal(
-                        "no_valid_wm_window_streak",
-                        f"{STATE['skipped_streak']} consecutive iterations without a valid complete 8-step WM window (it {it})",
-                    )
+            # Upstream learn(): on None it breaks the 10-batch loop and continues without
+            # advancing self.it; the next collect + wm_update is the next skipped iteration.
+            # Therefore every None return increments the consecutive-skipped streak
+            # (do NOT deduplicate by self.it, which stays unchanged while skipping).
+            STATE["skipped_streak"] = int(STATE.get("skipped_streak", 0)) + 1
+            STATE["last_skip_it"] = it
+            if STATE["skipped_streak"] >= MAX_SKIPPED_STREAK:
+                fatal(
+                    "no_valid_wm_window_streak",
+                    f"{STATE['skipped_streak']} consecutive iterations without a valid complete 8-step WM window (runner it {it})",
+                )
             return out
         STATE["counts"]["wm_ok"] = int(STATE["counts"].get("wm_ok", 0)) + 1
         STATE["skipped_streak"] = 0
@@ -2017,25 +2284,36 @@ def _patch_runner(mod) -> None:
             "wall_since_process_start_s": time.time() - STATE["start_epoch"],
             "wall_since_setup_end_s": (time.time() - STATE["setup_end_epoch"]) if STATE.get("setup_end_epoch") else None,
         }
-        STATE["checkpoints"].append(rec)
-        STATE["counts"]["save_events"] = int(STATE["counts"].get("save_events", 0)) + 1
-        _append_jsonl("checkpoints.jsonl", rec)
-        _atomic_json("checkpoints_latest.json", {"events": STATE["checkpoints"]})
+        _register_checkpoint_event(rec)
         print(f"[A831] checkpoint saved it={rec['it']} model={p.name} sidecar={side.name} bytes={rec['model_bytes']}/{rec['sidecar_bytes']}", flush=True)
         return ret
 
     def learn(self, *a, **k):
         t0 = time.time()
+        try:
+            STATE["learn_t_start"] = time.time() - float(getattr(self, "wall_offset", 0.0) or 0.0)
+        except Exception:
+            STATE["learn_t_start"] = time.time()
         status, err = "completed", None
+        budget_rec = None
         try:
             return orig_learn(self, *a, **k)
+        except _A831BudgetStop as exc:
+            status, err, _handled = _classify_learn_exception(exc)
+            budget_rec = exc.record or STATE.get("budget_stop")
+            return None
         except BaseException as exc:  # noqa: BLE001
-            status, err = "error", f"{type(exc).__name__}: {exc}"
+            status, err, _handled = _classify_learn_exception(exc)
             raise
         finally:
             try:
-                _flush_stats(self, "learn_end", log_it=int(getattr(self, "it", -1)), write_csv=True)
-                summary = _write_summary_and_csv(self, "learn_end")
+                reason = "budget_stop" if status == "budget_stop" else "learn_end"
+                _flush_stats(self, reason, log_it=int(getattr(self, "it", -1)), write_csv=True)
+                summary = _write_summary_and_csv(self, reason)
+                if budget_rec is not None:
+                    STATE["budget_stop"] = budget_rec
+                    summary["budget_stop"] = budget_rec
+                    _atomic_json("summary.json", summary)
                 _atomic_json(
                     "passive_final.json",
                     {
@@ -2043,12 +2321,17 @@ def _patch_runner(mod) -> None:
                         "pid": os.getpid(),
                         "ts": time.time(),
                         "status": status,
+                        "exit_kind": status,
                         "error": err,
                         "learn_wall_s": time.time() - t0,
                         "process_wall_s": time.time() - STATE["start_epoch"],
                         "final_it": int(getattr(self, "it", -1)),
                         "counts": dict(STATE["counts"]),
                         "checkpoints": STATE["checkpoints"],
+                        "budget_stop": budget_rec or STATE.get("budget_stop"),
+                        "checkpoint_it": (budget_rec or STATE.get("budget_stop") or {}).get("checkpoint_it"),
+                        "checkpoint_model": (budget_rec or STATE.get("budget_stop") or {}).get("checkpoint_model"),
+                        "checkpoint_sidecar": (budget_rec or STATE.get("budget_stop") or {}).get("checkpoint_sidecar"),
                         "first_wm_recorded": STATE.get("first_wm") is not None,
                         "first_policy_recorded": STATE.get("first_policy") is not None,
                         "summary_path": str(PASSIVE_DIR / "summary.json"),

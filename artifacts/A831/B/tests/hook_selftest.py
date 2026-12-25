@@ -342,6 +342,42 @@ def main() -> int:
         ),
     }
 
+    # ---- 9b. A decision: prep segment = frames 0..26 inclusive; keep multi-boundary stats ----
+    arr = [0.0] * 217
+    for f in range(217):
+        arr[f] = 1.0 if f <= 30 else 0.0
+    bs = H._bucket_sums(arr)
+    checks["prep_segment_0_26_inclusive"] = {
+        "prep_before_0_26_inclusive": bs.get("prep_before_0_26_inclusive"),
+        "boundary_sensitivity": bs.get("boundary_sensitivity"),
+        "expected_0_26": 27.0,
+        "frame0": bs.get("frame0"),
+    }
+
+    # ---- 9c. 50 consecutive skipped WM iterations detection (it does not advance on skip) ----
+    class FakeWmRunner:
+        def __init__(self):
+            self.it = 0  # unchanged while skipped, as in upstream learn()
+            self.cfg = {"wm_batch": 2048, "wm_window": 8}
+            self.buffer = types.SimpleNamespace(sample_complete_windows=lambda *a, **k: None)
+            self.wm = torch.nn.Linear(1, 1)
+
+        def _report_no_complete_window(self):
+            pass
+
+    H.STATE["skipped_streak"] = 0
+    H.STATE["last_skip_it"] = None
+    fwr = FakeWmRunner()
+    outs = [runner.ACPRunner.wm_update(fwr) for _ in range(49)]
+    checks["wm_skip_streak_49_no_stop"] = {
+        "all_none": all(o is None for o in outs),
+        "it_constant": fwr.it == 0,
+        "streak": H.STATE["skipped_streak"],
+        "counts_wm_skipped": H.STATE["counts"]["wm_skipped"],
+    }
+    H.STATE["skipped_streak"] = 0
+    H.STATE["last_skip_it"] = None
+
     # ---- 10. runtime config verifier against H0 saved params ----
     import instinct_mj.tasks.acp.config.g1.acp_tracking_cfg as acp_g1
 
@@ -358,13 +394,43 @@ def main() -> int:
     env_cfg.scene.terrain.num_envs = 2048
     env_cfg.scene.terrain.env_spacing = env_cfg.scene.env_spacing
     agent_cfg.max_iterations = 3000
+    class ActorCritic:
+        pass
+
+    # Simulate the real runner.cfg after ACPRunner.__init__ pops policy.class_name.
+    cfg_dict = agent_cfg.to_dict()
+    cfg_dict["policy"].pop("class_name", None)
     fake_runner = types.SimpleNamespace(
-        cfg=agent_cfg.to_dict(),
+        cfg=cfg_dict,
         unwrapped=types.SimpleNamespace(cfg=env_cfg),
         N=2048,
+        ac=ActorCritic(),
     )
     cfg_info = H._verify_runtime_config(fake_runner)
-    checks["runtime_config_verifier"] = cfg_info
+    allowed_paths = sorted(d["path"] for d in cfg_info["allowed_agent_diffs"])
+    # Real H0 sidecar cfg (saved by the runner after policy_cfg.pop) must also pass.
+    h0_sidecar = next((ROOT / "experiments/phase1/H0_S1_HeightMap_Seed42").rglob("acp_state_1000.pt"))
+    h0_ck = torch.load(str(h0_sidecar), map_location="cpu", weights_only=False)
+    h0_cfg = h0_ck["cfg"]
+    h0_cfg = json.loads(json.dumps(h0_cfg, default=str))  # JSON round-trip: tuple/etc irrelevant for this compare
+    h0_cfg["max_iterations"] = 3000
+    fake_runner_h0 = types.SimpleNamespace(
+        cfg=h0_cfg,
+        unwrapped=types.SimpleNamespace(cfg=env_cfg),
+        N=2048,
+        ac=ActorCritic(),
+    )
+    cfg_info_h0 = H._verify_runtime_config(fake_runner_h0)
+    checks["runtime_config_verifier"] = {
+        "ok": bool(cfg_info.get("ok") and cfg_info_h0.get("ok")),
+        "allowed_agent_diffs": cfg_info["allowed_agent_diffs"],
+        "allowed_paths": allowed_paths,
+        "has_class_name_allowance": "/policy/class_name" in allowed_paths,
+        "runner_ac_class_name": cfg_info.get("runner_ac_class_name"),
+        "h0_sidecar_cfg_ok": bool(cfg_info_h0.get("ok")),
+        "h0_sidecar_allowed_paths": sorted(d["path"] for d in cfg_info_h0.get("allowed_agent_diffs", [])),
+        "h0_sidecar_path": str(h0_sidecar),
+    }
 
     # ---- result ----
     ok = (
@@ -405,7 +471,16 @@ def main() -> int:
         and checks["legal_static_allowance"]["non831_allowed_only_inside_measure"]
         and checks["legal_static_allowance"]["normal_831_path_ok"]
         and checks["legal_static_allowance"]["legal_start_patch_present"]
+        and checks["prep_segment_0_26_inclusive"]["prep_before_0_26_inclusive"] == 27.0
+        and checks["prep_segment_0_26_inclusive"]["boundary_sensitivity"]["lt_27"] == 27.0
+        and checks["prep_segment_0_26_inclusive"]["boundary_sensitivity"]["le_26"] == 27.0
+        and checks["prep_segment_0_26_inclusive"]["boundary_sensitivity"]["lt_20"] == 20.0
+        and checks["prep_segment_0_26_inclusive"]["boundary_sensitivity"]["lt_40"] == 31.0
+        and checks["wm_skip_streak_49_no_stop"]["all_none"]
+        and checks["wm_skip_streak_49_no_stop"]["streak"] == 49
         and checks["runtime_config_verifier"]["ok"]
+        and checks["runtime_config_verifier"]["has_class_name_allowance"]
+        and checks["runtime_config_verifier"]["h0_sidecar_cfg_ok"]
     )
     res["ok"] = bool(ok)
     out_path.parent.mkdir(parents=True, exist_ok=True)

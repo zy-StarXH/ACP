@@ -11,15 +11,16 @@
       "reason": "authorized max_iterations 3000"
     },
     {
-      "path": "/run_name",
-      "runtime": "supermimic_GPU",
-      "h0": "supermimic",
-      "reason": "runtime name field allowed (V9)"
+      "path": "/policy/class_name",
+      "runtime": "<MISSING>",
+      "h0": "ActorCritic",
+      "reason": "popped by build_actor_critic; runner.ac class name verified separately"
     }
   ],
   "unexpected_agent_diffs": [],
   "env_diff_count": 0,
   "agent_required_checked": 39,
+  "runner_ac_class_name": "ActorCritic",
   "env_dimensions": {
     "num_envs": 2048,
     "max_iterations": 3000,

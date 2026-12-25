@@ -138,6 +138,7 @@ def main() -> int:
             "a831_launch.py": sha256_file(B_DIR / "a831_launch.py"),
             "monitor_a831.py": sha256_file(B_DIR / "monitor_a831.py"),
             "tests/monitor_selftest.py": sha256_file(TESTS_DIR / "monitor_selftest.py"),
+            "tests/budget_stop_selftest.py": sha256_file(TESTS_DIR / "budget_stop_selftest.py"),
         },
     }
     res["provenance"] = prov
@@ -338,6 +339,25 @@ def main() -> int:
         "out": str(selftest_dir / "selftest.json"),
     }
 
+    # ---------------- budget stop (pre-collect save) selftest ----------------
+    bstop_dir = EVID_DIR / "budget_stop_selftest"
+    if bstop_dir.exists():
+        shutil.rmtree(bstop_dir)
+    bstop_dir.mkdir(parents=True)
+    r_bstop = run(
+        [sys.executable, str(TESTS_DIR / "budget_stop_selftest.py"), "--out", str(bstop_dir / "budget_stop_selftest.json")],
+        clean_env(bstop_dir),
+        timeout=300,
+    )
+    bstop_json = load_json(bstop_dir / "budget_stop_selftest.json") or {}
+    res["checks"]["budget_stop_selftest"] = {
+        "ok": bool(bstop_json.get("ok")),
+        "exitcode": r_bstop["exitcode"],
+        "wall_s": r_bstop["wall_s"],
+        "out": str(bstop_dir / "budget_stop_selftest.json"),
+        "stderr_tail": r_bstop["stderr_tail"][-800:],
+    }
+
     # ---------------- counter on/off parity ----------------
     parity = {}
     for tag, counters in (("on", "1"), ("off", "0")):
@@ -374,6 +394,7 @@ def main() -> int:
         "other_clip_collect": {"must_exit_nonzero": True, "alert_code": "other_clip_collect"},
         "wm_bad_clip": {"must_exit_nonzero": True, "alert_code": "other_clip_wm_window"},
         "legal_origins_bad": {"must_exit_nonzero": True, "alert_code": "other_clip_origins"},
+        "wm_skip_streak": {"must_exit_nonzero": True, "alert_code": "no_valid_wm_window_streak"},
         "missing_target": {"must_exit_nonzero": True, "alert_code": None},
     }
     fault_results = {}
@@ -485,6 +506,8 @@ def main() -> int:
         and launcher_check["dry_run"]["command"][launcher_check["dry_run"]["command"].index("--agent.max-iterations") + 1] == "3000"
         and launcher_check["dry_run"]["budget"]["gpu_wall_limit_s"] == 9360.0
         and launcher_check["dry_run"]["budget"]["eval_reserve_s"] == 1200.0
+        and launcher_check["dry_run"]["budget"].get("budget_stop_margin_s") == 60.0
+        and launcher_check["dry_run"]["budget"].get("soft_stop_threshold_s") == 8100.0
         and launcher_check["dry_run"]["experiment_dir_not_created"]
         and launcher_check["execute_without_authorization_refused"]["exitcode"] != 0
         and any("authorized-by-a" in str(e) for e in launcher_check["execute_without_authorization_refused"]["errors"])
@@ -522,6 +545,7 @@ def main() -> int:
     )
     res["summary"] = {
         "sampling_lock": "pass" if res["checks"]["hook_selftest"]["ok"] else "fail",
+        "budget_stop_save": "pass" if res["checks"]["budget_stop_selftest"]["ok"] else "fail",
         "rng_parity": "pass" if res["checks"]["rng_parity_counters_on_off"]["ok"] else "fail",
         "fault_injection": "pass" if res["checks"]["fault_injection"]["ok"] else "fail",
         "monitor_selftest": "pass" if res["checks"]["monitor_selftest"]["ok"] else "fail",

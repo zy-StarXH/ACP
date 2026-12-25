@@ -1,0 +1,169 @@
+{
+  "ok": true,
+  "ts": 1798033739.499879,
+  "checks": {
+    "normal_iteration_not_triggered": {
+      "returned_false": true,
+      "no_exception": true,
+      "no_budget_stop_state": true,
+      "no_files_created": true,
+      "no_budget_json": true,
+      "elapsed_s": 930.0000722408295,
+      "threshold_s": 940.0
+    },
+    "trigger_new_save": {
+      "raised_budget_stop": true,
+      "record": {
+        "event": "budget_stop",
+        "ts": 1798033739.501389,
+        "ts_iso": "2026-12-23T21:48:59+0800",
+        "pid": 123623,
+        "trigger": "before_collect_full_iteration_boundary",
+        "it": 1234,
+        "completed_iterations": 1234,
+        "soft_limit_wall_cap_s": 1000.0,
+        "margin_s": 60.0,
+        "threshold_s": 940.0,
+        "hard_limit_wall_s": 1200.0,
+        "elapsed_s": 940.5000140666962,
+        "remaining_before_soft_limit_s": 59.49998593330383,
+        "remaining_before_threshold_s": -0.500014066696167,
+        "launch_epoch": 1798032799.001375,
+        "checkpoint_saved": true,
+        "checkpoint_reused_existing_valid_pair": false,
+        "checkpoint_it": 1234,
+        "fallback_sigint_required": false,
+        "note": "safe stop at complete iteration boundary before next collect; saved via original self.save paired checkpoint; SIGINT remains fallback only",
+        "checkpoint_model": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/budget_stop_selftest/new_save_case/model_1234.pt",
+        "checkpoint_sidecar": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/budget_stop_selftest/new_save_case/acp_state_1234.pt",
+        "existing_model_valid_before": false,
+        "existing_model_check_before": "missing_or_empty",
+        "existing_sidecar_valid_before": false,
+        "existing_sidecar_check_before": "missing_or_empty",
+        "overwrote_existing_valid_files": false,
+        "checkpoint_completed_partial_pair": false,
+        "preserved_existing_model": false,
+        "preserved_existing_sidecar": false
+      },
+      "classify": [
+        "budget_stop",
+        null,
+        true
+      ],
+      "model_valid": [
+        true,
+        null
+      ],
+      "sidecar_valid": [
+        true,
+        null
+      ],
+      "temp_files_left": [],
+      "checkpoint_event_last": {
+        "ts": 1798033739.5071127,
+        "ts_iso": "2026-12-23T21:48:59+0800",
+        "pid": 123623,
+        "it": 1234,
+        "model": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/budget_stop_selftest/new_save_case/model_1234.pt",
+        "sidecar": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/budget_stop_selftest/new_save_case/acp_state_1234.pt",
+        "model_bytes": 3191,
+        "sidecar_bytes": 7721,
+        "wall_since_process_start_s": 11.802720546722412,
+        "wall_since_setup_end_s": null,
+        "budget_stop_save": true,
+        "completed_partial_pair": false,
+        "preserved_existing_valid_member": false
+      },
+      "budget_stop_json_exists": true,
+      "save_events": 1
+    },
+    "existing_valid_pair_not_overwritten": {
+      "raised_budget_stop": true,
+      "record_subset": {
+        "it": 1000,
+        "checkpoint_saved": false,
+        "checkpoint_reused_existing_valid_pair": true,
+        "existing_model_valid_before": true,
+        "existing_sidecar_valid_before": true,
+        "overwrote_existing_valid_files": false,
+        "checkpoint_model": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/budget_stop_selftest/reuse_valid_pair_case/model_1000.pt",
+        "checkpoint_sidecar": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/budget_stop_selftest/reuse_valid_pair_case/acp_state_1000.pt"
+      },
+      "model_hash_unchanged": true,
+      "sidecar_hash_unchanged": true,
+      "model_mtime_unchanged": true,
+      "sidecar_mtime_unchanged": true,
+      "no_new_checkpoint_event": true,
+      "no_temp_files": true
+    },
+    "partial_model_preserved_sidecar_completed": {
+      "raised_budget_stop": true,
+      "record_subset": {
+        "checkpoint_saved": true,
+        "checkpoint_reused_existing_valid_pair": false,
+        "checkpoint_completed_partial_pair": true,
+        "existing_model_valid_before": true,
+        "existing_sidecar_valid_before": false,
+        "preserved_existing_model": true,
+        "preserved_existing_sidecar": false,
+        "overwrote_existing_valid_files": false
+      },
+      "model_hash_unchanged": true,
+      "model_mtime_unchanged": true,
+      "model_valid": [
+        true,
+        null
+      ],
+      "sidecar_created_valid": [
+        true,
+        null
+      ],
+      "no_temp_files": true
+    },
+    "partial_sidecar_preserved_model_completed": {
+      "raised_budget_stop": true,
+      "record_subset": {
+        "checkpoint_saved": true,
+        "checkpoint_completed_partial_pair": true,
+        "existing_model_valid_before": false,
+        "existing_sidecar_valid_before": true,
+        "preserved_existing_model": false,
+        "preserved_existing_sidecar": true
+      },
+      "sidecar_hash_unchanged": true,
+      "sidecar_mtime_unchanged": true,
+      "model_created_valid": [
+        true,
+        null
+      ],
+      "sidecar_valid": [
+        true,
+        null
+      ]
+    },
+    "zero_iteration_stop": {
+      "raised_budget_stop": true,
+      "checkpoint_saved": false,
+      "checkpoint_it": null,
+      "no_files": true,
+      "classify": [
+        "budget_stop",
+        null,
+        true
+      ]
+    },
+    "classification": {
+      "budget_stop": [
+        "budget_stop",
+        null,
+        true
+      ],
+      "error": [
+        "error",
+        "RuntimeError: boom",
+        false
+      ],
+      "note": "normal completion enters no exception branch in learn wrapper and keeps status='completed'"
+    }
+  }
+}

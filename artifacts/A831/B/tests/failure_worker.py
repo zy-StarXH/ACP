@@ -123,6 +123,25 @@ def legal_origins_bad():
     T._sample_assigned_env_origins(fake_t, torch.arange(3))
 
 
+def wm_skip_streak():
+    import a831_lock as H
+    import instinct_mj.rl.acp.runner as runner
+
+    class FakeWmRunner:
+        def __init__(self):
+            self.it = 0  # unchanged while skipping, as in upstream learn()
+            self.cfg = {"wm_batch": 2048, "wm_window": 8}
+            self.buffer = types.SimpleNamespace(sample_complete_windows=lambda *a, **k: None)
+            self.wm = torch.nn.Linear(1, 1)
+
+        def _report_no_complete_window(self):
+            pass
+
+    f = FakeWmRunner()
+    for _ in range(50):
+        runner.ACPRunner.wm_update(f)
+
+
 def missing_target():
     import a831_lock as H
 
@@ -133,7 +152,7 @@ def main():
     mode = sys.argv[1]
     {"other_clip_sample": other_clip_sample, "writeback_bad": writeback_bad, "nonfinite_collect": nonfinite_collect,
      "other_clip_collect": other_clip_collect, "wm_bad_clip": wm_bad_clip, "legal_origins_bad": legal_origins_bad,
-     "missing_target": missing_target}[mode]()
+     "wm_skip_streak": wm_skip_streak, "missing_target": missing_target}[mode]()
     print(f"FAILURE_NOT_TRIGGERED {mode}", flush=True)
     return 0
 

@@ -71,7 +71,29 @@ def main() -> int:
     mon.start_epoch = time.time() - (mon.hard_limit_wall)
     b3 = mon._check_budget_and_pause(time.time())
     res["checks"]["budget_hard_kill_fallback"] = bool(mon.killed and signals and signals[-1][0] == 9)
-    # 7. checkpoint pair milestone event (read-only file presence)
+    # 7. budget_stop passive handoff is distinct from normal completion (and never escalation)
+    passive = d / "passive"
+    passive.mkdir(parents=True, exist_ok=True)
+    (passive / "budget_stop.json").write_text(json.dumps({
+        "event": "budget_stop", "trigger": "before_collect_full_iteration_boundary", "it": 1234,
+        "completed_iterations": 1234, "elapsed_s": 8100.5, "margin_s": 60.0,
+        "checkpoint_saved": True, "checkpoint_reused_existing_valid_pair": False,
+        "checkpoint_it": 1234, "checkpoint_model": str(d / "model_1234.pt"), "checkpoint_sidecar": str(d / "acp_state_1234.pt"),
+    }))
+    (passive / "passive_final.json").write_text(json.dumps({
+        "status": "budget_stop", "exit_kind": "budget_stop", "error": None, "final_it": 1234,
+        "checkpoint_it": 1234, "checkpoint_model": str(d / "model_1234.pt"), "checkpoint_sidecar": str(d / "acp_state_1234.pt"),
+        "counts": {"collect_steps": 1234 * 5}, "process_wall_s": 8101.2,
+    }))
+    mon.passive_dir = passive
+    pstate = mon._check_passive()
+    logs = [json.loads(ln) for ln in (d / "notify_log.jsonl").read_text().splitlines() if ln.strip()]
+    b_events = [x for x in logs if x.get("event") in ("budget_stop_saved", "training_budget_stop")]
+    res["checks"]["budget_stop_handoff_distinct"] = bool(
+        pstate.get("budget_stop") and pstate.get("final_status") == "budget_stop"
+        and {x["event"] for x in b_events} == {"budget_stop_saved", "training_budget_stop"}
+        and all(x["kind"] == "handoff" for x in b_events)
+    )
     res["checks"]["monitor_json_serializable"] = bool(json.dumps(M.clean_json({"a": float("nan"), "b": 1.5}), allow_nan=False))
     res["ok"] = all(res["checks"].values())
     out = d / "monitor_selftest.json"

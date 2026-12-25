@@ -1,13 +1,20 @@
 {
   "ok": true,
-  "ts": 1798032553.7879436,
+  "ts": 1798033628.6907496,
   "checks": {
     "hook_selftest": {
       "exitcode": 0,
-      "wall_s": 72.43284058570862,
+      "wall_s": 84.22941255569458,
       "ok": true,
       "stderr_tail": "kages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\nWarp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n/root/gpufree-data/ACP/.conda/acp/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\n",
       "out": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/selftest/selftest.json"
+    },
+    "budget_stop_selftest": {
+      "ok": true,
+      "exitcode": 0,
+      "wall_s": 14.188199043273926,
+      "out": "/root/gpufree-data/ACP/artifacts/A831/B/evidence/budget_stop_selftest/budget_stop_selftest.json",
+      "stderr_tail": "/root/gpufree-data/ACP/.conda/acp/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\n/root/gpufree-data/ACP/.conda/acp/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\nWarp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n"
     },
     "rng_parity_counters_on_off": {
       "ok": true,
@@ -32,7 +39,7 @@
           "alert_code": "other_clip_sampled",
           "alert_matches": true,
           "triggered": true,
-          "wall_s": 5.838439702987671
+          "wall_s": 5.829033851623535
         },
         "writeback_bad": {
           "exitcode": 91,
@@ -40,7 +47,7 @@
           "alert_code": "writeback_bin_p_outside",
           "alert_matches": true,
           "triggered": true,
-          "wall_s": 12.375312089920044
+          "wall_s": 12.616713047027588
         },
         "nonfinite_collect": {
           "exitcode": 91,
@@ -48,7 +55,7 @@
           "alert_code": "nonfinite_collect",
           "alert_matches": true,
           "triggered": true,
-          "wall_s": 1.772571325302124
+          "wall_s": 1.765735387802124
         },
         "other_clip_collect": {
           "exitcode": 91,
@@ -56,7 +63,7 @@
           "alert_code": "other_clip_collect",
           "alert_matches": true,
           "triggered": true,
-          "wall_s": 1.721904993057251
+          "wall_s": 1.6951065063476562
         },
         "wm_bad_clip": {
           "exitcode": 91,
@@ -64,7 +71,7 @@
           "alert_code": "other_clip_wm_window",
           "alert_matches": true,
           "triggered": true,
-          "wall_s": 1.722060203552246
+          "wall_s": 1.6423604488372803
         },
         "legal_origins_bad": {
           "exitcode": 91,
@@ -72,7 +79,15 @@
           "alert_code": "other_clip_origins",
           "alert_matches": true,
           "triggered": true,
-          "wall_s": 5.742714881896973
+          "wall_s": 5.834802150726318
+        },
+        "wm_skip_streak": {
+          "exitcode": 91,
+          "nonzero": true,
+          "alert_code": "no_valid_wm_window_streak",
+          "alert_matches": true,
+          "triggered": true,
+          "wall_s": 11.69790244102478
         },
         "missing_target": {
           "exitcode": 1,
@@ -80,7 +95,7 @@
           "alert_code": null,
           "alert_matches": true,
           "triggered": true,
-          "wall_s": 2.036698341369629
+          "wall_s": 2.016741991043091
         },
         "sitecustomize_install_failure": {
           "exitcode": 101,
@@ -100,9 +115,10 @@
         "pause_state_detected": true,
         "budget_safe_stop_sigint": true,
         "budget_hard_kill_fallback": true,
+        "budget_stop_handoff_distinct": true,
         "monitor_json_serializable": true
       },
-      "wall_s": 0.04629397392272949
+      "wall_s": 0.06049156188964844
     },
     "launcher_dry_run_refusals": {
       "ok": true,
@@ -136,22 +152,23 @@
           "prior_gpu_used_s": 0.0,
           "eval_reserve_s": 1200.0,
           "training_wall_cap_s": 8160.0,
+          "budget_stop_margin_s": 60.0,
+          "soft_stop_threshold_s": 8100.0,
           "hard_remaining_s": 9360.0,
-          "note": "cumulative GPU wall from launch includes init/compile/train; evaluation reserve is protected by monitor SIGINT at training_wall_cap"
+          "note": "cumulative GPU wall from launch includes init/compile/train; hook saves paired checkpoint at complete iteration boundary before collect when elapsed >= training_wall_cap - margin (default 60s); SIGINT at training_wall_cap is fallback only; evaluation reserve is protected"
         },
         "experiment_dir_not_created": true
       },
       "execute_without_authorization_refused": {
         "exitcode": 3,
         "errors": [
-          "CPU preflight evidence missing or not ok; refusing GPU launch",
           "--execute requires --authorized-by-a (wait for A launch signal)"
         ],
         "experiment_dir_not_created": true
       },
       "lock_conflict_refused": {
         "exitcode": 2,
-        "stdout": "[2026-12-23T21:31:48+08:00] REFUSE duplicate launch: lock /root/gpufree-data/ACP/artifacts/A831/B/evidence/launcher/run/held.lock held by another process\n"
+        "stdout": "[2026-12-23T21:50:24+08:00] REFUSE duplicate launch: lock /root/gpufree-data/ACP/artifacts/A831/B/evidence/launcher/run/held.lock held by another process\n"
       }
     },
     "no_upstream_h0_changes": {
@@ -173,7 +190,7 @@
     "instinct_mj_clean": true,
     "mjlab_head": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
     "mjlab_clean": true,
-    "disk_free_gib": 32.325531005859375,
+    "disk_free_gib": 32.324710845947266,
     "h0_env_sha256": "816151e76f57345850721daf57b2ad2325590784745c2752fb94ecc0941b25f5",
     "h0_agent_sha256": "89a6edf6a5c797051e23f09eace1341d7a9ff17f1acd5c3fb1000b9604515c76",
     "h0_weights_sha256": {
@@ -182,16 +199,17 @@
     },
     "metadata_raw_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d",
     "hook_files": {
-      "hook/a831_lock.py": "dc79d17a560f98993b0bb27dfe2db05706e84390812ea0831822ed236fab0269",
+      "hook/a831_lock.py": "bb382dfb4d392c62bbb7ceef3059d7aff42af9c06b5403999d3a0b674ca07f78",
       "hook/sitecustomize.py": "69820dfe70830b33dc023485a7e8586c7632a0141b46e0cb25c0e6e8a4182a02",
-      "cpu_preflight.py": "4cec50ba29a472cf6f99b4cf77d75124ce20d6df3c5a0bee2cebbe0b5639f32a",
-      "tests/hook_selftest.py": "4a11fb84174683680aea6d409fbaf18684d1a16833f1402148ef31a4c76aeab6",
+      "cpu_preflight.py": "b4371adea4362ba10877cc99c4ee1fc07217c14ad6d3e692354f3a88f6b5a6d0",
+      "tests/hook_selftest.py": "7cfc412b65848f0d2444b67b97e2fec5e95e606e96b4ab8e67dbd5e2c5ca0a5e",
       "tests/parity_worker.py": "65be5917a36a49a976644bce5c4833661e2ace21f6e20e5075b83317fc443db5",
-      "tests/failure_worker.py": "33f4058676af72eed4cd48ef419a878570add1fdea3bee7af91aff93d3b08a36",
+      "tests/failure_worker.py": "0bb7ab1b8d192f183f93e83a958586a6aa6c4ec55ba2a1606c1b2588ce75ac7d",
       "tests/user_code_probe.py": "2f03cb2d4f3f719d16117c2f17abfc49c3e2839afa7393a712ebd2849c690294",
-      "a831_launch.py": "4d8ca694157f3d19bd5411c71279d59e5e1cf370239a3dc325d3c28bf1565a9e",
-      "monitor_a831.py": "75e4b2f4cc6d6e40d9d7f1541f6335157985d0634d49ad264b51fdf070711c5d",
-      "tests/monitor_selftest.py": "366daa31ee004f68b011e028a69cedb4b5250d271b9db2fc40172e8f9ae7852b"
+      "a831_launch.py": "e4d0583633b3f1e1cb291092135f209dd9c716d953488b26554d58a39799488d",
+      "monitor_a831.py": "e8fe79509b5cedbaddda3a2bac28f0d555d064593d91feb3ea41aa46ba7faba7",
+      "tests/monitor_selftest.py": "e00324592f4177a66f3a15083b225825b295c1349b4851e8ab33552bad76f980",
+      "tests/budget_stop_selftest.py": "580e8f2c3f659e0dfa1ea140dc974d8d874931eb0436750a2e4d950ce6a3b3ac"
     }
   },
   "dataset_mapping": {
@@ -234,6 +252,7 @@
   "partition_probabilities_written": true,
   "summary": {
     "sampling_lock": "pass",
+    "budget_stop_save": "pass",
     "rng_parity": "pass",
     "fault_injection": "pass",
     "monitor_selftest": "pass",

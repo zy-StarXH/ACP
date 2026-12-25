@@ -108,6 +108,7 @@ class Monitor:
         self.prior_used = float(self.meta.get("prior_gpu_used_s", 0.0))
         self.eval_reserve = float(self.meta.get("eval_reserve_s", 1200.0))
         self.train_wall_cap = max(0.0, self.budget_limit - self.prior_used - self.eval_reserve)
+        self.budget_stop_margin = float(self.meta.get("budget_stop_margin_s", 60.0))
         self.hard_limit_wall = max(0.0, self.budget_limit - self.prior_used)
         self.max_iterations = int(self.meta.get("max_iterations", 3000))
         self.wm_only_iters = int(self.meta.get("wm_only_iters", 500))
@@ -307,14 +308,37 @@ class Monitor:
             if it in (1000, 2000, 3000) and Path(ev["model"]).is_file() and Path(ev["sidecar"]).is_file():
                 self._notify(f"checkpoint_{it}", "handoff", f"A831 checkpoint {it} saved",
                              f"paired model_{it}.pt + acp_state_{it}.pt present ({ev.get('model_bytes')}/{ev.get('sidecar_bytes')} B), wall_since_process_start={ev.get('wall_since_process_start_s'):.1f}s.")
+        bstop = load_json(self.passive_dir / "budget_stop.json")
+        if bstop:
+            self._notify("budget_stop_saved", "handoff", f"A831 budget_stop at complete iteration {bstop.get('it')}",
+                         f"budget_stop.json ready: trigger={bstop.get('trigger')} completed_it={bstop.get('it')} elapsed={bstop.get('elapsed_s'):.1f}s "
+                         f"margin={bstop.get('margin_s')}s checkpoint_saved={bstop.get('checkpoint_saved')} "
+                         f"reused_existing={bstop.get('checkpoint_reused_existing_valid_pair')} model={bstop.get('checkpoint_model')} "
+                         f"sidecar={bstop.get('checkpoint_sidecar')}; distinct from normal completion")
         final = load_json(self.passive_dir / "passive_final.json")
         if final:
             status = final.get("status")
-            ev = "training_completed_3000" if status == "completed" and int(final.get("final_it", -1)) >= self.max_iterations else f"training_exit_{status}"
-            kind = "handoff" if status == "completed" else "escalation"
-            self._notify(ev, kind, f"A831 training {status} at it {final.get('final_it')}",
-                         f"final_it={final.get('final_it')} status={status} error={final.get('error')} counts={final.get('counts')} process_wall_s={final.get('process_wall_s'):.1f}s.")
-        return {"pre_sampling": bool(pre), "warmup": bool(warm), "first_wm": bool(fwm), "first_policy": bool(fpi), "final": bool(final)}
+            if status == "budget_stop":
+                ev, kind = "training_budget_stop", "handoff"
+                subj = f"A831 training budget_stop at it {final.get('final_it')}"
+                body = (f"final_it={final.get('final_it')} status=budget_stop checkpoint_it={final.get('checkpoint_it')} "
+                        f"model={final.get('checkpoint_model')} sidecar={final.get('checkpoint_sidecar')} "
+                        f"counts={final.get('counts')} process_wall_s={final.get('process_wall_s'):.1f}s; distinct from completed.")
+            elif status == "completed" and int(final.get("final_it", -1)) >= self.max_iterations:
+                ev, kind = "training_completed_3000", "handoff"
+                subj = f"A831 training completed at it {final.get('final_it')}"
+                body = f"final_it={final.get('final_it')} status=completed error={final.get('error')} counts={final.get('counts')} process_wall_s={final.get('process_wall_s'):.1f}s."
+            elif status == "completed":
+                ev, kind = "training_early_exit_0", "handoff"
+                subj = f"A831 training completed early at it {final.get('final_it')}"
+                body = f"final_it={final.get('final_it')} status=completed error={final.get('error')} counts={final.get('counts')} process_wall_s={final.get('process_wall_s'):.1f}s."
+            else:
+                ev, kind = f"training_exit_{status}", "escalation"
+                subj = f"A831 training {status} at it {final.get('final_it')}"
+                body = f"final_it={final.get('final_it')} status={status} error={final.get('error')} counts={final.get('counts')} process_wall_s={final.get('process_wall_s'):.1f}s."
+            self._notify(ev, kind, subj, body)
+        return {"pre_sampling": bool(pre), "warmup": bool(warm), "first_wm": bool(fwm), "first_policy": bool(fpi),
+                "budget_stop": bool(bstop), "final": bool(final), "final_status": (final or {}).get("status")}
 
     def _check_budget_and_pause(self, now: float):
         elapsed = now - self.start_epoch
@@ -367,6 +391,8 @@ class Monitor:
             "prior_gpu_used_s": self.prior_used,
             "eval_reserve_s": self.eval_reserve,
             "train_wall_cap_s": self.train_wall_cap,
+            "budget_stop_margin_s": self.budget_stop_margin,
+            "soft_stop_threshold_s": max(0.0, self.train_wall_cap - self.budget_stop_margin),
             "remaining_training_s": train_cap_remaining,
             "remaining_hard_s": remaining_reserve,
             "rate_it_per_s": rate,
@@ -406,9 +432,13 @@ class Monitor:
             if exitcode == 0 and final and final.get("status") == "completed" and int(final.get("final_it", -1)) >= self.max_iterations:
                 self._notify("training_completed_3000", "handoff", "A831 training completed 3000 iterations",
                              f"exit=0 final_it={final.get('final_it')} counts={final.get('counts')}")
+            elif exitcode == 0 and final and final.get("status") == "budget_stop":
+                self._notify("training_budget_stop", "handoff", f"A831 training budget_stop exit 0 at it {final.get('final_it')}",
+                             f"exit=0 final_it={final.get('final_it')} status=budget_stop checkpoint_it={final.get('checkpoint_it')} "
+                             f"model={final.get('checkpoint_model')} sidecar={final.get('checkpoint_sidecar')}")
             elif exitcode == 0 and final and final.get("status") == "completed":
                 self._notify("training_early_exit_0", "handoff", "A831 training exited 0 before max iterations",
-                             f"exit=0 final_it={final.get('final_it')} (budget/safe stop or interrupt); see passive_final.json")
+                             f"exit=0 final_it={final.get('final_it')} status=completed; see passive_final.json")
             else:
                 msg = f"training pid {self.pid} exited code={exitcode} final={None if not final else final.get('status')} errors={self.errors[-3:]}"
                 self._alert("abnormal_exit", msg)
@@ -425,10 +455,11 @@ class Monitor:
             "first_log_row_seen": self.first_it_seen,
             "warmup_metrics_undefined_policy_until_log_it_501": True,
             "passive_present": pstate,
+            "budget_stop": load_json(self.passive_dir / "budget_stop.json"),
             "budget": budget,
             "errors_recent": self.errors[-10:],
             "notifications_sent": sorted(self.st.get("sent", {}).keys()),
-            "note": "monitor reads log/passive/state only; never touches GPU kernels; stops only via process group signals on pause/nonfinite/budget",
+            "note": "monitor reads log/passive/state only; never touches GPU kernels; budget soft stop is done by the hook (paired save at complete iteration boundary at train_wall_cap - margin); monitor SIGINT at train_wall_cap is fallback only; budget_stop is distinct from completed",
         }
         atomic_json(self.status_path, clean_json(status))
         append_line(self.monitor_jsonl, json.dumps(clean_json(status)))

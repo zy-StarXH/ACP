@@ -35,3 +35,45 @@ D 重跑旧版自测期间 B 正在改 hook，未记录当次哈希，故该结�
 
 ## 复现
 `impl_check.py cfg|streak|init_p|frames`，环境变量同 HANDOFF 第 5 节，输出在 `cpu_check/`。
+
+---
+# 续审（21:50，hook sha256 `bb382dfb…`，自测 sha256 `7cfc412b…`）
+本节取代上文中"自测未跑通"和"三处包装只有静态依据"两条。
+
+**结论：除到限安全保存外，没有剩余的阻塞点。** 到限安全保存由 B 单独处理，D 未测试。
+
+| 检查 | 结果 | 依据 |
+|---|---|---|
+| hook 自测 | 退出 0，运行前后哈希一致 | `cpu_check/selftest4/selftest.json`；配置核验已改用 H0 保存的真实 cfg |
+| 采集、窗口、想象、更新包装与随机序列 | 不加载 hook 与加载 hook 相比，41 个检查点全部相同 | `wrap_parity.py`，`cpu_check/wrap/{nohook,on}.json`。比较缓冲区、窗口、想象起点、参数，以及 torch、numpy、python 随机状态；覆盖首次更新和写统计文件的轮次 |
+| 计数正确性 | 采集 274432、窗口 43008、想象起点 6144，均等于应有值 | 同上 |
+| setup 末尾"重置数恰为 2048" | 静态通过 | ReturnBins 建立后，上游只整体重置一次（`runner.py:469-474`），每次重置只调用一次 `set_start_phase` |
+
+对照的限制：物理采集与两个优化更新用了会消耗随机数的替身；缓冲区、窗口抽样和想象起点抽样是真实代码。只在 CPU 上做过，CUDA 图捕获未覆盖。
+
+注意：不要用 `A831_COUNTERS=0` 正式训练。该设置下首次策略更新会因起点计数为 0 退出 91（`cpu_check/wrap/off.txt`）。启动器没有设置它，默认是开启；启动前确认外部环境里也没有这个变量。
+
+放行还差：B 的到限安全保存测试通过，`cpu_preflight.py` 完整重跑为 ok，且证据哈希等于启动时的 hook 哈希。D 写本节时 `evidence/cpu_preflight.json` 仍是 21:31 的旧版。若 hook 再改动，本节结论只对 `bb382dfb…` 有效。
+
+---
+# r2 复核（21:55）
+本节取代前文所有"待 B 完成"的放行条件。
+
+**结论：CPU 侧放行条件已满足，没有剩余阻塞点。** 只对下列版本有效：
+`a831_lock.py` `bb382dfb…`，`sitecustomize.py` `69820dfe…`，`a831_launch.py` `e4d05836…`，`monitor_a831.py` `e8fe7950…`。
+四个文件的当前哈希与 B 来信一致；其中 hook、启动器、监控也与 `evidence/cpu_preflight.json`（21:50，ok=true）记录一致。
+
+| 检查 | 结果 | 依据 |
+|---|---|---|
+| 到限安全保存自测 | D 独立重跑，退出 0 | `cpu_check/budget/result.json` |
+| 软停经真实 collect/learn 包装 | 第 7 轮后越限，下一次采集前停下；保存成对的第 7 轮文件，状态为 `budget_stop`，正常返回 | `budget_e2e.py`，`cpu_check/e2e.txt`。上游采集与训练循环用替身，保存是真实函数、小模型 |
+| 未到限时的检查 | 不改变 torch 随机状态 | 同上 |
+| 故障注入 | 9 项结果均符合预期 | B 的证据，D 未重跑 |
+
+非阻塞提醒：
+1. 启动器只看预检的 ok，不比对哈希。启动前人工核对上面四个哈希。
+2. 启动器不清除外部的 `A831_COUNTERS`。启动前执行 `unset A831_COUNTERS`。
+3. 暂停或 8160 秒兜底时，启动器和监控各发一次 SIGINT，第二次可能打断收尾，缺少 `passive_final.json`；这条路径也不保存当前轮权重。正常软停在 8100 秒，不走这条路径。
+4. 软停时最终轮数可能小于 3000，评估按 `budget_stop.json` 的 `checkpoint_it` 取权重。
+
+仍只能在启动后确认：真实 env 配置核验、CUDA 图捕获、显存、真实大小权重的保存耗时。

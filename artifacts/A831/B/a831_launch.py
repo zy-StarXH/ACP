@@ -212,13 +212,16 @@ def check_preconditions(args) -> tuple[list[str], dict]:
             prior = 0.0
     if args.prior_gpu_used_s is not None:
         prior = float(args.prior_gpu_used_s)
+    train_cap = max(0.0, float(args.budget_limit_s) - prior - float(args.eval_reserve_s))
     info["budget"] = {
         "gpu_wall_limit_s": float(args.budget_limit_s),
         "prior_gpu_used_s": prior,
         "eval_reserve_s": float(args.eval_reserve_s),
-        "training_wall_cap_s": max(0.0, float(args.budget_limit_s) - prior - float(args.eval_reserve_s)),
+        "training_wall_cap_s": train_cap,
+        "budget_stop_margin_s": float(args.budget_stop_margin_s),
+        "soft_stop_threshold_s": max(0.0, train_cap - float(args.budget_stop_margin_s)),
         "hard_remaining_s": max(0.0, float(args.budget_limit_s) - prior),
-        "note": "cumulative GPU wall from launch includes init/compile/train; evaluation reserve is protected by monitor SIGINT at training_wall_cap",
+        "note": "cumulative GPU wall from launch includes init/compile/train; hook saves paired checkpoint at complete iteration boundary before collect when elapsed >= training_wall_cap - margin (default 60s); SIGINT at training_wall_cap is fallback only; evaluation reserve is protected",
     }
     if info["budget"]["hard_remaining_s"] <= 0:
         errors.append("no GPU budget remaining")
@@ -258,6 +261,10 @@ def build_env_overrides(args) -> dict:
         "CUDA_VISIBLE_DEVICES": "<unset>",
         "cleared_env_prefixes": ["P1TRAIN_", "P1BENCH_", "P1CAPTURE"],
         "A831_FORCE_HOOK": "<unset>",
+        "A831_BUDGET_STOP_MARGIN_S": str(getattr(args, "budget_stop_margin_s", 60.0)),
+        "A831_TRAIN_WALL_CAP_S": "<set from budget.training_wall_cap_s at execute>",
+        "A831_BUDGET_HARD_LIMIT_WALL_S": "<set from budget.hard_remaining_s at execute>",
+        "A831_LAUNCH_EPOCH": "<set at execute right before Popen>",
     }
 
 
@@ -277,6 +284,7 @@ def clean_child_env(args) -> dict:
     env["A831_METADATA_CACHE"] = "1"
     env["A831_H0_PARAMS_DIR"] = ov["A831_H0_PARAMS_DIR"]
     env["PYTHONUNBUFFERED"] = "1"
+    env["A831_BUDGET_STOP_MARGIN_S"] = str(getattr(args, "budget_stop_margin_s", 60.0))
     pp = [str(HOOK_DIR.resolve())]
     for p in env.get("PYTHONPATH", "").split(":"):
         if p and "p1train_hook" not in p and "p1bench_hook" not in p and p not in pp:
@@ -303,6 +311,7 @@ def main() -> int:
     ap.add_argument("--lock-file", default=None)
     ap.add_argument("--budget-limit-s", type=float, default=9360.0)
     ap.add_argument("--eval-reserve-s", type=float, default=1200.0)
+    ap.add_argument("--budget-stop-margin-s", type=float, default=60.0)
     ap.add_argument("--prior-gpu-used-s", type=float, default=None)
     ap.add_argument("--monitor-interval", type=float, default=5.0)
     ap.add_argument("--check-gpu", action="store_true")
@@ -375,9 +384,13 @@ def main() -> int:
     if exitcode_path.exists():
         exitcode_path.unlink()
     env = clean_child_env(args)
+    env["A831_TRAIN_WALL_CAP_S"] = f"{float(info['budget']['training_wall_cap_s']):.6f}"
+    env["A831_BUDGET_HARD_LIMIT_WALL_S"] = f"{float(info['budget']['hard_remaining_s']):.6f}"
+    env["A831_BUDGET_STOP_MARGIN_S"] = f"{float(args.budget_stop_margin_s):.6f}"
     cmd = info["command"]
     log_f = open(log_path, "ab")
     t_start = time.time()
+    env["A831_LAUNCH_EPOCH"] = f"{t_start:.6f}"
     proc = subprocess.Popen(
         cmd, cwd=str(experiment_dir), env=env, stdin=subprocess.DEVNULL,
         stdout=log_f, stderr=subprocess.STDOUT, start_new_session=True,
@@ -421,8 +434,16 @@ def main() -> int:
         "budget_limit_s": float(args.budget_limit_s),
         "prior_gpu_used_s": float(info["budget"]["prior_gpu_used_s"]),
         "eval_reserve_s": float(args.eval_reserve_s),
+        "budget_stop_margin_s": float(args.budget_stop_margin_s),
+        "soft_stop_threshold_s": float(info["budget"]["soft_stop_threshold_s"]),
         "train_wall_cap_s": float(info["budget"]["training_wall_cap_s"]),
         "hard_limit_wall_s": float(info["budget"]["hard_remaining_s"]),
+        "env_budget": {
+            "A831_TRAIN_WALL_CAP_S": env.get("A831_TRAIN_WALL_CAP_S"),
+            "A831_BUDGET_HARD_LIMIT_WALL_S": env.get("A831_BUDGET_HARD_LIMIT_WALL_S"),
+            "A831_BUDGET_STOP_MARGIN_S": env.get("A831_BUDGET_STOP_MARGIN_S"),
+            "A831_LAUNCH_EPOCH": env.get("A831_LAUNCH_EPOCH"),
+        },
         "monitor_interval_s": args.monitor_interval,
         "orca_from": args.orca_from,
         "task_id": args.task_id,
@@ -458,6 +479,7 @@ def main() -> int:
     signal.signal(signal.SIGTERM, _on_sig)
     signal.signal(signal.SIGINT, _on_sig)
     budget_stopped = False
+    budget_fallback_sigint = False
     try:
         while True:
             rc = proc.poll()
@@ -479,12 +501,15 @@ def main() -> int:
                         pass
             except Exception:
                 pass
-            # budget safety in supervisor too (monitor also enforces)
+            # Budget: the hook saves a paired checkpoint at a complete iteration boundary
+            # when elapsed >= cap - margin (default 60 s before cap).  The SIGINT at cap is
+            # only a fallback if the hook did not stop safely in time.
             cap = float(info["budget"]["training_wall_cap_s"])
             hard = float(info["budget"]["hard_remaining_s"])
             if elapsed >= cap and not budget_stopped:
                 budget_stopped = True
-                append_log(worker_log, f"[{now_iso()}] BUDGET train cap elapsed={elapsed:.1f}s >= {cap:.1f}s: SIGINT pgid {meta['pgid']}")
+                budget_fallback_sigint = True
+                append_log(worker_log, f"[{now_iso()}] BUDGET FALLBACK SIGINT (hook soft stop did not exit before cap) elapsed={elapsed:.1f}s >= {cap:.1f}s: SIGINT pgid {meta['pgid']}")
                 atomic_json(meta_path, meta)
                 try:
                     os.killpg(meta["pgid"], signal.SIGINT)
@@ -509,16 +534,30 @@ def main() -> int:
             "supervisor_stop_signal": stop_sig["sig"],
         })
         atomic_json(meta_path, meta)
+        passive_final = None
+        try:
+            pf = passive_dir / "passive_final.json"
+            if pf.is_file():
+                passive_final = json.loads(pf.read_text(encoding="utf-8"))
+        except Exception:
+            passive_final = None
+        exit_status = (passive_final or {}).get("status")
         atomic_json(evid / "budget.json", {
             "budget_limit_s": meta["budget_limit_s"],
             "prior_gpu_used_s": meta["prior_gpu_used_s"],
             "eval_reserve_s": meta["eval_reserve_s"],
+            "budget_stop_margin_s": meta.get("budget_stop_margin_s"),
+            "soft_stop_threshold_s": meta.get("soft_stop_threshold_s"),
             "training_wall_cap_s": meta["train_wall_cap_s"],
             "hard_limit_wall_s": meta["hard_limit_wall_s"],
             "this_run_wall_s": meta["wall_s"],
             "cumulative_gpu_wall_after_run_s": meta["prior_gpu_used_s"] + meta["wall_s"],
             "within_hard_limit": (meta["prior_gpu_used_s"] + meta["wall_s"]) <= meta["budget_limit_s"],
-            "note": "only this training run wall is recorded here; A adds evaluation wall into PROJECT_STATE a831_gpu_used_s",
+            "exitcode": rc,
+            "exit_status": exit_status,
+            "budget_stop": (passive_final or {}).get("budget_stop"),
+            "budget_fallback_sigint_sent": bool(budget_fallback_sigint),
+            "note": "only this training run wall is recorded here; A adds evaluation wall into PROJECT_STATE a831_gpu_used_s. budget_stop is distinct from completed.",
         })
         append_log(worker_log, f"[{end_time}] END A831 pid={proc.pid} exit={rc} wall_s={meta['wall_s']:.1f}")
         try:
