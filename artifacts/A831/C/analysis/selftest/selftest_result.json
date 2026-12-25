@@ -3,7 +3,7 @@
   "errors": [],
   "fixture": "/root/gpufree-data/ACP/artifacts/A831/C/analysis/selftest/fixture_NOT_EVAL/eval",
   "fixture_is_eval": false,
-  "real_eval_ready": false,
+  "real_eval_ready": true,
   "ep0": {
     "success": "1",
     "strict_success": "1",

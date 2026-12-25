@@ -1,12 +1,18 @@
 {
   "ready_nodes": [
     "A831_1000",
-    "A831_2000"
+    "A831_2000",
+    "A831_3000",
+    "H0_3000",
+    "H0_30000"
   ],
   "missing_nodes": [],
   "score_match": {
     "A831_1000": true,
-    "A831_2000": true
+    "A831_2000": true,
+    "A831_3000": true,
+    "H0_3000": true,
+    "H0_30000": true
   },
   "official": {
     "A831_1000": {
@@ -17,6 +23,27 @@
       "unfinished": 0
     },
     "A831_2000": {
+      "success": 0.0,
+      "strict_success": 0.0,
+      "survive": 0.0,
+      "episodes": 8,
+      "unfinished": 0
+    },
+    "A831_3000": {
+      "success": 0.375,
+      "strict_success": 0.25,
+      "survive": 0.375,
+      "episodes": 8,
+      "unfinished": 0
+    },
+    "H0_3000": {
+      "success": 0.0,
+      "strict_success": 0.0,
+      "survive": 0.0,
+      "episodes": 8,
+      "unfinished": 0
+    },
+    "H0_30000": {
       "success": 0.0,
       "strict_success": 0.0,
       "survive": 0.0,
@@ -34,17 +61,32 @@
       "survive": 0.0,
       "success": 0.0,
       "strict_success": 0.0
+    },
+    "A831_3000": {
+      "survive": 0.375,
+      "success": 0.375,
+      "strict_success": 0.25
+    },
+    "H0_3000": {
+      "survive": 0.0,
+      "success": 0.0,
+      "strict_success": 0.0
+    },
+    "H0_30000": {
+      "survive": 0.0,
+      "success": 0.0,
+      "strict_success": 0.0
     }
   },
   "common_frames": {
-    "0": 50,
-    "1": 48,
+    "0": 49,
+    "1": 44,
     "2": 48,
     "3": 47,
     "4": 42,
     "5": 48,
-    "6": 50,
-    "7": 49
+    "6": 47,
+    "7": 47
   },
   "padded": 0,
   "keyframes": "llvmpipe (LLVM 15.0.7, 256 bits)",
@@ -53,8 +95,11 @@
     "padding": "absent frames are omitted, not filled",
     "double_support": "both feet meas_flag, |Fz|>1N; reference marker counted separately",
     "flight": "longest consecutive valid frames from frame 1 with both feet force flags off",
-    "stable_box_landing": "after that flight, both feet on obstacle top for 5 consecutive valid frames",
-    "impulse": "sum of substep |Fz| times physics_dt; captured contact Fz is negative",
+    "cp_found": "contact-point count; a point is present when the count is > 0. Count 0 means the true contact point is missing",
+    "true_box_contact": "force support, ankle height within [top-0.03, top+0.15], and ankle world XY rotated into the terrain frame inside the box range",
+    "true_box_contact_original": "previous estimate kept separately: contact point on the box top when cp_found > 0, otherwise ankle height and ankle XY within 0.12 m of the box",
+    "stable_box_landing": "after that flight, both feet satisfy the XY cross-check for 5 consecutive valid frames; first both-feet box frame is recorded separately",
+    "impulse": "sum of substep |Fz| times physics_dt; captured contact Fz is negative. Windows: frames 27-39, detected flight, and the first stable landing hold",
     "success_strict": "recomputed from capture with robust xy_end 0.5, xy_max 1.0, strict_eps 0.35; official rates remain robust_eval.json"
   }
 }

@@ -263,6 +263,10 @@ def main() -> None:
         errors.append(f"ep0 flight {ep0['flight_frames']}")
     if ep0["stable_box_landing"] != "1" or ep0["stable_box_landing_frame"] != "59":
         errors.append(f"ep0 landing {ep0['stable_box_landing']} {ep0['stable_box_landing_frame']}")
+    if ep0.get("stable_box_landing_original") != "1" or ep0.get("landing_xy_changed") != "0":
+        errors.append(
+            f"ep0 original landing {ep0.get('stable_box_landing_original')} changed {ep0.get('landing_xy_changed')}"
+        )
     if ep0["force_flag_match"] != "1":
         errors.append("ep0 force flag mismatch")
     if ep0["padded"] != "0":
@@ -305,10 +309,8 @@ def main() -> None:
     if not curve.is_file():
         errors.append("missing curve")
 
-    # real eval must currently be absent; readiness check must not invent results
+    # Readiness is recorded only. Real eval may already be complete; the fixture stays separate.
     real = analyze.readiness(ROOT / "artifacts/A831/B/eval", analyze.NODES)
-    if real["any_ready"]:
-        errors.append("unexpected real eval ready during selftest")
 
     payload = {
         "ok": not errors,

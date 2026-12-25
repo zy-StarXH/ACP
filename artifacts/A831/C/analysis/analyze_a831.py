@@ -140,14 +140,18 @@ def load_boxes() -> tuple[dict, dict]:
     return ground, obstacle
 
 
-def in_box_xy(x: float, y: float, box: dict) -> bool:
+def box_local_xy(x: float, y: float, box: dict) -> tuple[float, float]:
+    """World XY, already origin-subtracted, rotated into the terrain box frame."""
     dx = x - box["pos"][0]
     dy = y - box["pos"][1]
     c = math.cos(-box["yaw"])
     s = math.sin(-box["yaw"])
-    lx = c * dx - s * dy
-    ly = s * dx + c * dy
-    return abs(lx) <= box["size"][0] + 1e-9 and abs(ly) <= box["size"][1] + 1e-9
+    return c * dx - s * dy, s * dx + c * dy
+
+
+def in_box_xy(x: float, y: float, box: dict, margin: float = 0.0) -> bool:
+    lx, ly = box_local_xy(x, y, box)
+    return abs(lx) <= box["size"][0] + margin + 1e-9 and abs(ly) <= box["size"][1] + margin + 1e-9
 
 
 def node_ready(node: str, eval_root: Path) -> dict:
@@ -287,16 +291,50 @@ def foot_impulse(state: dict, body: int, dt: float) -> float | None:
     return float(np.sum(np.abs(state["force"][body, :, 2])) * dt)
 
 
-def on_box(state: dict, body: int, obstacle: dict) -> bool:
+def cp_count(state: dict, body: int) -> float | None:
+    """cp_found is a contact-point count. A point exists when the count is > 0."""
+    if state["found"] is None:
+        return None
+    return float(state["found"][body])
+
+
+def ankle_height_ok(ankle_z: float, obstacle: dict) -> bool:
+    return (obstacle["top"] - 0.03) <= ankle_z <= (obstacle["top"] + 0.15)
+
+
+def on_box_original(state: dict, body: int, obstacle: dict) -> bool:
+    """Previous estimate. Contact point if the count is > 0, else ankle with 0.12 m margin."""
     if state["force"] is None:
         return False
     if float(state["meas_flag"][body]) < 0.5:
         return False
-    if state["found"] is not None and float(state["found"][body]) > 0.5:
+    found = cp_count(state, body)
+    if found is not None and found > 0:
         pos = state["cp"][body]
-        return abs(float(pos[2]) - obstacle["top"]) <= BOX_Z_TOL and in_box_xy(float(pos[0]), float(pos[1]), obstacle)
-    ankle_z = float(state["meas_link"][body, 2])
-    return (obstacle["top"] - 0.02) <= ankle_z <= (obstacle["top"] + 0.20)
+        return abs(float(pos[2]) - obstacle["top"]) <= BOX_Z_TOL and in_box_xy(
+            float(pos[0]), float(pos[1]), obstacle
+        )
+    ankle = state["meas_link"][body]
+    return ankle_height_ok(float(ankle[2]), obstacle) and in_box_xy(
+        float(ankle[0]), float(ankle[1]), obstacle, margin=0.12
+    )
+
+
+def on_box(state: dict, body: int, obstacle: dict) -> bool:
+    """XY cross-check used as the verified box-top contact.
+
+    Requires force support, ankle height near the obstacle top, and ankle world XY
+    rotated into the terrain frame inside the box range. Contact points are recorded
+    separately; a missing point is not treated as a contact coordinate.
+    """
+    if state["force"] is None:
+        return False
+    if float(state["meas_flag"][body]) < 0.5:
+        return False
+    ankle = state["meas_link"][body]
+    return ankle_height_ok(float(ankle[2]), obstacle) and in_box_xy(
+        float(ankle[0]), float(ankle[1]), obstacle, margin=0.0
+    )
 
 
 def longest_run(flags: list[bool]) -> tuple[int, int | None, int | None]:
@@ -439,26 +477,54 @@ def analyze_node(node: str, folder: Path, out_dir: Path, ref_q: np.ndarray, obst
         flight_start = flight_frames[flight_i0] if flight_i0 is not None else None
         flight_end = flight_frames[flight_i1] if flight_i1 is not None else None
 
-        land_frame = None
-        stable = 0
-        if flight_end is not None:
+        def landing_after(pred) -> tuple[int | None, int | None, int]:
+            first = None
+            land = None
+            stable_flag = 0
+            if flight_end is None:
+                return first, land, stable_flag
             run = 0
             run_start = None
             for frame in frames:
                 if frame <= flight_end:
                     continue
-                both_on = on_box(states[frame], LEFT, obstacle) and on_box(states[frame], RIGHT, obstacle)
+                both_on = pred(states[frame], LEFT) and pred(states[frame], RIGHT)
+                if both_on and first is None:
+                    first = frame
                 if both_on:
                     if run == 0:
                         run_start = frame
                     run += 1
-                    if run >= LAND_HOLD:
-                        land_frame = run_start
-                        stable = 1
-                        break
+                    if run >= LAND_HOLD and stable_flag == 0:
+                        land = run_start
+                        stable_flag = 1
                 else:
                     run = 0
                     run_start = None
+            return first, land, stable_flag
+
+        first_box_frame, land_frame, stable = landing_after(
+            lambda st, body: on_box(st, body, obstacle)
+        )
+        first_box_original, land_original, stable_original = landing_after(
+            lambda st, body: on_box_original(st, body, obstacle)
+        )
+        left_cp_missing = 0
+        right_cp_missing = 0
+        left_contact_frames = 0
+        right_contact_frames = 0
+        for frame in frames:
+            if frame < 1:
+                continue
+            st = states[frame]
+            if float(st["meas_flag"][LEFT]) >= 0.5:
+                left_contact_frames += 1
+                if (cp_count(st, LEFT) or 0.0) <= 0:
+                    left_cp_missing += 1
+            if float(st["meas_flag"][RIGHT]) >= 0.5:
+                right_contact_frames += 1
+                if (cp_count(st, RIGHT) or 0.0) <= 0:
+                    right_cp_missing += 1
 
         impulse_l = 0.0
         impulse_r = 0.0
@@ -502,8 +568,16 @@ def analyze_node(node: str, folder: Path, out_dir: Path, ref_q: np.ndarray, obst
                     "fz_right_n": fmt(foot_force(st, RIGHT)),
                     "impulse_left_ns": fmt(foot_impulse(st, LEFT, cap.physics_dt)),
                     "impulse_right_ns": fmt(foot_impulse(st, RIGHT, cap.physics_dt)),
-                    "cp_found_left": fmt(None if st["found"] is None else float(st["found"][LEFT])),
-                    "cp_found_right": fmt(None if st["found"] is None else float(st["found"][RIGHT])),
+                    "cp_found_left": fmt(cp_count(st, LEFT)),
+                    "cp_found_right": fmt(cp_count(st, RIGHT)),
+                    "cp_missing_left": int(frame >= 1 and float(st["meas_flag"][LEFT]) >= 0.5 and (cp_count(st, LEFT) or 0.0) <= 0),
+                    "cp_missing_right": int(frame >= 1 and float(st["meas_flag"][RIGHT]) >= 0.5 and (cp_count(st, RIGHT) or 0.0) <= 0),
+                    "ankle_left_local_x": f"{box_local_xy(float(st['meas_link'][LEFT, 0]), float(st['meas_link'][LEFT, 1]), obstacle)[0]:.6f}",
+                    "ankle_left_local_y": f"{box_local_xy(float(st['meas_link'][LEFT, 0]), float(st['meas_link'][LEFT, 1]), obstacle)[1]:.6f}",
+                    "ankle_right_local_x": f"{box_local_xy(float(st['meas_link'][RIGHT, 0]), float(st['meas_link'][RIGHT, 1]), obstacle)[0]:.6f}",
+                    "ankle_right_local_y": f"{box_local_xy(float(st['meas_link'][RIGHT, 0]), float(st['meas_link'][RIGHT, 1]), obstacle)[1]:.6f}",
+                    "ankle_left_in_box": int(in_box_xy(float(st["meas_link"][LEFT, 0]), float(st["meas_link"][LEFT, 1]), obstacle)),
+                    "ankle_right_in_box": int(in_box_xy(float(st["meas_link"][RIGHT, 0]), float(st["meas_link"][RIGHT, 1]), obstacle)),
                     "ref_pelvis_z": f"{float(st['ref_link'][PELVIS, 2]):.6f}",
                     "meas_pelvis_z": f"{float(st['meas_link'][PELVIS, 2]):.6f}",
                     "meas_pelvis_vz": f"{float(st['qvel'][2]):.6f}",
@@ -517,6 +591,8 @@ def analyze_node(node: str, folder: Path, out_dir: Path, ref_q: np.ndarray, obst
                     "meas_right_z": f"{float(st['meas_link'][RIGHT, 2]):.6f}",
                     "left_on_box": int(on_box(st, LEFT, obstacle)) if frame >= 1 else 0,
                     "right_on_box": int(on_box(st, RIGHT, obstacle)) if frame >= 1 else 0,
+                    "left_on_box_original": int(on_box_original(st, LEFT, obstacle)) if frame >= 1 else 0,
+                    "right_on_box_original": int(on_box_original(st, RIGHT, obstacle)) if frame >= 1 else 0,
                     "left_knee_ref": f"{left_knee['ref']:.6f}",
                     "left_knee_target": fmt(left_knee["target"]),
                     "left_knee_ctrl": fmt(left_knee["ctrl"]),
@@ -527,6 +603,26 @@ def analyze_node(node: str, folder: Path, out_dir: Path, ref_q: np.ndarray, obst
                     "right_knee_meas": f"{right_knee['meas']:.6f}",
                 }
             )
+
+        def window_impulse(lo, hi):
+            left = 0.0
+            right = 0.0
+            if lo is None or hi is None:
+                return None, None
+            seen = False
+            for frame in frames:
+                if frame < 1 or frame < lo or frame > hi:
+                    continue
+                seen = True
+                left += foot_impulse(states[frame], LEFT, cap.physics_dt) or 0.0
+                right += foot_impulse(states[frame], RIGHT, cap.physics_dt) or 0.0
+            if not seen:
+                return None, None
+            return left, right
+
+        prep_l, prep_r = window_impulse(27, 39)
+        flight_l, flight_r = window_impulse(flight_start, flight_end)
+        land_l, land_r = window_impulse(land_frame, None if land_frame is None else land_frame + LAND_HOLD - 1)
 
         def knee_at(frame: int, joint: int, key: str) -> str:
             if frame not in valid_set:
@@ -569,8 +665,25 @@ def analyze_node(node: str, folder: Path, out_dir: Path, ref_q: np.ndarray, obst
                 "flight_frames": flight_len,
                 "flight_start": fmt(flight_start),
                 "flight_end": fmt(flight_end),
+                "first_both_box_frame": fmt(first_box_frame),
                 "stable_box_landing": stable,
                 "stable_box_landing_frame": fmt(land_frame),
+                "first_both_box_frame_original": fmt(first_box_original),
+                "stable_box_landing_original": stable_original,
+                "stable_box_landing_frame_original": fmt(land_original),
+                "landing_xy_changed": int(
+                    (first_box_frame, land_frame, stable) != (first_box_original, land_original, stable_original)
+                ),
+                "left_contact_frames": left_contact_frames,
+                "left_cp_missing_frames": left_cp_missing,
+                "right_contact_frames": right_contact_frames,
+                "right_cp_missing_frames": right_cp_missing,
+                "impulse_prep_left_ns": fmt(prep_l),
+                "impulse_prep_right_ns": fmt(prep_r),
+                "impulse_flight_left_ns": fmt(flight_l),
+                "impulse_flight_right_ns": fmt(flight_r),
+                "impulse_land5_left_ns": fmt(land_l),
+                "impulse_land5_right_ns": fmt(land_r),
                 "impulse_left_ns": f"{impulse_l:.6f}",
                 "impulse_right_ns": f"{impulse_r:.6f}",
                 "peak_fz_left_n": f"{peak_l:.6f}",
@@ -665,6 +778,35 @@ def plot_curves(results: dict[str, dict], ref_q_unused, out_dir: Path, motion, c
     fig.savefig(curve_dir / "ep0_pelvis_knee_contact.png", dpi=120)
     plt.close(fig)
 
+    if "A831_3000" in results:
+        for episode, tag in ((5, "a3000_success_ep5"), (1, "a3000_fail_ep1")):
+            fig, axes = plt.subplots(3, 1, figsize=(9, 8), sharex=True)
+            axes[0].plot(t_ref, ref_z, color="black", label="reference")
+            axes[1].plot(t_ref, ref_knee, color="black", label="reference")
+            axes[2].plot(t_ref, both_ref, color="black", label="reference marker")
+            for node in ("H0_30000", "A831_3000"):
+                if node not in results:
+                    continue
+                rows = [row for row in results[node]["frames"] if int(row["episode"]) == episode]
+                t = [int(row["frame"]) / FPS for row in rows]
+                axes[0].plot(t, [float(row["meas_pelvis_z"]) for row in rows], label=node)
+                axes[1].plot(t, [float(row["right_knee_meas"]) for row in rows], label=node)
+                both = [
+                    1.0 if int(row["meas_flag_left"]) and int(row["meas_flag_right"]) else 0.0
+                    for row in rows
+                ]
+                axes[2].plot(t, both, label=f"{node} force")
+            axes[0].set_ylabel("pelvis z m")
+            axes[1].set_ylabel("right knee rad")
+            axes[2].set_ylabel("both feet contact")
+            axes[2].set_xlabel("time s")
+            for ax in axes:
+                ax.legend(loc="upper right", fontsize=8)
+                ax.grid(True, alpha=0.3)
+            fig.tight_layout()
+            fig.savefig(curve_dir / f"{tag}.png", dpi=120)
+            plt.close(fig)
+
 
 def render_keyframes(results: dict[str, dict], out_dir: Path, motion) -> dict:
     os.environ["MUJOCO_GL"] = "egl"
@@ -731,8 +873,13 @@ def render_keyframes(results: dict[str, dict], out_dir: Path, motion) -> dict:
         draw.text((10, 8), title, fill=(0, 0, 0), font=font)
         return np.asarray(canvas)
 
-    # Episode 0 only, same camera locked to the reference pelvis.
-    for frame in KEY_FRAMES:
+    # Episode sheets: default episode 0, plus marked A831_3000 success and failure episodes.
+    sheets = [(0, KEY_FRAMES, "ep0")]
+    if "A831_3000" in results:
+        sheets.append((5, (32, 45, 59), "a3000_success_ep5"))
+        sheets.append((1, (32, 40, 43), "a3000_fail_ep1"))
+    for episode, frames_to_render, tag in sheets:
+      for frame in frames_to_render:
         local = frame
         if local >= motion["base_pos_w"].shape[0]:
             continue
@@ -745,21 +892,27 @@ def render_keyframes(results: dict[str, dict], out_dir: Path, motion) -> dict:
         panels = [("reference", pose_image(ref_q, f"ref f{frame}", lookat, azimuth))]
         for node, payload in results.items():
             cap = payload["capture"]
-            frames = cap.valid_frames(0)
+            frames = cap.valid_frames(episode)
             if frame not in frames:
-                records.append({"frame": frame, "node": node, "status": "MISSING"})
+                records.append({"episode": episode, "frame": frame, "node": node, "status": "MISSING"})
                 continue
-            state = cap.frame_state(0, frame)
-            panels.append((node, pose_image(state["qpos"], f"{node} f{frame}", lookat, azimuth)))
-            records.append({"frame": frame, "node": node, "status": "OK"})
+            state = cap.frame_state(episode, frame)
+            panels.append((node, pose_image(state["qpos"], f"{node} ep{episode} f{frame}", lookat, azimuth)))
+            records.append({"episode": episode, "frame": frame, "node": node, "status": "OK"})
         width = panels[0][1].shape[1]
         height = panels[0][1].shape[0]
         sheet = np.zeros((height, width * len(panels), 3), dtype=np.uint8)
         for i, (_, image) in enumerate(panels):
             sheet[:, i * width : (i + 1) * width] = image
-        Image.fromarray(sheet).save(key_dir / f"ep0_f{frame:03d}.png")
+        Image.fromarray(sheet).save(key_dir / f"{tag}_f{frame:03d}.png")
     renderer.close()
-    meta = {"gl_renderer": gl_renderer, "frames": list(KEY_FRAMES), "records": records, "camera": "locked to reference pelvis"}
+    meta = {
+        "gl_renderer": gl_renderer,
+        "frames": list(KEY_FRAMES),
+        "marked_episodes": {"A831_3000_success": 5, "A831_3000_failure": 1},
+        "records": records,
+        "camera": "locked to reference pelvis",
+    }
     (key_dir / "keyframes.json").write_text(json.dumps(meta, indent=2) + "\n")
     return meta
 
@@ -792,6 +945,31 @@ def run_analysis(eval_root: Path, out_dir: Path, nodes: tuple[str, ...], render:
             }
         )
     write_csv(out_dir / "common_frames.csv", common_rows, list(common_rows[0].keys()))
+    cross_rows = []
+    for node, payload in results.items():
+        for row in payload["episodes"]:
+            cross_rows.append(
+                {
+                    "node": node,
+                    "episode": row["episode"],
+                    "success": row["success"],
+                    "strict_success": row["strict_success"],
+                    "flight_start": row["flight_start"],
+                    "flight_end": row["flight_end"],
+                    "first_both_box_frame": row["first_both_box_frame"],
+                    "stable_box_landing": row["stable_box_landing"],
+                    "stable_box_landing_frame": row["stable_box_landing_frame"],
+                    "first_both_box_frame_original": row["first_both_box_frame_original"],
+                    "stable_box_landing_original": row["stable_box_landing_original"],
+                    "stable_box_landing_frame_original": row["stable_box_landing_frame_original"],
+                    "landing_xy_changed": row["landing_xy_changed"],
+                    "left_contact_frames": row["left_contact_frames"],
+                    "left_cp_missing_frames": row["left_cp_missing_frames"],
+                    "right_contact_frames": row["right_contact_frames"],
+                    "right_cp_missing_frames": row["right_cp_missing_frames"],
+                }
+            )
+    write_csv(out_dir / "landing_xy_crosscheck.csv", cross_rows, list(cross_rows[0].keys()))
     plot_curves(results, ref_q, out_dir, motion, contacts)
     key_meta = None
     if render:
@@ -810,8 +988,11 @@ def run_analysis(eval_root: Path, out_dir: Path, nodes: tuple[str, ...], render:
             "padding": "absent frames are omitted, not filled",
             "double_support": "both feet meas_flag, |Fz|>1N; reference marker counted separately",
             "flight": "longest consecutive valid frames from frame 1 with both feet force flags off",
-            "stable_box_landing": f"after that flight, both feet on obstacle top for {LAND_HOLD} consecutive valid frames",
-            "impulse": "sum of substep |Fz| times physics_dt; captured contact Fz is negative",
+            "cp_found": "contact-point count; a point is present when the count is > 0. Count 0 means the true contact point is missing",
+            "true_box_contact": "force support, ankle height within [top-0.03, top+0.15], and ankle world XY rotated into the terrain frame inside the box range",
+            "true_box_contact_original": "previous estimate kept separately: contact point on the box top when cp_found > 0, otherwise ankle height and ankle XY within 0.12 m of the box",
+            "stable_box_landing": f"after that flight, both feet satisfy the XY cross-check for {LAND_HOLD} consecutive valid frames; first both-feet box frame is recorded separately",
+            "impulse": "sum of substep |Fz| times physics_dt; captured contact Fz is negative. Windows: frames 27-39, detected flight, and the first stable landing hold",
             "success_strict": "recomputed from capture with robust xy_end 0.5, xy_max 1.0, strict_eps 0.35; official rates remain robust_eval.json",
         },
     }

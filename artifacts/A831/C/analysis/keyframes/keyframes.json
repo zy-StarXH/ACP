@@ -1,0 +1,316 @@
+{
+  "gl_renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "frames": [
+    32,
+    40,
+    45,
+    59
+  ],
+  "marked_episodes": {
+    "A831_3000_success": 5,
+    "A831_3000_failure": 1
+  },
+  "records": [
+    {
+      "episode": 0,
+      "frame": 32,
+      "node": "A831_1000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 32,
+      "node": "A831_2000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 32,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 32,
+      "node": "H0_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 32,
+      "node": "H0_30000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 40,
+      "node": "A831_1000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 40,
+      "node": "A831_2000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 40,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 40,
+      "node": "H0_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 40,
+      "node": "H0_30000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 45,
+      "node": "A831_1000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 45,
+      "node": "A831_2000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 45,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 45,
+      "node": "H0_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 45,
+      "node": "H0_30000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 59,
+      "node": "A831_1000",
+      "status": "MISSING"
+    },
+    {
+      "episode": 0,
+      "frame": 59,
+      "node": "A831_2000",
+      "status": "MISSING"
+    },
+    {
+      "episode": 0,
+      "frame": 59,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 0,
+      "frame": 59,
+      "node": "H0_3000",
+      "status": "MISSING"
+    },
+    {
+      "episode": 0,
+      "frame": 59,
+      "node": "H0_30000",
+      "status": "MISSING"
+    },
+    {
+      "episode": 5,
+      "frame": 32,
+      "node": "A831_1000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 32,
+      "node": "A831_2000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 32,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 32,
+      "node": "H0_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 32,
+      "node": "H0_30000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 45,
+      "node": "A831_1000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 45,
+      "node": "A831_2000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 45,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 45,
+      "node": "H0_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 45,
+      "node": "H0_30000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 59,
+      "node": "A831_1000",
+      "status": "MISSING"
+    },
+    {
+      "episode": 5,
+      "frame": 59,
+      "node": "A831_2000",
+      "status": "MISSING"
+    },
+    {
+      "episode": 5,
+      "frame": 59,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 5,
+      "frame": 59,
+      "node": "H0_3000",
+      "status": "MISSING"
+    },
+    {
+      "episode": 5,
+      "frame": 59,
+      "node": "H0_30000",
+      "status": "MISSING"
+    },
+    {
+      "episode": 1,
+      "frame": 32,
+      "node": "A831_1000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 32,
+      "node": "A831_2000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 32,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 32,
+      "node": "H0_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 32,
+      "node": "H0_30000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 40,
+      "node": "A831_1000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 40,
+      "node": "A831_2000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 40,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 40,
+      "node": "H0_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 40,
+      "node": "H0_30000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 43,
+      "node": "A831_1000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 43,
+      "node": "A831_2000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 43,
+      "node": "A831_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 43,
+      "node": "H0_3000",
+      "status": "OK"
+    },
+    {
+      "episode": 1,
+      "frame": 43,
+      "node": "H0_30000",
+      "status": "OK"
+    }
+  ],
+  "camera": "locked to reference pelvis"
+}
