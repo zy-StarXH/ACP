@@ -1,9 +1,9 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "phase1a",
+  "phase": "phase1b",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
-  "run_id": "run_74ce405d4e08",
+  "run_id": "run_ad0f2d970667",
   "git_commits": {
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
@@ -92,7 +92,8 @@
     "T1_D 独立 MuJoCo FK 复算与 F65 完整性验收（PASS）",
     "T2 冻结权重 3 动作 paper 模式补充诊断（470.233s，定位 runner.py:1690 xi Bug；H0 829/831 0/8，A831 831 8/8）",
     "T3 8训+4未见动作集锁定、原生 CSI 审计与 Opus 5.5 Medium 独立科研审查（确定 Phase 1B 改用 RWIS）",
-    "Phase 1A 报告（docs/phase1a_report.md）与项目状态归档"
+    "Phase 1A 报告（docs/phase1a_report.md）与项目状态归档",
+    "Phase 1B 完成并归档（Arm A 基线 P1=0.5045/P2=0.2930 vs Arm B RWIS P1=0.6711/P2=0.5234，审计 PASS_WITH_NOTES）"
   ],
   "running_tasks": [],
   "pending_tasks": [],
@@ -1060,8 +1061,8 @@
   ],
   "active_processes": [],
   "status": "COMPLETED",
-  "next_action": "Phase 1A 已完成归档，等待用户批准 Phase 1B（8动作小规模基线对照：ReturnBins vs ReturnBins+RWIS，预计6.3卡时）。",
-  "updated_at": "2026-12-25T19:23:30+08:00",
+  "next_action": "Phase 1B 已完成归档（RWIS α=0.5 胜出：P1 +0.1666, P2 +0.2305）。等待用户批准下一阶段（seed 43 复验或深度图对照）。",
+  "updated_at": "2026-12-26T08:51:37+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -1073,7 +1074,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 87748.018,
+  "gpu_used_seconds_estimate": 115980.649,
   "experiment": "A831_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-23T21:53:15+08:00",
@@ -1194,12 +1195,13 @@
   "a831_archive_sha256": "c3582ffe574749f8b7864e867939c2fb423ca06aed7d77a69586bde583a52b0c",
   "handoff": {
     "entry": "HANDOFF.md",
-    "verified_at": "2026-12-25T19:23:30+08:00",
+    "verified_at": "2026-12-26T08:51:37+08:00",
     "phase1a_report": "docs/phase1a_report.md",
-    "orca_run_id": "run_74ce405d4e08",
-    "awaiting_new_authorization": true
+    "orca_run_id": "run_ad0f2d970667",
+    "awaiting_new_authorization": true,
+    "phase1b_report": "docs/phase1b_report.md"
   },
-  "prior_run_id": "run_cabe7fa23821",
+  "prior_run_id": "run_74ce405d4e08",
   "phase1a_gpu_limit_s": 3600.0,
   "phase1a_gpu_used_s": 924.495,
   "phase1a_gpu_breakdown_s": {
@@ -1210,7 +1212,7 @@
     "T2_paper_A831_3000": 159.581
   },
   "phase1a_gpu_remaining_s": 2675.505,
-  "gpu_remaining_seconds_estimate": 41851.982,
+  "gpu_remaining_seconds_estimate": 13619.351,
   "phase1a_results": {
     "report": "docs/phase1a_report.md",
     "t1_f0_rerun": {
@@ -1272,5 +1274,65 @@
       "estimated_gpu_h": 6.3,
       "reserve_after_phase1b_gpu_h": 5.3
     }
+  },
+  "phase1b_budget_ledger": "artifacts/phase1b/budget_ledger.json",
+  "phase1b_motion_set": "artifacts/phase1b/motion_set_phase1b.json",
+  "phase1b_rental_start_iso": "2026-12-25T20:21:28+08:00",
+  "phase1b_gpu_estimated_s": 22680.0,
+  "phase1b_gpu_limit_s": 25200.0,
+  "phase1b_gpu_used_s": 28232.631,
+  "phase1b_gpu_remaining_plan_s": 9280.424,
+  "phase1b_gpu_used_h": 7.8424,
+  "phase1b_rental_elapsed_s": 44815.025,
+  "phase1b_rental_elapsed_h": 12.4486,
+  "phase1b_results": {
+    "report": "docs/phase1b_report.md",
+    "audit": "artifacts/phase1b/T4_review/t4_final_audit.md",
+    "audit_verdict": "PASS_WITH_NOTES",
+    "orca_run_id": "run_ad0f2d970667",
+    "seed": 42,
+    "iters_per_arm": 4000,
+    "arm_a_4000": {
+      "P1_progress_train8": 0.504527,
+      "P2_success_train8": 0.292969,
+      "strict_train8": 0.28125,
+      "unseen4_progress": 0.465276,
+      "unseen4_success": 0.03125
+    },
+    "arm_b_4000": {
+      "P1_progress_train8": 0.671081,
+      "P2_success_train8": 0.523438,
+      "strict_train8": 0.335938,
+      "unseen4_progress": 0.48059,
+      "unseen4_success": 0.179688
+    },
+    "delta_b_minus_a_4000": {
+      "dP1": 0.166554,
+      "dP1_ci95": [
+        0.1151,
+        0.2135
+      ],
+      "dP2": 0.230469,
+      "dP2_ci95": [
+        0.1641,
+        0.293
+      ],
+      "d_unseen4_success": 0.148438
+    },
+    "preliminary_win_signal": true,
+    "single_seed_caveat": true,
+    "m1_831_frame65": {
+      "arm_a_dead_before_65": "32/32",
+      "arm_b_dead_before_65": "11/32",
+      "arm_b_success": "18/32",
+      "arm_b_succ_xy_med_m": 0.1007,
+      "arm_b_fail_xy_med_m": 0.2278
+    },
+    "m2_eval_rollout_bins": {
+      "arm_a": "25/31",
+      "arm_b": "31/31"
+    },
+    "videos_count": 9,
+    "videos_manifest": "artifacts/phase1b/T4_analysis/videos/videos_manifest.json"
   }
 }
