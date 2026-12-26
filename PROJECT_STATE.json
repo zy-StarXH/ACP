@@ -1,9 +1,9 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "phase1b",
+  "phase": "phase1c",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
-  "run_id": "run_ad0f2d970667",
+  "run_id": "run_85483f5e9645",
   "git_commits": {
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
@@ -93,7 +93,8 @@
     "T2 冻结权重 3 动作 paper 模式补充诊断（470.233s，定位 runner.py:1690 xi Bug；H0 829/831 0/8，A831 831 8/8）",
     "T3 8训+4未见动作集锁定、原生 CSI 审计与 Opus 5.5 Medium 独立科研审查（确定 Phase 1B 改用 RWIS）",
     "Phase 1A 报告（docs/phase1a_report.md）与项目状态归档",
-    "Phase 1B 完成并归档（Arm A 基线 P1=0.5045/P2=0.2930 vs Arm B RWIS P1=0.6711/P2=0.5234，审计 PASS_WITH_NOTES）"
+    "Phase 1B 完成并归档（Arm A 基线 P1=0.5045/P2=0.2930 vs Arm B RWIS P1=0.6711/P2=0.5234，审计 PASS_WITH_NOTES）",
+    "Phase 1C 完成并归档（seed 43 复验：Arm A43 P1=0.5333/P2=0.3398 vs Arm B43 RWIS P1=0.5862/P2=0.3984；跨两种子均 ΔP1=+0.1097/ΔP2=+14.45pp；T4-Review-C PASS_WITH_NOTES，T4-Sci-E GO with guardrails）"
   ],
   "running_tasks": [],
   "pending_tasks": [],
@@ -1061,8 +1062,8 @@
   ],
   "active_processes": [],
   "status": "COMPLETED",
-  "next_action": "Phase 1B 已完成归档（RWIS α=0.5 胜出：P1 +0.1666, P2 +0.2305）。等待用户批准下一阶段（seed 43 复验或深度图对照）。",
-  "updated_at": "2026-12-26T08:51:37+08:00",
+  "next_action": "Phase 1C（seed 43 跨种子复验）已完成并停机归档（方向复现、按选项 B 过线、幅度收窄；数据审计 PASS_WITH_NOTES，科研审查 GO with guardrails）。等待用户批准是否冻结 ReturnBins+RWIS (α=0.5) 推进 Phase 2 深度图对照。",
+  "updated_at": "2026-12-26T22:57:47+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -1074,7 +1075,7 @@
   "supplement": "Stage 1 smoke",
   "gpu_budget_seconds": 129600,
   "supplement_status": "COMPLETED",
-  "gpu_used_seconds_estimate": 115980.649,
+  "gpu_used_seconds_estimate": 141132.54,
   "experiment": "A831_S1_HeightMap_Seed42",
   "num_envs": 2048,
   "training_start": "2026-12-23T21:53:15+08:00",
@@ -1195,11 +1196,12 @@
   "a831_archive_sha256": "c3582ffe574749f8b7864e867939c2fb423ca06aed7d77a69586bde583a52b0c",
   "handoff": {
     "entry": "HANDOFF.md",
-    "verified_at": "2026-12-26T08:51:37+08:00",
+    "verified_at": "2026-12-26T22:57:47+08:00",
     "phase1a_report": "docs/phase1a_report.md",
-    "orca_run_id": "run_ad0f2d970667",
-    "awaiting_new_authorization": true,
-    "phase1b_report": "docs/phase1b_report.md"
+    "phase1b_report": "docs/phase1b_report.md",
+    "phase1c_report": "docs/phase1c_report.md",
+    "orca_run_id": "run_85483f5e9645",
+    "awaiting_new_authorization": true
   },
   "prior_run_id": "run_74ce405d4e08",
   "phase1a_gpu_limit_s": 3600.0,
@@ -1334,5 +1336,204 @@
     },
     "videos_count": 9,
     "videos_manifest": "artifacts/phase1b/T4_analysis/videos/videos_manifest.json"
+  },
+  "prior_phase1b_run_id": "run_ad0f2d970667",
+  "phase1c_budget_ledger": "artifacts/phase1c/budget_ledger.json",
+  "phase1c_rental_start_iso": "2026-12-26T13:17:17+08:00",
+  "phase1c_coordinator_model": "Gemini Neon (High)",
+  "phase1c_arm_a_2000_gate_note": "636=4/8, 310=0/8 (missed health gate); curves monotonically healthy with 0 engineering faults -> cleared to resume 2000->4000 without hyperparameter changes.",
+  "phase1c_arm_a_4000": {
+    "P1_progress_train8": 0.53326,
+    "P2_success_train8": 0.339844,
+    "strict_train8": 0.308594,
+    "unseen4_progress": 0.472312,
+    "unseen4_success": 0.03125
+  },
+  "phase1c_gpu_used_s": 25151.891,
+  "phase1c_gpu_used_h": 6.9866,
+  "phase1c_rental_end_iso": "2026-12-26T22:57:47+08:00",
+  "phase1c_rental_elapsed_s": 34829.651,
+  "phase1c_rental_elapsed_h": 9.6749,
+  "phase1c_workers": [
+    {
+      "role": "A",
+      "model": "Gemini Neon High",
+      "task": "总指挥编排、门禁、预算、报告与状态维护"
+    },
+    {
+      "role": "B",
+      "taskId": "task_aa168913830b",
+      "dispatchId": "ctx_664a58064b5d",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "status": "succeeded",
+      "task": "T1-B seed-43 适配、CPU 5/5 预检与缓存一致性测试",
+      "report": "artifacts/phase1c/T1_B/t1b_prep_report.md"
+    },
+    {
+      "role": "C",
+      "taskId": "task_69edce1961f4",
+      "dispatchId": "ctx_e97b5064c2e0",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "T1-C Phase 1B 核验、solver 警告审计与跨种子管线准备",
+      "report": "artifacts/phase1c/T1_C/t1c_prep_report.md"
+    },
+    {
+      "role": "C-Rev",
+      "taskId": "task_c7f269d567f8",
+      "dispatchId": "ctx_4b33d0a1adab",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "T1-Review-C 独立代码 diff 复核 (GO)",
+      "report": "artifacts/phase1c/T1_review/t1_code_review.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_8d6b55eeaf34",
+      "dispatchId": "ctx_fbb3a12ce518",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "status": "succeeded",
+      "task": "T2-A-Seg1 Arm A43 0->2000 + eval_2000 + M2",
+      "report": "artifacts/phase1c/arm_a/seg1_2000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_704a06a14b60",
+      "dispatchId": "ctx_6088bca17149",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "status": "succeeded",
+      "task": "T2-A-Seg2 Arm A43 2000->4000 + eval_4000 + M2",
+      "report": "artifacts/phase1c/arm_a/seg2_4000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_57516520ee6b",
+      "dispatchId": "ctx_3a6f713b9d3c",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "status": "succeeded",
+      "task": "T3-B-Seg1 Arm B43 RWIS 0->2000 + eval_2000 + M2",
+      "report": "artifacts/phase1c/arm_b/seg1_2000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_128e0ed93ebb",
+      "dispatchId": "ctx_3f30ab92c554",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "status": "succeeded",
+      "task": "T3-B-Seg2 Arm B43 RWIS 2000->4000 + eval_4000 + M2",
+      "report": "artifacts/phase1c/arm_b/seg2_4000_report.md"
+    },
+    {
+      "role": "C",
+      "taskId": "task_b8e4020dbe02",
+      "dispatchId": "ctx_7c308c12e9eb",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "T4-C-Analysis 跨种子四组统计、M1/M2、姿态质量与 6 图",
+      "report": "artifacts/phase1c/T4_analysis/t4_analysis_summary.md"
+    },
+    {
+      "role": "C-Vid",
+      "taskId": "task_6f8732cdda7b",
+      "dispatchId": "ctx_3f338fd535c0",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "T4-C-Videos 8 段三画面视频与关键帧渲染及解码验证",
+      "report": "artifacts/phase1c/T4_analysis/videos/videos_README.md"
+    },
+    {
+      "role": "C-Rev",
+      "taskId": "task_f2ab3262aaec",
+      "dispatchId": "ctx_857aa0f26136",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "T4-Review-C 独立终审数据/账本/哈希/视频/报告 (PASS_WITH_NOTES)",
+      "report": "artifacts/phase1c/T4_review/t4_final_audit.md"
+    },
+    {
+      "role": "E-Sci",
+      "taskId": "task_d2ca5d4a397b",
+      "dispatchId": "ctx_aabf0f4af2a6",
+      "agent": "Antigravity",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "status": "succeeded",
+      "task": "T4-Sci-E 独立 MBRL 科研审查 (GO with guardrails)",
+      "report": "artifacts/phase1c/T4_review/t4_scientific_review.md"
+    }
+  ],
+  "phase1c_results": {
+    "report": "docs/phase1c_report.md",
+    "audit": "artifacts/phase1c/T4_review/t4_final_audit.md",
+    "audit_verdict": "PASS_WITH_NOTES",
+    "scientific_review": "artifacts/phase1c/T4_review/t4_scientific_review.md",
+    "scientific_verdict": "GO_WITH_GUARDRAILS",
+    "orca_run_id": "run_85483f5e9645",
+    "train_seed": 43,
+    "eval_seed": 42,
+    "iters_per_arm": 4000,
+    "arm_a43_4000": {
+      "P1_progress_train8": 0.53326,
+      "P2_success_train8": 0.339844,
+      "strict_train8": 0.308594,
+      "unseen4_progress": 0.472312,
+      "unseen4_success": 0.03125
+    },
+    "arm_b43_4000": {
+      "P1_progress_train8": 0.586204,
+      "P2_success_train8": 0.398438,
+      "strict_train8": 0.34375,
+      "unseen4_progress": 0.417948,
+      "unseen4_success": 0.070313
+    },
+    "delta_b43_minus_a43_4000": {
+      "dP1": 0.052944,
+      "dP2": 0.058594,
+      "d_strict": 0.035156,
+      "d_unseen4_progress": -0.054364,
+      "d_unseen4_success": 0.039063
+    },
+    "cross_seed_mean_delta_42_43": {
+      "dP1_mean": 0.109749,
+      "dP1_range": [
+        0.052944,
+        0.166554
+      ],
+      "dP2_mean": 0.144531,
+      "dP2_range": [
+        0.058594,
+        0.230469
+      ],
+      "d_strict_mean": 0.044922,
+      "d_unseen4_p2_mean": 0.09375
+    },
+    "decision_classification": "preliminary_cross_seed_replication_supported",
+    "videos_count": 8,
+    "videos_manifest": "artifacts/phase1c/T4_analysis/videos/videos_manifest.json"
   }
 }
