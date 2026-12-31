@@ -1,9 +1,9 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "phase1c",
+  "phase": "phase2a",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
-  "run_id": "run_85483f5e9645",
+  "run_id": "run_db653094ed4f",
   "git_commits": {
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
@@ -94,7 +94,8 @@
     "T3 8训+4未见动作集锁定、原生 CSI 审计与 Opus 5.5 Medium 独立科研审查（确定 Phase 1B 改用 RWIS）",
     "Phase 1A 报告（docs/phase1a_report.md）与项目状态归档",
     "Phase 1B 完成并归档（Arm A 基线 P1=0.5045/P2=0.2930 vs Arm B RWIS P1=0.6711/P2=0.5234，审计 PASS_WITH_NOTES）",
-    "Phase 1C 完成并归档（seed 43 复验：Arm A43 P1=0.5333/P2=0.3398 vs Arm B43 RWIS P1=0.5862/P2=0.3984；跨两种子均 ΔP1=+0.1097/ΔP2=+14.45pp；T4-Review-C PASS_WITH_NOTES，T4-Sci-E GO with guardrails）"
+    "Phase 1C 完成并归档（seed 43 复验：Arm A43 P1=0.5333/P2=0.3398 vs Arm B43 RWIS P1=0.5862/P2=0.3984；跨两种子均 ΔP1=+0.1097/ΔP2=+14.45pp；T4-Review-C PASS_WITH_NOTES，T4-Sci-E GO with guardrails）",
+    "Phase 2A 完成并归档（Matched-1024 完整 2×2：A42-H1024 P1=0.5212/P2=29.69%, B42-H1024 P1=0.5396/P2=32.81%, A42-D P1=0.4484/P2=21.09%, B42-D P1=0.5113/P2=27.73%；探索性 NI 双臂 FAIL；T3 固定权重探针与 10 段含深度画中画 F0 视频完成；T4-Review-D Codex PASS_WITH_NOTES 0 P0，T4-Sci-E Opus 归档 REVISE_REPORT->GO / Phase 2B GO_WITH_GUARDRAILS）"
   ],
   "running_tasks": [],
   "pending_tasks": [],
@@ -1535,5 +1536,475 @@
     "decision_classification": "preliminary_cross_seed_replication_supported",
     "videos_count": 8,
     "videos_manifest": "artifacts/phase1c/T4_analysis/videos/videos_manifest.json"
+  },
+  "prior_phase1c_run_id": "run_85483f5e9645",
+  "phase2a_budget_ledger": "artifacts/phase2a/budget_ledger.json",
+  "phase2a_rental_start_iso": "2026-12-30T19:31:00+08:00",
+  "phase2a_hard_stop_iso": null,
+  "phase2a_gpu_cutoff_iso": null,
+  "phase2a_coordinator_model": "Gemini Neon (High)",
+  "phase2a_workers": [
+    {
+      "role": "A",
+      "model": "Gemini Neon High",
+      "task": "总指挥编排、门禁、预算、报告与状态维护"
+    },
+    {
+      "role": "B",
+      "taskId": "task_263d2e2d566a",
+      "dispatchId": "ctx_82515bb3db5b",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_347c9497-71ee-44e3-b5e7-58dccb770153",
+      "status": "succeeded",
+      "task": "T1-B 深度变体工程对等、隔离脚本、冒烟训续与 2048 环境基准",
+      "spec": "artifacts/phase2a/specs/T1_B_depth_parity_and_bench.md",
+      "report": "artifacts/phase2a/T1_B/t1b_report.md"
+    },
+    {
+      "role": "C",
+      "taskId": "task_88a2044fda97",
+      "dispatchId": "ctx_a12d02833e8a",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "terminal": "structworker_320f6296-f97c-4a16-9522-76b5713a8fee",
+      "status": "succeeded",
+      "task": "T1-C 静态深度架构审计、Phase 1B 基准锁定与分析/视频管线准备 (CPU-only)",
+      "spec": "artifacts/phase2a/specs/T1_C_static_audit_and_prep.md",
+      "report": "artifacts/phase2a/T1_C/t1c_report.md"
+    },
+    {
+      "role": "D-Rev",
+      "taskId": "task_26a3f2d3161e",
+      "dispatchId": "ctx_bd1debe739a2",
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "terminal": "structworker_31242ae3-23ec-4a6e-bfc8-44fa65a79d28",
+      "status": "failed_unavailable",
+      "task": "T1-Review-D 独立工程与 matched-1024 协议门禁复核 (CPU-only)",
+      "spec": "artifacts/phase2a/specs/T1_Review_D.md",
+      "reason": "codex notSignedIn on host"
+    },
+    {
+      "role": "C-Rev",
+      "taskId": "task_9047c82726f1",
+      "dispatchId": "ctx_5f1e15c77fd8",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "terminal": "structworker_159abdcd-78bf-496f-bda4-affd74042e2a",
+      "status": "succeeded",
+      "task": "T1-Review-C 独立工程与 matched-1024 协议门禁复核 (CPU-only)",
+      "spec": "artifacts/phase2a/specs/T1_Review_C.md",
+      "report": "artifacts/phase2a/T1_review/t1_engineering_review.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_b45feecc4be9",
+      "dispatchId": "ctx_c2164c7ead0a",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_347c9497-71ee-44e3-b5e7-58dccb770153",
+      "status": "succeeded",
+      "task": "T2-B42D-Seg1 P1-1/2/4修复 + B42-D 0->2000 + eval_2000 + M2",
+      "spec": "artifacts/phase2a/specs/T2_B42D_seg1_2000.md",
+      "report": "artifacts/phase2a/arm_b_d/seg1_2000_report.md"
+    },
+    {
+      "role": "C",
+      "taskId": "task_32966fc1145f",
+      "dispatchId": "ctx_706cb14157c1",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "terminal": "structworker_21bba157-3dc8-46da-b8e4-fb1a92a741d9",
+      "status": "succeeded",
+      "task": "T2-C-Height1024-Prep 匹配 1024 高程对照脚本与 CPU 预检",
+      "spec": "artifacts/phase2a/specs/T2_C_height1024_prep.md",
+      "report": "artifacts/phase2a/T2_height/t2_height_prep_report.md"
+    },
+    {
+      "role": "C-Rev",
+      "taskId": "task_98c807eba812",
+      "dispatchId": "ctx_11407ef4a7a1",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "terminal": "structworker_26c9b390-7a28-43a7-abf1-259feb22393e",
+      "status": "succeeded",
+      "task": "T2-Height-Review-C 匹配 1024 高程脚本独立 CPU 复核",
+      "spec": "artifacts/phase2a/specs/T2_Height_Review_C.md",
+      "report": "artifacts/phase2a/T1_review/t2_height_code_review.md"
+    },
+    {
+      "role": "C",
+      "taskId": "task_d3d5a2a38a70",
+      "dispatchId": "ctx_5095f96e250b",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "terminal": "structworker_984b48bb-79be-4221-840a-b1848bf9b5d8",
+      "status": "succeeded",
+      "task": "T3-C-Probe-And-Analysis-Prep 探针脚本与 1024 2x2 分析/视频管线准备 (CPU-only)",
+      "spec": "artifacts/phase2a/specs/T3_C_probe_and_analysis_prep.md",
+      "report": "artifacts/phase2a/T3_probes/t3_prep_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_d3eaa7d2384c",
+      "dispatchId": "ctx_f05c0d76acd0",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_347c9497-71ee-44e3-b5e7-58dccb770153",
+      "status": "succeeded",
+      "task": "T2-B42D-Seg2 B42-D 续训 2000->4000 + eval_4000 (robust & clean_f0) + M2",
+      "spec": "artifacts/phase2a/specs/T2_B42D_seg2_4000.md",
+      "report": "artifacts/phase2a/arm_b_d/seg2_4000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_82c6ba2f67ce",
+      "dispatchId": "ctx_c4caaff52bad",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_347c9497-71ee-44e3-b5e7-58dccb770153",
+      "status": "succeeded",
+      "task": "T2-B42H1024-Seg1 匹配 1024 高程对照 B42-H1024 0->2000 + eval_2000 + M2",
+      "spec": "artifacts/phase2a/specs/T2_B42H1024_seg1_2000.md",
+      "report": "artifacts/phase2a/arm_b_h1024/seg1_2000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_19a3860681aa",
+      "dispatchId": "ctx_97709dc7b6a8",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_347c9497-71ee-44e3-b5e7-58dccb770153",
+      "status": "succeeded",
+      "task": "T2-B42H1024-Seg2 B42-H1024 续训 2000->4000 + eval_4000 + M2",
+      "spec": "artifacts/phase2a/specs/T2_B42H1024_seg2_4000.md",
+      "report": "artifacts/phase2a/arm_b_h1024/seg2_4000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_194b034cb296",
+      "dispatchId": "ctx_26e3c970554d",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_347c9497-71ee-44e3-b5e7-58dccb770153",
+      "status": "succeeded",
+      "task": "T2-A42D-Seg1 A42-D (Depth α=0.0, matched-1024) 0->2000 + eval_2000 + M2",
+      "spec": "artifacts/phase2a/specs/T2_A42D_seg1_2000.md",
+      "report": "artifacts/phase2a/arm_a_d/seg1_2000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_6d01332cd20f",
+      "dispatchId": "ctx_a33738020820",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_347c9497-71ee-44e3-b5e7-58dccb770153",
+      "status": "succeeded",
+      "task": "T2-A42D-Seg2 A42-D 续训 2000->4000 + eval_4000 (robust & clean_f0) + M2",
+      "spec": "artifacts/phase2a/specs/T2_A42D_seg2_4000.md",
+      "report": "artifacts/phase2a/arm_a_d/seg2_4000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_8ad2acdfe011",
+      "dispatchId": "ctx_2752816b90a1",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_347c9497-71ee-44e3-b5e7-58dccb770153",
+      "status": "completed_outputs_verified",
+      "task": "T2-A42H1024-Seg1 A42-H1024 (Heightmap α=0.0, matched-1024) 0->2000 + eval_2000 + M2",
+      "spec": "artifacts/phase2a/specs/T2_A42H1024_seg1_2000.md",
+      "note": "All 3 GPU commands (train 0->2000, eval_2000, M2) exited 0 with validation_ok=True; old terminal hit 99% context + ECONNRESET before reporting -> rotated to fresh terminal"
+    },
+    {
+      "role": "B",
+      "taskId": "task_221ee08d6e4f",
+      "dispatchId": "ctx_1e987a195b41",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_38a040c7-30f8-4ae3-87e0-59063a99ec8c",
+      "status": "succeeded",
+      "task": "T2-A42H1024-Seg2 A42-H1024 续训 2000->4000 + eval_4000 + M2 (新会话)",
+      "spec": "artifacts/phase2a/specs/T2_A42H1024_seg2_4000.md",
+      "report": "artifacts/phase2a/arm_a_h1024/seg2_4000_report.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_de8a0157f972",
+      "dispatchId": "ctx_d2d1b3c2e962",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_38a040c7-30f8-4ae3-87e0-59063a99ec8c",
+      "status": "interrupted_rental_stop",
+      "task": "T3-B-Probes 固定权重 F0 OOD 深度消融与物理地形高度扰动探针 (GPU)",
+      "spec": "artifacts/phase2a/specs/T3_B_probes.md",
+      "note": "Completed all 4 B42-D Family A OOD conditions and all 5 B42-D Family B terrain_z conditions (1st pass + 4/5 2nd pass); server stopped at 12:29:41 during 2nd-pass dz_p0p06 -> ledger reconciled, preserved all B42-D outputs without rerunning."
+    },
+    {
+      "role": "C-1",
+      "taskId": "task_8643094fded7",
+      "dispatchId": "ctx_da0ae04eabc2",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "terminal": "structworker_eb2a0f01-72c5-4199-88ea-5500d949e62e",
+      "status": "succeeded",
+      "task": "T3-C-Analysis 四臂 matched-1024 2x2 全量统计、姿态分解、M1/M2/RWIS 与 6 图 (CPU)",
+      "spec": "artifacts/phase2a/specs/T3_C_analysis.md",
+      "report": "artifacts/phase2a/T4_analysis/t4_analysis_summary.md"
+    },
+    {
+      "role": "C-2",
+      "taskId": "task_e53fa716fd4b",
+      "dispatchId": "ctx_d308c74f2ebb",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "terminal": "structworker_8c283dd8-6df9-481a-9dc3-c57cbd2807ca",
+      "status": "succeeded",
+      "task": "T3-C-Videos 10 段含 20x30 深度画中画 F0 对比视频与关键帧渲染 (CPU)",
+      "spec": "artifacts/phase2a/specs/T3_C_videos.md",
+      "report": "artifacts/phase2a/T4_analysis/videos/videos_README.md"
+    },
+    {
+      "role": "B",
+      "taskId": "task_3a4fdf2dce53",
+      "dispatchId": "ctx_070826f3de51",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_ffd2c219-cd11-40fe-9b71-c736de923ec9",
+      "status": "succeeded",
+      "task": "T3-B-H1024-Probes 仅补跑 B42-H1024 物理地形高度扰动探针 (±3/6cm) 并汇总探针报告 (GPU)",
+      "spec": "artifacts/phase2a/specs/T3_B_H1024_probes.md",
+      "report": "artifacts/phase2a/T3_probes/t3_probes_report.md"
+    },
+    {
+      "role": "D-Rev",
+      "taskId": "task_443d4f6fcf93",
+      "dispatchId": "ctx_b2e74b5a800b",
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "terminal": "structworker_acabfbd8-3d86-4a2f-b41f-a9768125dbc9",
+      "status": "failed_unavailable",
+      "task": "T3-D-PreAudit 独立复核四臂 4000 轮权重哈希、对账后账本与 9 组 B42-D 探针物理有效性 (CPU)",
+      "spec": "artifacts/phase2a/specs/T3_D_preaudit.md",
+      "reason": "codex notSignedIn on host"
+    },
+    {
+      "role": "C-Rev",
+      "taskId": "task_e9576581b333",
+      "dispatchId": "ctx_2b7871a13090",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "terminal": "structworker_596b9ca1-9663-44cd-990f-6e4c8758c0b6",
+      "status": "succeeded",
+      "task": "T3-C-PreAudit 独立复核四臂 4000 轮权重哈希、对账后账本与 9 组 B42-D 探针物理有效性 (CPU)",
+      "spec": "artifacts/phase2a/specs/T3_D_preaudit.md",
+      "report": "artifacts/phase2a/T4_review/t3_weights_and_probes_preaudit.md"
+    },
+    {
+      "role": "D-Rev",
+      "taskId": "task_aa620a1e21e5",
+      "dispatchId": "ctx_1525b3ab588c",
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "terminal": "structworker_744d7588-8093-4521-a048-65b161bfb67d",
+      "status": "succeeded",
+      "task": "T4-Review-D 独立数据、权重哈希、账本、配置、探针、媒体与报告终审 (PASS_WITH_NOTES, 0 P0)",
+      "spec": "artifacts/phase2a/specs/T4_Review_D.md",
+      "report": "artifacts/phase2a/T4_review/t4_final_audit.md"
+    },
+    {
+      "role": "E-Sci",
+      "taskId": "task_4f013f67a874",
+      "dispatchId": "ctx_3341f4f0383a",
+      "agent": "Antigravity",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "terminal": "structworker_fbc52a49-7cd0-42e8-9721-00776bcfb4c0",
+      "status": "succeeded",
+      "task": "T4-Sci-E 独立 MBRL 视觉输入栈科研审查 (归档 REVISE_REPORT->GO; Phase 2B GO_WITH_GUARDRAILS)",
+      "spec": "artifacts/phase2a/specs/T4_Sci_E.md",
+      "report": "artifacts/phase2a/T4_review/t4_scientific_review.md"
+    }
+  ],
+  "phase2a_rental_cap_cancelled": true,
+  "phase2a_rental_policy_note": "User directive 2026-12-30 21:37 CST: 20h hard cap and Dec 31 15:31 deadline cancelled; user handles recharge; quality and scientific fairness prioritized; rental elapsed still logged separately from GPU time.",
+  "phase2a_protocol_locked": {
+    "profile": "matched_1024_full_2x2_4000_iters",
+    "num_envs": 1024,
+    "wm_batch": 1024,
+    "wm_batches": 10,
+    "pi_batch": 1024,
+    "replay_ratio": 16.0,
+    "utd": 0.2,
+    "latent_windows": 512,
+    "latent_recon_images": 512,
+    "seed": 42,
+    "eval_seed": 42,
+    "max_iters": 4000,
+    "wm_only_iters": 500,
+    "arms": [
+      "B42-D (depth, alpha=0.5)",
+      "B42-H1024 (height, alpha=0.5)",
+      "A42-D (depth, alpha=0.0)",
+      "A42-H1024 (height, alpha=0.0)"
+    ],
+    "t1_review_verdict": "CONDITIONAL_GO (0 P0, 4 P1 addressed)"
+  },
+  "phase2a_b42d_4000": {
+    "robust": {
+      "P1_train8": 0.51133,
+      "P2_train8": 0.27734,
+      "strict_train8": 0.27344,
+      "P1_unseen4": 0.40562,
+      "P2_unseen4": 0.02344
+    },
+    "clean_f0_separate": {
+      "P1_train8": 0.66536,
+      "P2_train8": 0.49219,
+      "strict_train8": 0.43359,
+      "P1_unseen4": 0.44506,
+      "P2_unseen4": 0.13281
+    }
+  },
+  "phase2a_b42h1024_4000": {
+    "robust": {
+      "P1_train8": 0.53955,
+      "P2_train8": 0.328125,
+      "strict_train8": 0.296875,
+      "P1_unseen4": 0.47111,
+      "P2_unseen4": 0.1640625
+    }
+  },
+  "phase2a_a42d_4000": {
+    "robust": {
+      "P1_train8": 0.44844,
+      "P2_train8": 0.2109375,
+      "strict_train8": 0.20703125,
+      "P1_unseen4": 0.41601,
+      "P2_unseen4": 0.1015625
+    },
+    "clean_f0_separate": {
+      "P1_train8": 0.55999,
+      "P2_train8": 0.33984375,
+      "strict_train8": 0.328125,
+      "P1_unseen4": 0.49789,
+      "P2_unseen4": 0.15625
+    }
+  },
+  "phase2a_a42h1024_4000": {
+    "robust": {
+      "P1_train8": 0.5212,
+      "P2_train8": 0.296875,
+      "strict_train8": 0.29296875,
+      "P1_unseen4": 0.4725,
+      "P2_unseen4": 0.0625
+    }
+  },
+  "last_checkpoint": "2026-12-31T14:06:00+08:00",
+  "phase2a_results": {
+    "status": "COMPLETED",
+    "report": "docs/phase2a_report.md",
+    "pre_audit": "artifacts/phase2a/T4_review/t3_weights_and_probes_preaudit.md",
+    "pre_audit_verdict": "PASS_WITH_NOTES",
+    "final_audit": "artifacts/phase2a/T4_review/t4_final_audit.md",
+    "final_audit_verdict": "PASS_WITH_NOTES",
+    "scientific_review": "artifacts/phase2a/T4_review/t4_scientific_review.md",
+    "scientific_archive_verdict": "REVISE_REPORT_WORDING_APPLIED_GO",
+    "scientific_phase2b_verdict": "GO_WITH_GUARDRAILS",
+    "orca_run_id": "run_db653094ed4f",
+    "protocol": "matched_1024_full_2x2_4000_iters",
+    "train_seed": 42,
+    "eval_seed": 42,
+    "exploratory_ni_b42d_vs_b42h1024": {
+      "verdict": "FAIL",
+      "train8_dP1": -0.028222,
+      "train8_dP1_ci95": [
+        -0.069,
+        0.0143
+      ],
+      "train8_dP2": -0.050781,
+      "train8_dP2_ci95": [
+        -0.1094,
+        0.0078
+      ],
+      "train6_excl_831_846_dP2": -0.057292,
+      "train5_excl_831_846_45_dP2": -0.06875,
+      "worst_clip": "621",
+      "worst_clip_dP2": -0.28125
+    },
+    "exploratory_ni_a42d_vs_a42h1024": {
+      "verdict": "FAIL",
+      "train8_dP1": -0.072744,
+      "train8_dP2": -0.085938,
+      "worst_clip_dP2": -0.25
+    },
+    "rwis_effect_depth_b42d_minus_a42d": {
+      "train8_dP1": 0.062891,
+      "train8_dP2": 0.066406,
+      "train8_dstrict": 0.066406,
+      "unseen4_dP1": -0.010392,
+      "unseen4_dP2": -0.078125,
+      "clean_f0_train8_dP2": 0.152344,
+      "clean_f0_unseen4_dP2": -0.023438
+    },
+    "interaction_2x2": {
+      "train8_dP1": 0.044522,
+      "train8_dP2": 0.035156,
+      "train8_dstrict": 0.0625,
+      "unseen4_dP1": -0.009034,
+      "unseen4_dP2": -0.179688,
+      "unseen4_dP2_ci95": [
+        -0.265625,
+        -0.09375
+      ]
+    },
+    "probes_report": "artifacts/phase2a/T3_probes/t3_probes_report.md",
+    "figures_count": 7,
+    "videos_count": 10,
+    "videos_manifest": "artifacts/phase2a/T4_analysis/videos/videos_manifest.json",
+    "budget": {
+      "phase2a_gpu_used_s": 51521.35037446022,
+      "phase2a_gpu_used_h": 14.31148621512784,
+      "project_total_gpu_used_s": 192653.88998805807,
+      "project_total_gpu_used_h": 53.51496944112724,
+      "phase2a_rental_elapsed_s_at_gpu_end": 65584.19114041328,
+      "phase2a_rental_elapsed_h_at_gpu_end": 18.217830872337025,
+      "ledger_runs": 70,
+      "active_run": null
+    }
   }
 }
