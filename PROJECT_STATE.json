@@ -1,9 +1,9 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "phase2b",
+  "phase": "phase3a",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
-  "run_id": "run_6ce275a4cc59",
+  "run_id": "run_a676151c3c5e",
   "git_commits": {
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
@@ -97,7 +97,8 @@
     "Phase 1B 完成并归档（Arm A 基线 P1=0.5045/P2=0.2930 vs Arm B RWIS P1=0.6711/P2=0.5234，审计 PASS_WITH_NOTES）",
     "Phase 1C 完成并归档（seed 43 复验：Arm A43 P1=0.5333/P2=0.3398 vs Arm B43 RWIS P1=0.5862/P2=0.3984；跨两种子均 ΔP1=+0.1097/ΔP2=+14.45pp；T4-Review-C PASS_WITH_NOTES，T4-Sci-E GO with guardrails）",
     "Phase 2A 完成并归档（Matched-1024 完整 2×2：A42-H1024 P1=0.5212/P2=29.69%, B42-H1024 P1=0.5396/P2=32.81%, A42-D P1=0.4484/P2=21.09%, B42-D P1=0.5113/P2=27.73%；探索性 NI 双臂 FAIL；T3 固定权重探针与 10 段含深度画中画 F0 视频完成；T4-Review-D Codex PASS_WITH_NOTES 0 P0，T4-Sci-E Opus 归档 REVISE_REPORT->GO / Phase 2B GO_WITH_GUARDRAILS）",
-    "Phase 2B 完成并归档（run_6ce275a4cc59：T0 预注册协议/Pass-2 +6 cm 隔离恢复/Phase 2A 对账；T1 冻结 seed-42 高程 clean_f0 + 2x2 因子化 clean + es43 + 活体配对 z + T1e 16 回合探针；T2 全新 seed-43 完整四臂 Matched-1024 训练与三套评估 A43-H1024/B43-H1024/A43-D/B43-D；T3 全量统计/6 图/8 段 F0 视频/102 项清册；T4-Review-D Codex PASS_WITH_NOTES 0 P0，T4-Sci-E Opus 归档 REVISE_REPORT->GO / Phase 3 GO_WITH_GUARDRAILS；实验 GPU 16.0544 h / 项目累计 69.5693 h / 租用挂钟 17.2772 h）"
+    "Phase 2B 完成并归档（run_6ce275a4cc59：T0 预注册协议/Pass-2 +6 cm 隔离恢复/Phase 2A 对账；T1 冻结 seed-42 高程 clean_f0 + 2x2 因子化 clean + es43 + 活体配对 z + T1e 16 回合探针；T2 全新 seed-43 完整四臂 Matched-1024 训练与三套评估 A43-H1024/B43-H1024/A43-D/B43-D；T3 全量统计/6 图/8 段 F0 视频/102 项清册；T4-Review-D Codex PASS_WITH_NOTES 0 P0，T4-Sci-E Opus 归档 REVISE_REPORT->GO / Phase 3 GO_WITH_GUARDRAILS；实验 GPU 16.0544 h / 项目累计 69.5693 h / 租用挂钟 17.2772 h）",
+    "Phase 3A 完成并归档（run_a676151c3c5e：T0 零GPU诊断 C1-C4[C3真实ELU证伪dim-41 110x坍缩]/4路Group P正交拆分/T0-Preflight-D 3轮GO/7组冒烟PASS；T1 E1 4组+T2 E2 16组+T3 E3 es44 8组=28组正式12x32评估[10,752回合0未完成]；Gate G0-A FAIL[-20.70pp] & G0-B全员FAIL；3评估种子B42 T6 +0.00pp / B43 T6 -8.33pp；T4 5图+18项无自哈希清册+Phase 3B I-R预注册；T5-Audit-D Codex PASS_WITH_NOTES 0 P0 & T5-Sci-E 17:19授权全新Codex归档REVISE_REPORT->GO / 3B GO_WITH_GUARDRAILS；实验GPU 6.1756h / 项目累计75.7449h / 租用挂钟6.8738h）"
   ],
   "running_tasks": [],
   "pending_tasks": [],
@@ -1087,6 +1088,148 @@
       "status": "succeeded",
       "task": "T4-Sci-E 独立科研审查（归档 REVISE_REPORT->GO；Phase 3 GO_WITH_GUARDRAILS；250 行完整报告写毕后末步回执触达 3p 额度限制，全部 P0/P1/W 已落入终稿）",
       "report": "artifacts/phase2b/T4_review/t4_scientific_review.md"
+    },
+    {
+      "role": "C-1",
+      "taskId": "task_3dfcae51be83",
+      "dispatchId": "ctx_d347319c94e6",
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "Phase 3A T0-C1: C1 train-vs-eval parity, C3 dim-41 ELU catch, C4 delta-z scale",
+      "report": "artifacts/phase3a/T0_cpu_diag/c1_train_vs_eval_audit.md"
+    },
+    {
+      "role": "C-2",
+      "taskId": "task_a034f98e8c47",
+      "dispatchId": "ctx_1a9ed267bf52",
+      "agent": "Antigravity",
+      "model": "gemini-4-hydrogen",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "Phase 3A T0-C2: Per-clip T1-b attribution & 8-ckpt/28-baseline lock",
+      "report": "artifacts/phase3a/T0_cpu_diag/c2_per_clip_t1b_report.md"
+    },
+    {
+      "role": "C-3",
+      "taskId": "task_1e641946521c",
+      "dispatchId": "ctx_f97ac0fff315",
+      "followUps": [
+        "ctx_d41c94de9031",
+        "ctx_a5324b3a7bf0"
+      ],
+      "agent": "Antigravity",
+      "model": "gemini-helium",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "Phase 3A T0-C3: Preregistered protocol, 8-variant run_phase3a_eval.py, budget_ledger_p3a.py & 12/12 CPU tests",
+      "report": "artifacts/phase3a/T0_protocol/preregistered_protocol_p3a.md"
+    },
+    {
+      "role": "D-Preflight",
+      "taskId": "task_919e3425fe0a",
+      "dispatchId": "ctx_7733776853d7",
+      "followUps": [
+        "ctx_20e974ae75b5",
+        "ctx_d7da4592032f"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "status": "succeeded",
+      "task": "Phase 3A T0-Preflight-D: 3-round independent pre-GPU code audit -> GO (0 P0/P1/P2)",
+      "report": "artifacts/phase3a/T0_protocol/t0_preflight_audit_d.md"
+    },
+    {
+      "role": "B-1",
+      "taskId": "task_686c5408f58c",
+      "dispatchId": "ctx_3c8ddb181557",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_7cb024f8-e2ca-4e98-b101-b40fdf9e40d0",
+      "status": "succeeded",
+      "task": "Phase 3A T0-B-Smoke: 7/7 tiny 2x2 GPU smokes PASS",
+      "report": "artifacts/phase3a/T0_smoke/smoke_summary.md"
+    },
+    {
+      "role": "B-1",
+      "taskId": "task_3ed4a5d69499",
+      "dispatchId": "ctx_5df4ead963fa",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_7cb024f8-e2ca-4e98-b101-b40fdf9e40d0",
+      "status": "succeeded",
+      "task": "Phase 3A Block 1: T1 E1 (4) + T2 E2 s42 (8) = 12/12 formal 12x32 evals PASS",
+      "report": "artifacts/phase3a/T1_E1_s43_t1b/block1_summary.md"
+    },
+    {
+      "role": "B-2",
+      "taskId": "task_7622c32c935f",
+      "dispatchId": "ctx_462fcaf61958",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_221a5e27-01bb-48b5-9a7a-25f9307af46c",
+      "status": "succeeded",
+      "task": "Phase 3A Block 2: T2 E2 s43 (8/8 formal 12x32 evals PASS)",
+      "report": "artifacts/phase3a/T2_E2_group_p_split/block2_s43_summary.md"
+    },
+    {
+      "role": "B-2",
+      "taskId": "task_271b684378b9",
+      "dispatchId": "ctx_09c37c2f74c7",
+      "agent": "Claude Code",
+      "model": "deepseek-v4.1-flash[1M]",
+      "effort": "max",
+      "permission": "auto",
+      "terminal": "term_221a5e27-01bb-48b5-9a7a-25f9307af46c",
+      "status": "succeeded",
+      "task": "Phase 3A Block 3: T3 E3 es44 (8/8 formal 12x32 evals PASS)",
+      "report": "artifacts/phase3a/T3_E3_eval_seed44/block3_es44_summary.md"
+    },
+    {
+      "role": "C-Analysis",
+      "taskId": "task_f804f710c329",
+      "dispatchId": "ctx_9a50c3375256",
+      "followUps": [
+        "ctx_6fdb63471f68",
+        "ctx_63b698949210",
+        "ctx_007f328e8298"
+      ],
+      "agent": "Antigravity",
+      "model": "gemini-4-hydrogen",
+      "effort": "high",
+      "status": "succeeded",
+      "task": "Phase 3A T4-C: analyze_phase3a.py (7/7), full 28-eval stats, 5 figures, clean 18-entry manifest & Phase 3B I-R preregistration",
+      "report": "artifacts/phase3a/T4_analysis/phase3b_intervention_preregistration.md"
+    },
+    {
+      "role": "D-Audit",
+      "taskId": "task_b9d864938ca1",
+      "dispatchId": "ctx_edf64c076fd6",
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "status": "succeeded",
+      "task": "Phase 3A T5-Audit-D: Independent engineering & data audit (PASS_WITH_NOTES, 0 P0, 3 P1+3 P2 fixed)",
+      "report": "artifacts/phase3a/T5_review/t5_final_audit_d.md"
+    },
+    {
+      "role": "E-Sci-Fallback",
+      "taskId": "task_984d0c1b850e",
+      "dispatchId": "ctx_6135870a0d76",
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "status": "succeeded",
+      "task": "Phase 3A T5-Sci-E: Fresh independent scientific review (user-authorized 17:19 CST fallback while Opus 3p-weekly=0; Archive REVISE_REPORT->GO, Phase 3B GO_WITH_GUARDRAILS)",
+      "report": "artifacts/phase3a/T5_review/t5_scientific_review_e.md"
     }
   ],
   "pause_reason": null,
@@ -1321,8 +1464,8 @@
   ],
   "active_processes": [],
   "status": "COMPLETED",
-  "next_action": "Phase 1C（seed 43 跨种子复验）已完成并停机归档（方向复现、按选项 B 过线、幅度收窄；数据审计 PASS_WITH_NOTES，科研审查 GO with guardrails）。等待用户批准是否冻结 ReturnBins+RWIS (α=0.5) 推进 Phase 2 深度图对照。",
-  "updated_at": "2026-12-26T22:57:47+08:00",
+  "next_action": "Phase 3A COMPLETED and archived locally (no push, no 3B training). Awaiting external review/push and authorization for Phase 3B I-R (GO_WITH_GUARDRAILS).",
+  "updated_at": "2027-01-01T17:29:27+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -2192,7 +2335,7 @@
       "P2_unseen4": 0.0625
     }
   },
-  "last_checkpoint": "2027-01-01T09:15:00+08:00",
+  "last_checkpoint": "2027-01-01T17:29:27+08:00",
   "phase2a_results": {
     "status": "COMPLETED",
     "report": "docs/phase2a_report.md",
@@ -2446,6 +2589,109 @@
         "RWIS alpha tuning",
         "2048 scale"
       ]
+    }
+  },
+  "phase3a_start": {
+    "orca_run_id": "run_a676151c3c5e",
+    "base_commit": "ed9eee2fb32275de3b6794f25a0a712396a770cf",
+    "start_iso": "2027-01-01T09:37:27+08:00",
+    "start_epoch": 1798767447.6227095,
+    "coordinator_model": "gemini-4-neon-high",
+    "scope": "evaluation_only_gate_no_training"
+  },
+  "phase3a_results": {
+    "status": "COMPLETED",
+    "orca_run_id": "run_a676151c3c5e",
+    "base_commit": "ed9eee2fb32275de3b6794f25a0a712396a770cf",
+    "report": "docs/phase3a_report.md",
+    "report_sha256": "b2a877f75487fe3fca81aafeeec10738839d93cb1e89e0590ba3f6c8fc81fe66",
+    "preregistered_protocol": "artifacts/phase3a/T0_protocol/preregistered_protocol_p3a.md",
+    "artifact_manifest": "artifacts/phase3a/T4_analysis/phase3a_artifact_manifest.json",
+    "artifact_manifest_sha256": "f8cdb5103dac9e54ab97888108c68ea30eeee81662750517521ce672dd2f6960",
+    "manifest_entries": 18,
+    "figures_count": 5,
+    "formal_evals_completed": 28,
+    "formal_episodes_total": 10752,
+    "unfinished_total": 0,
+    "preflight_audit_d": "artifacts/phase3a/T0_protocol/t0_preflight_audit_d.md",
+    "preflight_audit_verdict": "GO_ROUND3_0_P0_P1_P2",
+    "final_audit_d": "artifacts/phase3a/T5_review/t5_final_audit_d.md",
+    "final_audit_verdict": "PASS_WITH_NOTES",
+    "final_audit_p0_count": 0,
+    "scientific_review_e": "artifacts/phase3a/T5_review/t5_scientific_review_e.md",
+    "scientific_review_e_model": "codex/gpt-6.3-astra/medium (user-authorized 2027-01-01 17:19 CST fallback while Opus 3p-weekly=0; fresh independent session)",
+    "scientific_archive_verdict": "REVISE_REPORT_REVISIONS_APPLIED_GO",
+    "scientific_phase3b_verdict": "GO_WITH_GUARDRAILS",
+    "t0_cpu_findings": {
+      "c1_train_vs_eval_action_noise_std_ratio": "1.403x-2.190x (train 0.1403-0.2190 vs eval 0.1000; imagine_action_noise=0.0)",
+      "c2_c621_b42d_physics_recovery_share_pct": 34.15,
+      "c3_dim41_true_elu_emp_over_wm_ratio": 1.0189,
+      "c3_bf16_vs_fp32_l2_pct_of_wm_z_std": "0.41%-0.44%",
+      "c4_descriptive_only_note": "Mixed-split diagnostic (Elev-7 includes held-out 829/852); disclosed and moved out of Phase 3B selection rationale per T5-Sci-E P0-1."
+    },
+    "gate_g0": {
+      "g0_a_verdict": "FAIL",
+      "g0_a_s43_train8_g_phys_clean_pp": -20.703125,
+      "g0_a_s43_train8_narrow_pp": -13.28125,
+      "g0_a_s43_share_s_pct": -13.636364,
+      "g0_b_verdict": "FAIL_ALL_4_SUBFACTORS",
+      "g0_b_2seed_closures_train8_vs_c621_pct": {
+        "no_action_noise": [
+          46.875,
+          6.25
+        ],
+        "no_actuator_delay": [
+          46.875,
+          37.5
+        ],
+        "no_reset_rand": [
+          12.5,
+          68.75
+        ],
+        "no_physics_dr": [
+          15.625,
+          100.0
+        ]
+      },
+      "s0_pairing_e2": {
+        "exact_initial_qpos_qvel": [
+          "no_action_noise",
+          "no_actuator_delay"
+        ],
+        "unpaired_causal_restricted": [
+          "no_reset_rand",
+          "no_physics_dr"
+        ]
+      },
+      "branch": "ASSESS_I-R_OR_NO_GO"
+    },
+    "e3_three_eval_seed_robust_baselines": {
+      "epistemic_label": "third_evaluation_seed_NOT_third_training_seed (n_train_seeds=2)",
+      "B42_D_minus_H_train6_pp": 0.0,
+      "B42_D_minus_H_train8_pp": -2.083333,
+      "B43_D_minus_H_train6_pp": -8.333333,
+      "B43_D_minus_H_train8_pp": -5.729167,
+      "rwis_positive_cells": "12/12"
+    },
+    "phase3b_preregistration": {
+      "decision": "GO_WITH_GUARDRAILS",
+      "intervention": "I-R (HeightScanAuxHead 64->128->63, 16447 params, opt_wm+sidecar, capture-safe out-of-capture s1 9x7 tracker_height_scan SmoothL1 beta=0.1 on residual/0.25, aux_height_weight=1.0, 469-d actor unchanged)",
+      "prereg_md": "artifacts/phase3a/T4_analysis/phase3b_intervention_preregistration.md",
+      "prereg_md_sha256": "79002afbd62e5ded5cf0e93d9b052da79bca414e9484d555ec9ec1637251a5d5",
+      "prereg_json": "artifacts/phase3a/T4_analysis/phase3b_intervention_preregistration.json",
+      "prereg_json_sha256": "c183dfb774ad9937b72649bca0de1f1c13cd89b50c4c44c460d281d36161a1db",
+      "estimated_stage3_1_gpu_h": "5.5-8.5 (<=9.0 cap, incl. 15-iter smoke, matched 0->2000->4000 resumes & 10-12 evals)",
+      "conditional_seed44_outside_cap_gpu_h": "8.5-9.5 (3 matched arms B44-H1024, B44-D, D_prime_44; separate approval + >=6 days before Jan 16)"
+    },
+    "budget": {
+      "phase3a_gpu_used_s": 22232.007650375366,
+      "phase3a_gpu_used_h": 6.175557680659824,
+      "project_total_gpu_used_s": 272681.64809309767,
+      "project_total_gpu_used_h": 75.7449022480827,
+      "phase3a_rental_elapsed_s": 24745.806169509888,
+      "phase3a_rental_elapsed_h": 6.87383504708608,
+      "ledger_runs": 35,
+      "active_run": null
     }
   }
 }

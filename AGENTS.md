@@ -1,6 +1,6 @@
 # ACP-MBRL-Depth
 
-新会话先读 [HANDOFF.md](HANDOFF.md)。历史 Phase 0、Phase 1 (H0)、Phase 1 诊断、A831、Phase 1A、Phase 1B（seed 42）、Phase 1C（seed 43 跨种子复验）、Phase 2A（Stage 1 深度相机输入栈 × RWIS `matched-1024` seed 42）与 **Phase 2B（鲁棒性因子化归因 + Seed-43 完整四臂跨种子复验 + 下一阶段门禁决策）** 均已结束归档，禁止擅自重跑历史任务。
+新会话先读 [HANDOFF.md](HANDOFF.md)。历史 Phase 0、Phase 1 (H0)、Phase 1 诊断、A831、Phase 1A、Phase 1B（seed 42）、Phase 1C（seed 43 跨种子复验）、Phase 2A（Stage 1 深度相机输入栈 × RWIS `matched-1024` seed 42）、Phase 2B（鲁棒性因子化归因 + Seed-43 完整四臂跨种子复验）与 **Phase 3A（Group P 四路单因子消融 + Seed-43 T1-b 复验 + 第 3 评估种子 `es44` + Phase 3B I-R 预注册门禁）** 均已结束归档，禁止擅自重跑历史任务。
 
 ## 公共工程规范
 - 项目根：`/root/gpufree-data/ACP`
@@ -16,7 +16,7 @@
 - **B — 主力工程师**：Claude Code + DeepSeek V4.1 Flash（`deepseek-v4.1-flash[1M]`），`--permission-mode auto`，effort 仅允许 `xhigh` / `max`，支持时开启 UltraCode。独占 GPU 及 `.conda/acp` 写入权限。
 - **C — 常规开发与代码审查**：Antigravity Gemini Helium High（`gemini-helium`，备选 `gemini-4-hydrogen` high）。负责数据分析、轨迹分析、测试、可视化与独立审查（CPU-only）。
 - **D — 高级工程与独立审计**：Codex GPT-6.3 Astra Medium（`gpt-6.3-astra`，effort `medium`），用于棘手工程问题或独立终审。
-- **E — 科研审查专家**：Antigravity Claude Opus 5.5 Medium（`claude-opus-5-5`，effort `medium`；不使用 Sonnet）。
+- **E — 科研审查专家**：Antigravity Claude Opus 5.5 Medium（`claude-opus-5-5`，effort `medium`；不使用 Sonnet）。**2027-01-01 17:19 CST 用户授权回退政策**：当 Opus 5.5 Medium 与 Codex GPT-6.3 Astra Medium 任一额度耗尽时，二者互为备用，启用有额度一方（须开启全新独立会话，禁止复用同一审核会话、禁止使用 Sonnet）。
 - **Cursor**：不使用。
 
 ## Phase 2A 归档状态（2026-12-31 完成）
@@ -38,3 +38,13 @@
   - **核心判定**：NI **FAIL**（`B43-D − B43-H1024` `robust es42` T8 `-7.42 pp` / T6 `-11.46 pp` / 最差 `62 -31.25 pp`；双种子均值 T8 `-6.25 pp` / T6 `-8.59 pp` / 最差 `621 -25.00 pp`）；RWIS 在 8/8 `robust` Train-8 单元全正，Unseen-4 负向交互 **NOT_REPLICATED**（受地板效应限制、科学未决，按预注册维持 `RWIS α=0.5` 共享默认）。
 - **预算与状态**：Phase 2B 实验 GPU **`57,795.75 秒`（`16.0544 卡时`）**，项目累计实验 GPU **`250,449.64 秒`（`69.5693 卡时`）**；Phase 2B 服务器租用挂钟（`2026-12-31 15:12:00` → `2027-01-01 08:28:37`）计 **`62,197.86 秒`（`17.2772 小时`）**，严格分列于 [artifacts/phase2b/budget_ledger.json](artifacts/phase2b/budget_ledger.json)（69 条运行记录，`active_run=null`）。
 - 本轮已归档（`COMPLETED`），Phase 0–2A 只读未动，`InstinctMJ` (`bfe11a7`) 与 `mjlab` (`ffdc192`) 保持干净，GPU 空闲。**严禁在外部总控/用户批准前启动 Phase 3、`git push` 或关机。**
+
+
+## Phase 3A 归档状态（2027-01-01 完成）
+- Phase 3A（Orca Run `run_a676151c3c5e`，基线 `ed9eee2fb32275de3b6794f25a0a712396a770cf`，纯评估门禁零训练）已完成 T0 零 GPU 诊断（C1 训练仿真动作噪声 `1.403×–2.190×` 于评估、`imagine_action_noise=0`；C2 逐动作 T1-b 拆解；C3 重要纠偏：`ParallelLayer` 末层 `nn.ELU(1.0)` 证伪 dim-41 110× 坍缩，真实 `emp/wm=1.019×`，`bf16` 差 `0.41%–0.44%`；C4 真实 ELU 下描述性 `Δz` 参照尺度）、T0 预注册与 4 路 Group P 严格正交拆分脚本（`T0-Preflight-D` Codex 3 轮审定 **`GO`**，0 P0/P1/P2）及 7 组最小冒烟（`7/7 PASS`）；T1 E1（`seed=43` T1-b 4 组）、T2 E2（Group P 四路单因子消融 16 组）与 T3 E3（全部 8 个冻结检查点 `eval_seed=44` 8 组），共 **28 组正式 `12×32` 评估（`10,752` 回合，0 未完成，0 错误）**；T4 统计、5 张 200 DPI 视觉核验图表与 Phase 3B I-R 预注册，并通过独立双终审：`T5-Audit-D`（[t5_final_audit_d.md](artifacts/phase3a/T5_review/t5_final_audit_d.md)，Codex `gpt-6.3-astra` `medium`，**`PASS_WITH_NOTES`**，0 P0）与 `T5-Sci-E`（[t5_scientific_review_e.md](artifacts/phase3a/T5_review/t5_scientific_review_e.md)，依 17:19 CST 授权于 Opus `3p-weekly=0` 时启用的全新独立 Codex `gpt-6.3-astra` `medium` 会话，**归档 `REVISE_REPORT → GO`、Phase 3B `GO_WITH_GUARDRAILS`**）；全部修订已落入终稿 [docs/phase3a_report.md](docs/phase3a_report.md)（SHA-256 `b2a877f7…fe66`）与 [phase3b_intervention_preregistration.md](artifacts/phase3a/T4_analysis/phase3b_intervention_preregistration.md)。
+- **核心门禁与基线结论**：
+  - **Gate G0-A `FAIL`**（`seed=43` `physics_only_clean` 下 `B43-D − B43-H1024` Train-8 由 `-7.42 pp` 扩至 **`-20.70 pp`** [`2.79×`]、Train-6 由 `-11.46 pp` 扩至 **`-27.08 pp`** [`2.36×`]，`share_S = -13.64%`）。
+  - **Gate G0-B 全员 `FAIL`**（双种子均值 Train-8 / `c621` 闭合率：`no_action_noise` `46.88% / 6.25%` [初态配对]、`no_actuator_delay` `46.88% / 37.50%` [初态配对]、`no_reset_rand` `12.50% / 68.75%` [通用增益、初态未配对]、`no_physics_dr` `15.62% / 100.00%` [通用增益、初态未配对]）；多动作缺口由 `c621 / c62 / c812` 共担。
+  - **3 评估种子（`es42/43/44`）鲁棒基线（`n_train_seeds=2`）**：RWIS 12/12 单元全正（维持 `α=0.5` 默认）；`B42` Train-6 `D−H = +0.00 pp`（Train-8 `-2.08 pp`），`B43` Train-6 `-8.33 pp`（三次评估全负，均值未过 `-6.0 pp` NI 点估计，Train-8 `-5.73 pp`，最差 `c812/c62 = -18.75 pp`）。
+  - **Phase 3B 预注册决策（`GO_WITH_GUARDRAILS`: I-R）**：仅凭训练动作与架构论证，锁定 `HeightScanAuxHead(64→128→63)`（`16,447` 参数，`opt_wm` + sidecar，CUDA Graph 捕获外计算无噪 `s1` `9×7` `tracker_height_scan` 供 `z_recon` 监督，`SmoothL1(beta=0.1)` 于 `/0.25`，`aux_height_weight=1.0`，推理期不新增任何 Actor 输入保持 `469-d`），全新双种子 `D′42/D′43` 匹配 `0→2000→4000` 续训 + 10 组终评（含 `physics_only_clean`），总预算 `5.5–8.5 GPU-h ≤ 9.0 GPU-h` 并设安全否决优先完备 G1 判定与双种子 `< +2.0 pp` 止步规则。
+- **预算与状态**：Phase 3A 实验 GPU **`22,232.01 秒`（`6.1756 卡时`）**，项目累计实验 GPU **`272,681.65 秒`（`75.7449 卡时`）**；Phase 3A 服务器租用挂钟计 **`24,745.81 秒`（`6.8738 小时`）**，严格分列于 [artifacts/phase3a/budget_ledger.json](artifacts/phase3a/budget_ledger.json)（35 条记录 `diff=0.00 s`，`active_run=null`）。Phase 0–2B 只读未动，`InstinctMJ` (`bfe11a7`) 与 `mjlab` (`ffdc192`) 保持干净，GPU 空闲。**严禁未经外部总控批准启动 Phase 3B 训练、`git push` 或关机。**
