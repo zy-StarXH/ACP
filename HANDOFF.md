@@ -1,44 +1,47 @@
 # ACP 新会话交接
 
-**截至 2026-12-31 14:06（北京时间），Phase 2A（Stage 1 头部深度相机输入栈 × RWIS `matched-1024` 2×2 受控对照）已全部完成并通过 T4 独立双审（`T4-Review-D` Codex `gpt-6.3-astra` `medium` `PASS_WITH_NOTES`；`T4-Sci-E` Opus 5.5 `medium` 归档 `REVISE_REPORT → GO`、Phase 2B `GO_WITH_GUARDRAILS`），全部 P1/W1–W15 修订已落入终稿 [docs/phase2a_report.md](docs/phase2a_report.md)。当前状态 `COMPLETED`，GPU 空闲（`112 MiB`, `0%`, 0 计算进程），仅执行安全本地 Git 提交，未 `git push`、未关机，交外部总控推送并决策 Phase 2B。**
+**截至 2027-01-01 09:15（北京时间），Phase 2B（鲁棒性因子化归因 + Seed-43 完整四臂 Matched-1024 跨种子复验 + 下一阶段门禁决策，Orca Run `run_6ce275a4cc59`）已全部完成并通过 T4 独立双审：`T4-Review-D`（Codex `gpt-6.3-astra` `medium`，`PASS_WITH_NOTES`，0 P0）与 `T4-Sci-E`（Opus 5.5 `medium`，归档 `REVISE_REPORT → GO`、Phase 3 `GO_WITH_GUARDRAILS`）。全部 P0/P1/P2/W 修订已落入终稿 [docs/phase2b_report.md](docs/phase2b_report.md)（SHA-256 `56c2563c…ab71`）。当前状态 `COMPLETED`，GPU 空闲（`116 MiB`, `0%`, 0 计算进程），仅完成安全本地 Git 提交，未 `git push`、未关机、未启动 Phase 3，交外部总控验收与推送。**
 
-## Phase 2A 核心结论与证据
+## Phase 2B 核心结论与证据
 
-详见中文总报告 [docs/phase2a_report.md](docs/phase2a_report.md)，所有原始证据严格隔离在 `artifacts/phase2a/` 与 `experiments/phase2a/`（Phase 0–1C 只读未动，`InstinctMJ` 干净 @ `bfe11a7`，`mjlab` 干净 @ `ffdc192`）：
+详见中文总报告 [docs/phase2b_report.md](docs/phase2b_report.md)，所有新产出严格隔离在 `artifacts/phase2b/` 与 `experiments/phase2b/`（Phase 0–2A 及 `artifacts/phase2a/budget_ledger.json` 只读未动，`InstinctMJ` 干净 @ `bfe11a7`，`mjlab` 干净 @ `ffdc192`）：
 
-1. **2048 显存边界实测与 Matched-1024 完整 2×2 协议**：
-   - 在 24 GiB RTX 4090 上，测试的两种 2048 环境深度配置（`cuda_graph_policy=True` 与 `False`）均于第 6 轮在 `wp_cuda_graph_launch` OOM（`cgp=False` 峰值 **`24,069 MiB = 23.505 GiB`**）。
-   - 采用 **Matched-1024**（`num_envs=wm_batch=pi_batch=1024, wm_batches=10, utd=0.2, latent_windows=latent_recon_images=512`，设备显存深度约 `15.35 GiB` / 高程约 `12.27 GiB`）并新建 `A42-H1024 / B42-H1024` 配对控制，4 臂均从零跑满 4000 轮（`seed=42`, `eval_seed=42`, `--no-metadata-cache`, 0 未完成、0 NaN/Inf）。
-   - 历史 2048 `B42`（`52.34%`）vs 新训 1024 `B42-H1024`（`32.81%`）相差 `-19.53 pp`（而 `A42-H1024 − A42 = +0.39 pp`），反映尺度/批量、RNG 流与高分岔动作回归的混合，严禁跨尺度直接比较。
-2. **Matched-1024 2×2 终评（`eval_4000`, `12×32=384` 回合/组, `robust` F0；单种子耦合输入栈对比）**：
-   - **宏观结果**：`A42-H1024` Train-8 `P1=0.5212 / P2=29.69% / strict=29.30%`（Unseen-4 `P1=0.4725 / P2=6.25%`）；`B42-H1024` Train-8 `0.5396 / 32.81% / 29.69%`（Unseen-4 `0.4711 / 16.41%`）；`A42-D` Train-8 `0.4484 / 21.09% / 20.70%`（Unseen-4 `0.4160 / 10.16%`）；`B42-D` Train-8 `0.5113 / 27.73% / 27.34%`（Unseen-4 `0.4056 / 2.34%`）。
-   - **探索性非劣效（Depth − Height）双臂均 FAIL**：`B42-D − B42-H1024` Train-8 `ΔP1=-0.0282`（CI 下界 `-0.0690`）、`ΔP2=-5.08 pp`（CI 下界 `-10.94 pp` 越界；去 `831/846` 6 动作 `-5.73 pp`，再去 `45` 5 动作 `-6.88 pp`）且跨沟 `621` 单动作 **`-28.12 pp < -25.0 pp`**；`A42-D − A42-H1024` 为 `ΔP1=-0.0727 / ΔP2=-8.59 pp`。此外 `831/45/829/852` 四臂全 `0/32`，结论仅覆盖沟/慢跑/攀爬类动作。
-   - **RWIS 效应与 Unseen-4 交互**：RWIS 提升深度 Train-8 **`+0.0629 P1 / +6.64 pp P2 / +6.64 pp strict`**，但在 `robust` Unseen-4 出现 `-17.97 pp` 单种子负向交互（`-23` 回合中 `-18` 来自 `746`，主因高程 RWIS `1→16/32`；深度侧 `-10` 回合中 `7` 个在 `674`）。在分列 `clean_f0` 下深度 RWIS 的 Train-8 增益扩至 `+15.23 pp` 而 Unseen-4 差缩至 **`-2.34 pp`**，更指向扰动脆弱性或单种子方差。
-   - **严格分列 `clean_f0`（缺失高程对照）**：`B42-D` `27.73% → 49.22%`（`+21.48 pp`），`A42-D` `21.09% → 33.98%`（`+12.89 pp`）；因未跑高程 `clean_f0` 且同时关物理/动作 DR，不可断言深度特有或仅归因于 D435i 噪声/延迟。
-3. **机制核验与固定权重 F0 探针**：
-   - **RWIS**：`B42-D` 与 `B42-H1024` 均精确执行 `3,500` 次 RWIS 采样、`1,792,000 / 1,792,000`（50/50）、`fallback=0`；`A42` 两臂 `0` 次 RWIS 采样（策略更新仍均为 `3,500` 次）。M1 `831@f65` 四臂全 `0/32`。M2 `train_wm_batch_seg2` 与 `eval_rollout_f0` 严格分列。
-   - **T3 Family A（明确标注 OOD 诊断）**：`B42-D` `baseline_intact` `18.75%` → `ood_spatial_flip` `6.25%` (`‖Δa‖₂=0.91`)、`ood_blank_mid` `3.13%` (`1.50`)、`ood_blank_far` **`0.00%`** (`1.57`)；Unseen-4 P1 置远不变（`40.65% vs 40.60%`）。
-   - **T3 Family B（物理同步 `±3/6 cm`，815 地形编译误差 `≤1.28e-15 m`，高程扫描仪实测误差 `<7e-7 m`）**：`B42-H1024` 呈单调趋势（Train-8 P2 `43.75% → 39.06% → 37.50% → 35.94% → 32.81%`，但不单独隔离感知）；`B42-D` 采用完整一致首轮汇总（不混第 2 轮），Flat-5 波动剧烈，受 8 回合共享种子混沌滚动影响大。
-4. **双独立审查与媒体**：
-   - `T4-Review-D`（[t4_final_audit.md](artifacts/phase2a/T4_review/t4_final_audit.md)）：**`PASS_WITH_NOTES`**，8/8 类全量独立复算，0 P0，全部 4 项 P1 与 2 项 P2 已处理。
-   - `T4-Sci-E`（[t4_scientific_review.md](artifacts/phase2a/T4_review/t4_scientific_review.md)）：归档 **`REVISE_REPORT → GO`**（W1–W15 全部落实），Phase 2B **`GO_WITH_GUARDRAILS`**。
-   - 7 张 200 DPI 图表（[T4_analysis/](artifacts/phase2a/T4_analysis/)）+ 10 段含 `20×30` 深度画中画 F0 视频（`1.99 MiB`, 0 错误，[videos_manifest.json](artifacts/phase2a/T4_analysis/videos/videos_manifest.json)）。
+1. **T0 协议锁定、Phase 2A 对账与 Pass-2 `+6 cm` 隔离恢复**：
+   - 预注册锁定 [preregistered_protocol.md](artifacts/phase2b/T0_protocol/preregistered_protocol.md) 与正交/完备的 Group S (`|S|=10` 深度 / `6` 高程) × Group P (`|P|=13`) 配置差分；独立 CPU 审查拦截并修复 P0-1 `eval_seed` 覆盖缺陷并经 `9/9` GPU 冒烟实证；形式对账 Phase 2A 丢失任务 `task_de8a0157f972`（未重跑 Phase 2A）。
+   - 隔离恢复缺失的 Pass-2 `+6 cm` 条件（`hit_z` 抬升中位误差 `5.34e-7 m`，`0/480` 未完成，不与 Pass-1 混算），并发现 Family B `s0` 初态按 `sign(dz)` 分裂。
+2. **T1 冻结 `seed=42` 机制诊断（`12×32=384` 回合/组）**：
+   - **T1a 高程 `clean_f0`**：`B42-H1024` `32.81% → 38.28%`（`+5.47 pp < 14 pp`，未触发通用扰动阈值）；`A42-H1024` `29.69% → 30.86%`（`+1.17 pp`）。
+   - **T1b 2×2 因子化 clean**：`B42-D` `robust 27.73% → sensor_only_clean 28.91% (+1.17 pp, 5.45%, CI [-23.41%, +29.03%]) → physics_only_clean 43.75% (+16.02 pp, 74.55%, CI [+57.69%, +91.80%]) → clean_f0 49.22% (+21.48 pp, 交互 +4.30 pp = 20.00%)`；`B42-H1024` `32.81% → 36.72% (+3.91 pp, 71.43%) → 43.36% (+10.55 pp, 192.86%) → 38.28% (+5.47 pp, 交互 -8.98 pp)`。
+   - **关键洞见与边界**：在全量 D435i 噪声 + 1 步延迟开启的 `physics_only_clean` 下，`B42-D` 已与 `B42-H1024` 持平（`43.75% vs 43.36%`），**编码器门禁 FAIL**（`5.45% << 50%`）；但须谨慎界定：Group P 捆绑了 8 项物理 DR + 执行器延迟 + 重置位姿/速度随机化 + 评估动作噪声 `0.1`，对前视相机并非感知中性（影响头部视角与轨迹偏离），且仅在单种子验证。
+   - **T1c `eval_seed=43`**：冻结 seed-42 Unseen-4 交互由 `-17.97 pp (es42)` 变为 `-7.81 pp (es43)`（`|Δ|=10.16 pp > 8 pp`），证实高评估方差。
+   - **T1d 活体配对 `z`（`2,710` 帧）**：`B42-D` `‖z(noisy)−z(clean)‖₂/‖z_std_wm‖₂ = 0.3239 (d0) / 0.3405 (delayed)`（`A42-D` `0.3119 / 0.3284`），并发现潜变量 **dim 41 存在 ~`110×` WM 归一化坍缩**（`wm_z_std=0.01743` vs 经验 `1.91464`）。
+   - **T1e `12×16` 因果探针**：Suite A（`B42-D` 同动作深度互换，cross `ΔP2=-3.91 pp`, `‖Δa‖₂=0.6054`）与 Suite C（`B42-H1024` Design A 纯视觉偏移，`0` `s0` 偏移）PASS；Suite B（`B42-D` Design B）**`FIDELITY_FAILED`**（`846/852` `s0` 偏移、`height_scanner` 泄漏 `5.84 m`、Flat-5 动作偏移 `0.545`），诚实排除，不做深度纯视觉因果宣称。
+3. **T2/T3 全新 `seed=43` 四臂 Matched-1024 前瞻性复验（`eval_4000`, `12×32`, 0 未完成、0 NaN/Inf）**：
+   - **`robust` (`eval_seed=42` PRIMARY)**：`A43-H1024` T8 `0.4874 / 26.17% / 25.78%`（U4 `0.4503 / 7.03%`）；`B43-H1024` T8 `0.5141 / 31.25% / 28.12%`（U4 `0.4218 / 7.03%`）；`A43-D` T8 `0.4392 / 20.70% / 20.31%`（U4 `0.3682 / 3.12%`）；`B43-D` T8 `0.4816 / 23.83% / 22.66%`（U4 `0.3985 / 1.56%`）。
+   - **`clean_f0` (`eval_seed=42` 严格分列)**：`A43-H1024 25.78%`, `B43-H1024 58.98%`, `A43-D 30.47%`, `B43-D 32.42%`。
+   - **`robust` (`eval_seed=43` SECONDARY)**：`A43-H1024 23.83%`（U4 `7.81%`）, `B43-H1024 30.08%`（`8.59%`）, `A43-D 18.36%`（`2.34%`）, `B43-D 27.34%`（`3.12%`；`c45` `1/32` 非严格成功）。
+   - **非劣效（NI）FAIL**：`B43-D − B43-H1024` `robust es42` Train-8 `-7.42 pp` / Train-6（去 `831/846`）`-11.46 pp` / 最差 `c62 -31.25 pp`；双种子均值 Train-8 `-6.25 pp` / Train-6 `-8.59 pp` / 最差 `c621 -25.00 pp`。跨全部 8/8 `robust` 单元（种子×RWIS×评估种子）深度全为负差（`-0.78` 至 `-8.99 pp`），且 `c621` 在 4/4 独立训练对全落后（`-18.75` 至 `-28.12 pp`）却在 `clean_f0` 全员 `100%`。
+   - **RWIS 与 Unseen-4 复现**：RWIS 在 8/8 `robust` Train-8 单元全正（深度均 `+6.9 pp`、高程 `+3.8 pp`）；Unseen-4 负向交互 **NOT_REPLICATED**（`s43 robust es42`: 交互 `-1.56 pp`, `D-RWIS -1.56 pp`; `es43` `0.00 pp`; `clean_f0` `D-RWIS -1.56 pp`, 交互 `-14.84 pp` 由高程 `+13.28 pp` 驱动）——受低地板限制，按预注册维持 **`RWIS α=0.5` 为 Stage 1 共享默认**。
+   - **RWIS / M1 / 媒体**：`B43-D` 与 `B43-H1024` 均精确 `3,500` 次 RWIS、`1,792,000 / 1,792,000`、`fallback=0`；`M1 831@f65` 全员 `0/32`；6 张 200 DPI 图表（[T3_analysis/](artifacts/phase2b/T3_analysis/)）+ 8 段含深度画中画 F0 视频（`2.32 MiB`, 0 错误，[videos_manifest.json](artifacts/phase2b/T3_analysis/videos/videos_manifest.json)）。
 
-## 终轮权重、预算账本与运行状态
+## Seed-43 终轮权重、独立审查与预算账本
 
-- **四臂终轮权重 SHA-256**（736 张量全有限，详见报告 §7.2）：
-  - `B42-D`: `model_4000.pt` `c522475f…70b5` + `acp_state_4000.pt` `0eddede7…1041`（含 `latent_dec` 8/8）
-  - `A42-D`: `model_4000.pt` `cac1f511…8ff1` + `acp_state_4000.pt` `f5bb9209…2cbd`（含 `latent_dec` 8/8）
-  - `B42-H1024`: `model_4000.pt` `18d20cd6…cb3f` + `acp_state_4000.pt` `e99ea993…60b7`
-  - `A42-H1024`: `model_4000.pt` `7a38dd45…c317` + `acp_state_4000.pt` `a2032f1b…1465`
-- **GPU 与租用账本**（[artifacts/phase2a/budget_ledger.json](artifacts/phase2a/budget_ledger.json)，70 条运行记录 `diff=0.00 s`，`active_run=null`）：
-  - Phase 2A 实验 GPU：**`51,521.35 秒`（`14.3115 卡时`）**
-  - 项目累计实验 GPU：**`192,653.89 秒`（`53.5150 卡时`）**（历史累计，不等于平台余额）
-  - Phase 2A 服务器租用挂钟（`12-30 19:31:00` → `12-31 13:44:04`）：**`65,584.19 秒`（`18.2178 小时`）**（用户 12-30 21:37 取消旧 20h 硬截断并完成续费）
-- **硬件与进程**：RTX 4090 空闲（`112 MiB`, `0%`, 0 计算进程）；Orca Run `run_db653094ed4f` 全部任务已结束。
+- **四臂终轮权重 SHA-256**（736 张量全有限，详见报告 §5.2）：
+  - `B43-D`: `model_4000.pt` `7075d412…0a25` + `acp_state_4000.pt` `68e4f760…678`（含 `latent_dec` 8/8）
+  - `B43-H1024`: `model_4000.pt` `f9249350…d2fb` + `acp_state_4000.pt` `0649fdae…fcb4`
+  - `A43-D`: `model_4000.pt` `cd42e18e…91a3` + `acp_state_4000.pt` `52a1f958…955`（含 `latent_dec` 8/8）
+  - `A43-H1024`: `model_4000.pt` `431e9b68…98d4` + `acp_state_4000.pt` `ab625ceb…6944`
+- **双独立审查**：
+  - `T4-Review-D`（[t4_final_audit.md](artifacts/phase2b/T4_review/t4_final_audit.md)）：**`PASS_WITH_NOTES`**（0 P0，全量 32 CSV / 102 清册 / 736 张量 / 69 账本 / 6 图 / 8 视频复算，全部 5 P1 + 3 P2 已改）。
+  - `T4-Sci-E`（[t4_scientific_review.md](artifacts/phase2b/T4_review/t4_scientific_review.md)）：归档 **`REVISE_REPORT → GO`**（全部 P0-1..3 / P1-1..10 / W1..W5 已改），Phase 3 **`GO_WITH_GUARDRAILS`**。
+- **GPU 与租用账本**（[artifacts/phase2b/budget_ledger.json](artifacts/phase2b/budget_ledger.json)，69 条运行记录 `diff=0.00 s`，`active_run=null`）：
+  - Phase 2B 实验 GPU：**`57,795.75 秒`（`16.0544 卡时`）**（含 T1-e 首试 8 条诚实错误记录 `8.03 s`）
+  - 项目累计实验 GPU：**`250,449.64 秒`（`69.5693 卡时`）**
+  - Phase 2B 服务器租用挂钟（`2026-12-31 15:12:00` → `2027-01-01 08:28:37`）：**`62,197.86 秒`（`17.2772 小时`）**（与实验 GPU 严格分列）
+- **硬件与进程**：RTX 4090 空闲（`116 MiB`, `0%`, 0 计算进程）；Orca Run `run_6ce275a4cc59` 全部 20 项任务已结项。
 
-## 下一步建议（交外部总控决策，不擅自启动）
-按 `T4-Sci-E` 分层方案推进 **Phase 2B**：
-1. **Tier 0（廉价纯评估/CPU 诊断，2–4 卡时，最优先）**：高程臂 `clean_f0`、因子化“仅关传感器 vs 仅关物理 DR”消融、`eval_seed=43` 4 臂复评、CPU `‖z(noisy)−z(clean)‖/z_std` 与 Flat-5 step-0 跨 `dz` 像素差。
-2. **Tier 1（约 9.3 卡时）**：`seed=43` 完整 **4 臂**（`A43-H1024 / B43-H1024 / A43-D / B43-D`）Matched-1024 跨种子复验（四臂统一 `robust + clean_f0`，预注册去 `831/846` 6 动作主终点与 Unseen-4 复现门禁）。
-3. **Tier 2（仅当 Tier 0-b 通过门禁）**：针对 G2 的 `depth_enc` 训练信号干预（WM 潜在梯度回传 / 特权高程辅助头 / 想象带噪 `z`）。
+## 下一步建议（交外部总控验收与决策，严禁擅自启动 Phase 3 或推送）
+按 `T4-Sci-E`（`GO_WITH_GUARDRAILS`）面向 **2027-01-28 终期目标** 推进收敛式 Phase 3（保持 `RWIS α=0.5` 共享默认，明确将 `831/45/829/852` 地板突破、RWIS 调参和 2048 尺度划出范围）：
+1. **Stage 3-C（零 GPU CPU 预检，≤1 天）**：核查训练期是否含评估 `action_noise=0.1` / `delay_max_lag=4` / 重置范围、从现有 CSV 出逐动作 T1-b 表、核查 dim-41 相对 `wm_z_std` 影响与任务相关 `Δz` 参照尺度。
+2. **Stage 3-0（预注册纯评估门禁，~`5.5` 卡时 GPU）**：`seed=43` T1-b 复验（4 组）+ **Group P 4 项单子因子消融**（单关动作噪声 / 执行器延迟 / 重置随机化 / 8 项物理 DR，16 组）+ 第 3 评估种子 `es44`（8 组）。
+3. **Stage 3-1（单一匹配 2 种子训练干预，~`8–15` 卡时，GPU 硬截止 1 月 16 日）**：按门禁 G0 仅选一项干预——动作噪声主导 ⇒ **I-A**；延迟/物理 DR 主导 ⇒ **I-D**；重置位姿/弥散/G0-A 失败 ⇒ **I-R**（`depth_enc` 增加特权 `9×7` 高程辅助预测头直击 G2）。满足 G1（`robust` Train-6 3 评估种子均值 `D′−D ≥ +5 pp` 且 `c621 ≥ +12.5 pp` 双种子成立）则 **GO**，双种子 `< +2 pp` 则立即 **NO-GO** 转入诚实负面机制报告写作，1 月 21 日冻结文本、1 月 28 日交付。
