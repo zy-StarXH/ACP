@@ -1,0 +1,230 @@
+diff --git a/src/instinct_mj/rl/acp/config.py b/src/instinct_mj/rl/acp/config.py
+index 5cfcfdd..81b34ec 100644
+--- a/src/instinct_mj/rl/acp/config.py
++++ b/src/instinct_mj/rl/acp/config.py
+@@ -63,6 +63,11 @@ class ACPRunnerCfg:
+     """Depth history stacks per world-model batch for the reconstruction loss that trains the policy's depth encoder (default 512)."""
+     latent_recon_weight: float = 1.0
+     """Weight of the L1 depth-stack reconstruction loss (default 1.0)."""
++    aux_height_weight: float = 0.0
++    """Opt-in auxiliary head weight (Phase 3B I-R): when > 0 on a depth task, a training-only MLP head
++    ``HeightScanAuxHead(64 -> 128 -> 63)`` predicts the pelvis-frame 9 x 7 tracker height scan (63) from the
++    differentiable depth-encoder latent ``z_recon`` with a scaled SmoothL1 loss (beta 0.1, scale 0.25 m),
++    added to the world-model optimizer (fused Adam) only. Default 0.0 (disabled, bitwise unchanged)."""
+     depth_recon_clean: bool = True
+     """When the camera has random noise stages, store clean frames and train the depth encoder to reconstruct the clean
+     depth stack (denoising); False reconstructs the noised stack directly and halves depth buffer memory (default True)."""
+diff --git a/src/instinct_mj/rl/acp/runner.py b/src/instinct_mj/rl/acp/runner.py
+index fd4a3b3..0127a5d 100644
+--- a/src/instinct_mj/rl/acp/runner.py
++++ b/src/instinct_mj/rl/acp/runner.py
+@@ -224,6 +224,8 @@ class ACPRunner:
+         ).to(device)
+         self.depth_enc = None
+         self.z_dim = 0
++        self.aux_height_weight = float(c.get("aux_height_weight", 0.0))
++        self.height_head: nn.Module | None = None
+         self.depth_start = self.policy_obs_dim
+         if self.has_depth:
+             if not hasattr(self.ac, "encoders"):
+@@ -280,6 +282,10 @@ class ACPRunner:
+         if dist.is_initialized():
+             raise NotImplementedError("ACPRunner trains in a single process (no distributed data parallel).")
+         c, env, device = self.cfg, self.env, self.device
++        self.aux_height_weight = float(c.get("aux_height_weight", 0.0))
++        self.height_head = None
++        if self.has_depth and (math.isnan(self.aux_height_weight) or math.isinf(self.aux_height_weight) or self.aux_height_weight < 0.0):
++            raise ValueError(f"aux_height_weight must be finite and >= 0 on depth tasks, got {self.aux_height_weight!r}")
+         if c["contact_source"] not in ("reference", "planner", "mixed"):
+             raise ValueError(f"contact_source must be 'reference', 'planner' or 'mixed', got {c['contact_source']!r}")
+         if c["contact_source"] == "mixed" and c["eta_rew_start_iter"] <= c["eta_obs_start_iter"]:
+@@ -368,6 +374,18 @@ class ACPRunner:
+         self.wm_contact_inputs = ContactInputs(self.mdp, self.kin, self.wm_contact_spec) if self.wm_contact_spec else None
+         self.latent_dec = DepthLatentDecoder(self.z_dim, *self.depth_spec.shape).to(device) if self.has_depth else None
+         self.wm_modules = [self.wm, self.depth_enc, self.latent_dec] if self.has_depth else [self.wm]
++        if self.has_depth and self.aux_height_weight > 0.0:
++            if self.z_dim != 64:
++                raise ValueError(f"aux_height_weight > 0 requires z_dim == 64, got {self.z_dim}")
++            with torch.random.fork_rng(devices=[]):
++                torch.random.default_generator.manual_seed(int(c["seed"]) + 30000)
++                head = nn.Sequential(
++                    nn.Linear(64, 128, device="cpu", dtype=torch.float32),
++                    nn.ELU(),
++                    nn.Linear(128, 63, device="cpu", dtype=torch.float32),
++                )
++            self.height_head = head.to(device)
++            self.wm_modules.append(self.height_head)
+         self.wm_params = [p for m in self.wm_modules for p in m.parameters()]
+         self.camera = self.unwrapped.scene["camera"] if self.has_depth else None
+         self.critic = Critic(self.mdp.critic_dim(), hidden=[int(h) for h in c["critic_hidden"].split(",")], act=nn.GELU, layer_norm=True, normalize_input=False).to(device)  # official: LN + GELU on the raw features
+@@ -974,13 +992,20 @@ class ACPRunner:
+             z_scale = z_tgt.var((0, 1)).mean().clamp(min=1e-6)
+             lz = ((Z_hat[:Bz] - z_tgt) ** 2).mean(-1) / z_scale
+             latent_loss = (lz * m_z).sum() / m_z.sum().clamp(min=1.0)
+-            recon = (self.latent_dec(self.encode_depth(recon_in, amp=True)) - recon_tgt).abs().mean()
++            z_recon = self.encode_depth(recon_in, amp=True)
++            recon = (self.latent_dec(z_recon) - recon_tgt).abs().mean()
+             total = loss + c["latent_weight"] * latent_loss + c["latent_recon_weight"] * recon
++            aux_height = None
++            if self.height_head is not None:
++                h = x["aux_height_tgt"]
++                pred_h = self.height_head(z_recon.float())
++                aux_height = F.smooth_l1_loss((pred_h - h) / 0.25, torch.zeros_like(h), beta=0.1, reduction="mean")
++                total = total + float(c.get("aux_height_weight", 0.0)) * aux_height
+             self.opt_wm.zero_grad(set_to_none=not graph)
+             total.backward()
+             nn.utils.clip_grad_norm_(self.wm_params, 1.0)
+             self.opt_wm.step()
+-            return {
++            out = {
+                 "loss": loss.detach(),
+                 "e_last": e_last.detach(),
+                 "bce": bce.detach(),
+@@ -988,6 +1013,9 @@ class ACPRunner:
+                 "latent_k": (lz.detach()[:, -1] * m_z[:, -1]).sum() / m_z[:, -1].sum().clamp(min=1.0),
+                 "recon": recon.detach(),
+             }
++            if aux_height is not None:
++                out["aux_height"] = aux_height.detach()
++            return out
+         S_hat, logits = rollout_fn(x["s"], x["a"], x["a_prev"], x["xi_n"])
+         loss, (e_last, bce) = err_fn(S_hat, logits, x["s1"], x["contact"], x["mask"])
+         self.opt_wm.zero_grad(set_to_none=not graph)
+@@ -1013,11 +1041,23 @@ class ACPRunner:
+             Br = min(c["latent_recon_images"], Bz * k)
+             depth0, depth1, recon_in, recon_tgt = self.buffer.window_depths(w["age0"], w["env"], k, Bz, Br)
+             x_wm.update({"depth0": depth0, "depth1": depth1, "recon_in": recon_in, "recon_tgt": recon_tgt})
++            if self.height_head is not None:
++                with torch.no_grad():
++                    flat = x_wm["s1"][:Bz].flatten(0, 1)[:Br].float()
++                    bp1, bR1, *_ = unflatten_state(flat)
++                    h_tgt = self.mdp.tracker_scan(self.mdp.scan(bp1, bR1)).detach()
++                    if h_tgt.shape != (Br, 63) or h_tgt.dtype != torch.float32 or h_tgt.device != flat.device:
++                        raise RuntimeError(f"invalid auxiliary scan layout: shape={h_tgt.shape}, dtype={h_tgt.dtype}, device={h_tgt.device}")
++                    if not torch.isfinite(h_tgt).all().item():
++                        raise FloatingPointError("nonfinite auxiliary scan target")
++                    x_wm["aux_height_tgt"] = h_tgt
+         if c["cuda_graph_wm"]:
+             out_g = self._captured_wm(x_wm)
+             out = {"wm": out_g["loss"].clone(), "wm8": out_g["e_last"].mean(), "bce": out_g["bce"].detach().clone()}
+             if self.has_depth:
+                 out.update({"latent": out_g["latent"].clone(), "latent_k": out_g["latent_k"].clone(), "recon": out_g["recon"].clone()})
++                if self.height_head is not None:
++                    out["aux_height"] = out_g["aux_height"].clone()
+             return out
+         if self.wm_contact_spec:
+             S_hat, logits = self._rollout_windows(w, xi_n)
+@@ -1032,6 +1072,8 @@ class ACPRunner:
+             out = {"wm": out_e["loss"], "wm8": out_e["e_last"].mean(), "bce": out_e["bce"]}
+             if self.has_depth:
+                 out.update({"latent": out_e["latent"], "latent_k": out_e["latent_k"], "recon": out_e["recon"]})
++                if self.height_head is not None:
++                    out["aux_height"] = out_e["aux_height"].detach()
+         if self.term_head is None:  # no head: no extra windows
+             return out
+         w = self.buffer.sample_windows(c["wm_batch"], c["wm_window"], None, c["wm_balance_frac"])
+@@ -1468,8 +1510,10 @@ class ACPRunner:
+         t_log = time.time()
+         step_acc = 0.0
+         phase_times = []
+-        wm_keys = ("wm", "wm8", "bce", *(("latent", "latent_k", "recon") if self.has_depth else ()), *(("term_bce", "term_pos", "term_pred") if self.term_head is not None else ()))
++        wm_keys = ("wm", "wm8", "bce", *(("latent", "latent_k", "recon") if self.has_depth else ()), *(("aux_height",) if self.height_head is not None else ()), *(("term_bce", "term_pos", "term_pred") if self.term_head is not None else ()))
+         agg: dict[str, list] = {k: [] for k in ("wm", "wm8", "bce", "latent", "latent_k", "recon", "pi", "v", "ir", "gn", "surv", "term_bce", "term_pos", "term_pred")}
++        if self.height_head is not None:
++            agg["aux_height"] = []
+         terms_acc: dict[str, list] = {}
+         planner_acc: dict[str, list] = {}
+         while self.it < num_learning_iterations:
+@@ -1531,6 +1575,7 @@ class ACPRunner:
+                 row = {
+                     "wm/loss": mean(agg_h["wm"]), "wm/err_8step": mean(agg_h["wm8"]), "wm/contact_bce": mean(agg_h["bce"]),
+                     **({"latent/err_window": mean(agg_h["latent"]), "latent/err_k": mean(agg_h["latent_k"]), "latent/recon_l1": mean(agg_h["recon"])} if self.has_depth else {}),
++                    **({"wm/aux_height": mean(agg_h["aux_height"])} if self.height_head is not None else {}),
+                     "policy/loss": mean(agg_h["pi"]), "policy/grad_norm": mean(agg_h["gn"]), "critic/value_loss": mean(agg_h["v"]),
+                     "imagination/reward": mean(agg_h["ir"]), "imagination/survival": mean(agg_h["surv"]),
+                     "sim/episode_length": mean(stats_h["ep_len"]), "sim/terminated_fraction": term_frac,
+@@ -1642,6 +1687,7 @@ class ACPRunner:
+             **({"return_count": self.reset_bins.count, "return_effort": self.reset_bins.effort} if self.cfg["return_resume_stats"] and self.reset_bins is not None else {}),
+             **({"bin_G": self.reset_bins.bin_G, "bin_w_avg": self.reset_bins.bin_w_avg, "bin_clip": self.reset_bins.bin_clip, "bin_local": self.reset_bins.bin_local, "bins_v2": self.reset_bins.v2} if self.reset_bins is not None else {}),
+             **({"latent_dec": self.latent_dec.state_dict()} if self.latent_dec is not None else {}),
++            **({"height_head": self.height_head.state_dict()} if self.height_head is not None else {}),
+             **({"planner_trainer": self.planner_trainer.state_dict()} if self.planner_trainer is not None else {}),
+             **({"term_head": self.term_head.state_dict(), "opt_term": self.opt_term.state_dict()} if self.term_head is not None else {}),
+         }, self._sidecar(path))  # fmt: skip
+@@ -1676,6 +1722,65 @@ class ACPRunner:
+     def _load_sidecar(self, path: str) -> None:
+         """Resume the training state from the sidecar of the checkpoint loaded by ``load`` (strict)."""
+         ck = torch.load(self._sidecar(path), map_location=self.device, weights_only=False)
++        # Phase 3B I-R: strict auxiliary-head sidecar validation before any module state is restored.
++        saved_cfg = ck.get("cfg") if isinstance(ck.get("cfg"), dict) else {}
++        raw_saved_aux = saved_cfg.get("aux_height_weight", 0.0)
++        if isinstance(raw_saved_aux, bool):
++            raise RuntimeError(f"sidecar aux_height_weight invalid: {raw_saved_aux!r}")
++        try:
++            saved_aux_weight = float(raw_saved_aux)
++        except (TypeError, ValueError) as exc:
++            raise RuntimeError(f"sidecar aux_height_weight invalid: {saved_cfg.get('aux_height_weight')!r}") from exc
++        if not math.isfinite(saved_aux_weight):
++            raise RuntimeError(f"sidecar aux_height_weight invalid: {saved_cfg.get('aux_height_weight')!r}")
++        raw_active_aux = getattr(self, "aux_height_weight", self.cfg.get("aux_height_weight", 0.0))
++        if isinstance(raw_active_aux, bool):
++            raise RuntimeError(f"active aux_height_weight invalid: {raw_active_aux!r}")
++        active_aux_weight = float(raw_active_aux)
++        if not math.isfinite(active_aux_weight):
++            raise RuntimeError(f"active aux_height_weight invalid: {raw_active_aux!r}")
++        # The auxiliary-head weight is unused on non-depth (height) tasks: normalize the effective
++        # weight to 0.0 on both sides so legacy height sidecars and height configs carrying a positive
++        # scalar stay compatible and bitwise invariant (unexpected height_head keys are still refused).
++        if not self.has_depth:
++            saved_aux_weight = 0.0
++            active_aux_weight = 0.0
++        if saved_aux_weight != active_aux_weight:
++            raise RuntimeError(f"sidecar aux_height_weight {saved_aux_weight} != active aux_height_weight {active_aux_weight}")
++        # Validate height_head and latent_dec BEFORE mutating any module (a missing latent_dec leaves weights untouched).
++        head_sd = None
++        if self.height_head is not None:
++            if "height_head" not in ck:
++                raise RuntimeError("sidecar is missing 'height_head' required by an active auxiliary head")
++            sd = ck["height_head"]
++            ref = self.height_head.state_dict()
++            if not isinstance(sd, dict) or set(sd.keys()) != set(ref.keys()):
++                raise RuntimeError(f"sidecar height_head keys mismatch: {sorted(sd.keys()) if isinstance(sd, dict) else type(sd).__name__} != {sorted(ref.keys())}")
++            for name, target in ref.items():
++                value = sd[name]
++                if not torch.is_tensor(value) or tuple(value.shape) != tuple(target.shape) or value.dtype != torch.float32:
++                    raise RuntimeError(f"sidecar height_head tensor {name!r} invalid: expected tensor of shape {tuple(target.shape)} and dtype float32")
++                if not torch.isfinite(value).all().item():
++                    raise FloatingPointError(f"sidecar height_head tensor {name!r} has non-finite values")
++            head_sd = sd
++        elif "height_head" in ck:
++            raise RuntimeError("sidecar has 'height_head' but the active run has no auxiliary head (enabled-to-disabled load refused)")
++        latent_dec_sd = None
++        if self.latent_dec is not None:
++            if "latent_dec" not in ck:
++                raise RuntimeError("sidecar is missing 'latent_dec' required by a depth run")
++            latent_dec_sd = ck["latent_dec"]
++            ref_dec = self.latent_dec.state_dict()
++            if not isinstance(latent_dec_sd, dict) or set(latent_dec_sd.keys()) != set(ref_dec.keys()):
++                raise RuntimeError(
++                    f"sidecar latent_dec keys mismatch: {sorted(latent_dec_sd.keys()) if isinstance(latent_dec_sd, dict) else type(latent_dec_sd).__name__} != {sorted(ref_dec.keys())}"
++                )
++            for name, target in ref_dec.items():
++                value = latent_dec_sd[name]
++                if not torch.is_tensor(value) or tuple(value.shape) != tuple(target.shape):
++                    raise RuntimeError(f"sidecar latent_dec tensor {name!r} invalid: expected tensor of shape {tuple(target.shape)}")
++        if self.height_head is not None and head_sd is not None:
++            self.height_head.load_state_dict(head_sd, strict=True)
+         if self.wm_contact_spec:
+             self.wm.load_compatible(ck["wm"])
+             self.wm.load_optimizer(self.opt_wm, ck["opt_wm"])
+@@ -1726,8 +1831,8 @@ class ACPRunner:
+             print(f"[resume] bins: {restored_bins} of {len(bins.bin_clip)} restored; new clips: {[self.motion_names[j] for j, k in enumerate(saved_of) if k is None]}", flush=True)
+         elif bins is not None:
+             print("[resume] the sidecar has no motion names: the bins start at G_b = 0 (migrate_sidecar_names.py)", flush=True)
+-        if self.latent_dec is not None and "latent_dec" in ck:
+-            self.latent_dec.load_state_dict(ck["latent_dec"])
++        if self.latent_dec is not None and latent_dec_sd is not None:
++            self.latent_dec.load_state_dict(latent_dec_sd)
+         if self.term_head is not None and "term_head" in ck:  # a sidecar of a run without the learned termination head: the head starts from its initialization
+             self.term_head.load_state_dict(ck["term_head"]), self.opt_term.load_state_dict(ck["opt_term"])
+         if self.planner_trainer is not None and "planner_trainer" in ck:  # a Stage 1 sidecar has no planner: it starts from its initial weights
