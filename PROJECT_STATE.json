@@ -1,9 +1,9 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "phase3a",
+  "phase": "phase3b",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
-  "run_id": "run_a676151c3c5e",
+  "run_id": "run_36ec99387dd9",
   "git_commits": {
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
@@ -98,7 +98,8 @@
     "Phase 1C 完成并归档（seed 43 复验：Arm A43 P1=0.5333/P2=0.3398 vs Arm B43 RWIS P1=0.5862/P2=0.3984；跨两种子均 ΔP1=+0.1097/ΔP2=+14.45pp；T4-Review-C PASS_WITH_NOTES，T4-Sci-E GO with guardrails）",
     "Phase 2A 完成并归档（Matched-1024 完整 2×2：A42-H1024 P1=0.5212/P2=29.69%, B42-H1024 P1=0.5396/P2=32.81%, A42-D P1=0.4484/P2=21.09%, B42-D P1=0.5113/P2=27.73%；探索性 NI 双臂 FAIL；T3 固定权重探针与 10 段含深度画中画 F0 视频完成；T4-Review-D Codex PASS_WITH_NOTES 0 P0，T4-Sci-E Opus 归档 REVISE_REPORT->GO / Phase 2B GO_WITH_GUARDRAILS）",
     "Phase 2B 完成并归档（run_6ce275a4cc59：T0 预注册协议/Pass-2 +6 cm 隔离恢复/Phase 2A 对账；T1 冻结 seed-42 高程 clean_f0 + 2x2 因子化 clean + es43 + 活体配对 z + T1e 16 回合探针；T2 全新 seed-43 完整四臂 Matched-1024 训练与三套评估 A43-H1024/B43-H1024/A43-D/B43-D；T3 全量统计/6 图/8 段 F0 视频/102 项清册；T4-Review-D Codex PASS_WITH_NOTES 0 P0，T4-Sci-E Opus 归档 REVISE_REPORT->GO / Phase 3 GO_WITH_GUARDRAILS；实验 GPU 16.0544 h / 项目累计 69.5693 h / 租用挂钟 17.2772 h）",
-    "Phase 3A 完成并归档（run_a676151c3c5e：T0 零GPU诊断 C1-C4[C3真实ELU证伪dim-41 110x坍缩]/4路Group P正交拆分/T0-Preflight-D 3轮GO/7组冒烟PASS；T1 E1 4组+T2 E2 16组+T3 E3 es44 8组=28组正式12x32评估[10,752回合0未完成]；Gate G0-A FAIL[-20.70pp] & G0-B全员FAIL；3评估种子B42 T6 +0.00pp / B43 T6 -8.33pp；T4 5图+18项无自哈希清册+Phase 3B I-R预注册；T5-Audit-D Codex PASS_WITH_NOTES 0 P0 & T5-Sci-E 17:19授权全新Codex归档REVISE_REPORT->GO / 3B GO_WITH_GUARDRAILS；实验GPU 6.1756h / 项目累计75.7449h / 租用挂钟6.8738h）"
+    "Phase 3A 完成并归档（run_a676151c3c5e：T0 零GPU诊断 C1-C4[C3真实ELU证伪dim-41 110x坍缩]/4路Group P正交拆分/T0-Preflight-D 3轮GO/7组冒烟PASS；T1 E1 4组+T2 E2 16组+T3 E3 es44 8组=28组正式12x32评估[10,752回合0未完成]；Gate G0-A FAIL[-20.70pp] & G0-B全员FAIL；3评估种子B42 T6 +0.00pp / B43 T6 -8.33pp；T4 5图+18项无自哈希清册+Phase 3B I-R预注册；T5-Audit-D Codex PASS_WITH_NOTES 0 P0 & T5-Sci-E 17:19授权全新Codex归档REVISE_REPORT->GO / 3B GO_WITH_GUARDRAILS；实验GPU 6.1756h / 项目累计75.7449h / 租用挂钟6.8738h）",
+    "Phase 3B 完成并归档（run_36ec99387dd9：I-R 训练期 9x7 高程辅助头单一匹配干预验证；T0 冻结锁/InstinctMJ 仅 2 处 opt-in diff [config.py 0f2243fe / runner.py 9e7d635d]/4 套 CPU 单测 139 项/D 5 轮代码审计 GO_SMOKE；T1 冒烟 v5 7/7 PASS；T2 双种子 D'42/D'43 匹配 0->2000->eval_2000->4000 串行训练；T3 10 组正式 12x32 评估 [3,840 回合 0 未完成]；T4 纯 CPU 统计/5 图/14 项无自哈希清册 [2306f18f]；Gate G1 裁决 SAFETY_VETO_NO_GO [Rank 3, S_CF0_42 84 vs 123/192 = -20.3125 pp; 反事实 Rank 6 INCONCLUSIVE_STOP; seed=44 不具备资格]；T5-Audit-D Codex 0 P0 确认 Rank 3 [4 P1+2 P2 全修] & T5-Sci-E Opus 5.5 REVISE_REPORT->归档 GO [2 P0+9 P1+12 W 全修]；实验 GPU 7.5998 h < 9.0 h 规划线 / 项目累计 83.3447 h / 独立租用挂钟 19.0267 h）"
   ],
   "running_tasks": [],
   "pending_tasks": [],
@@ -1465,7 +1466,7 @@
   "active_processes": [],
   "status": "COMPLETED",
   "next_action": "Phase 3A COMPLETED and archived locally (no push, no 3B training). Awaiting external review/push and authorization for Phase 3B I-R (GO_WITH_GUARDRAILS).",
-  "updated_at": "2027-01-01T17:29:27+08:00",
+  "updated_at": "2027-01-02T12:58:00+08:00",
   "review": "正式参数和世界模型首次更新已核验，继续观察求解器上限告警",
   "limitations": [
     "接触力时序潜在偏差",
@@ -2335,7 +2336,7 @@
       "P2_unseen4": 0.0625
     }
   },
-  "last_checkpoint": "2027-01-01T17:29:27+08:00",
+  "last_checkpoint": "2027-01-02T01:37:30+08:00",
   "phase2a_results": {
     "status": "COMPLETED",
     "report": "docs/phase2a_report.md",
@@ -2693,5 +2694,111 @@
       "ledger_runs": 35,
       "active_run": null
     }
+  },
+  "phase3b_start": {
+    "orca_run_id": "run_36ec99387dd9",
+    "base_commit": "443b941f732a410d452961f48f37e07f6d9ab7ec",
+    "instinct_mj_base": "bfe11a7e8c6200d67b936192b1fa52320a105326",
+    "mjlab_base": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
+    "start_iso": "2027-01-01T17:37:00+08:00",
+    "gpu_launch_iso": "2027-01-02T01:37:30+08:00",
+    "coordinator_model": "gemini-4-neon-high",
+    "scope": "phase3b_single_matched_i_r_intervention",
+    "t0_go_smoke_audit": "artifacts/phase3b/T0_protocol/t0_d_code_reaudit_r5.md",
+    "t0_go_smoke_verdict": "GO_SMOKE_ROUND5_0_P0_P1_93_CPU_TESTS_PASS",
+    "start_epoch": 1798796220.0
+  },
+  "phase3b_results": {
+    "status": "COMPLETED",
+    "orca_run_id": "run_36ec99387dd9",
+    "base_commit": "443b941f732a410d452961f48f37e07f6d9ab7ec",
+    "instinct_mj_base": "bfe11a7e8c6200d67b936192b1fa52320a105326",
+    "instinct_mj_ir_diffs": {
+      "src/instinct_mj/rl/acp/config.py": "0f2243fe0d547b2c357facfde5e97ffde5698674e7288b40a8d47189f9e5268c",
+      "src/instinct_mj/rl/acp/runner.py": "9e7d635d85774c1ade220a9fee7a36926115121dd3338c4c6ae0515ce7f1cd7a"
+    },
+    "mjlab_pin_clean": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
+    "report": "docs/phase3b_report.md",
+    "report_sha256": "0ad7fc2c69abadaa6d3c86f1408753649915db6dc4e6b626ef327bbcdd485e22",
+    "artifact_manifest": "artifacts/phase3b/T4_analysis/phase3b_artifact_manifest.json",
+    "artifact_manifest_sha256": "2306f18f56d7059d1eac6e7d4c991e8abd0bb820f5f16dab0ccd244e880409d9",
+    "manifest_entries": 14,
+    "figures_count": 5,
+    "frozen_checkpoints_registry": "artifacts/phase3b/T2_train/frozen_checkpoints_p3b.json",
+    "t1_smoke_v5_report": "artifacts/phase3b/T1_smoke/run_t1_smoke_v5/t1_smoke_report.json",
+    "t1_smoke_v5_verdict": "PASS_7_OF_7",
+    "formal_evals_completed": 10,
+    "formal_episodes_total": 3840,
+    "midpoint_evals_completed": 2,
+    "midpoint_episodes_total": 192,
+    "unfinished_total": 0,
+    "gate_g1": {
+      "verdict": "SAFETY_VETO_NO_GO",
+      "precedence_rank": 3,
+      "trigger": "S_CF0_42",
+      "counterfactual_without_safety_rank": 6,
+      "counterfactual_without_safety_verdict": "INCONCLUSIVE_STOP",
+      "seed44_eligible_if_separately_authorized": false,
+      "auto_start_seed44": false,
+      "s42_train6_robust_net_wins": -9,
+      "s42_train6_robust_delta_pp": -1.5625,
+      "s42_c621_robust_net_wins": 7,
+      "s42_c621_robust_delta_pp": 7.291667,
+      "s42_u4_robust_delta_p1": 0.038809,
+      "s42_cf0_train6_net_wins": -39,
+      "s42_cf0_train6_delta_pp": -20.3125,
+      "s43_train6_robust_net_wins": 43,
+      "s43_train6_robust_delta_pp": 7.465278,
+      "s43_c621_robust_net_wins": 8,
+      "s43_c621_robust_delta_pp": 8.333333,
+      "s43_u4_robust_delta_p1": 0.00843,
+      "s43_cf0_train6_net_wins": 56,
+      "s43_cf0_train6_delta_pp": 29.166667
+    },
+    "descriptive_ni_vs_h1024": {
+      "epistemic_label": "n_train_seeds=2_descriptive_point_estimate_check_NOT_cross_seed_significance",
+      "decision_authority_under_veto": "NONE_DESCRIPTIVE_ONLY",
+      "overall_3eval_mean_point_pass": true,
+      "s42_train6_delta_pp": -1.5625,
+      "s42_train8_delta_pp": -2.083333,
+      "s42_es44_single_slice_pass": false,
+      "s42_es44_worst_clip_pp": -31.25,
+      "s43_train6_delta_pp": -0.868056,
+      "s43_train8_delta_pp": 0.520833,
+      "note": "Seed 42 NI pass predated I-R (B42-D already passed vs B42-H1024); Unseen-4 H1024 leads on both seeds."
+    },
+    "final_audit_d": {
+      "report": "artifacts/phase3b/T5_review/t5_final_audit_d.md",
+      "task_id": "task_0af4652bb52f",
+      "dispatch_id": "ctx_562e360dcdfc",
+      "model": "codex/gpt-6.3-astra/medium",
+      "p0_count": 0,
+      "verdict": "FIX_REQUIRED_REVISIONS_APPLIED_RANK3_CONFIRMED",
+      "findings_applied": "4 P1 + 2 P2 (all merged into docs/phase3b_report.md)"
+    },
+    "scientific_review_e": {
+      "report": "artifacts/phase3b/T5_review/t5_scientific_review_e.md",
+      "task_id": "task_578b72b4fe36",
+      "dispatch_id": "ctx_96704c3f3467",
+      "model": "antigravity/claude-opus-5-5/medium",
+      "verdict": "REVISE_REPORT_REVISIONS_APPLIED_GO",
+      "findings_applied": "2 P0 + 9 P1 + 12 W (all merged into docs/phase3b_report.md)"
+    },
+    "budget": {
+      "ledger_path": "artifacts/phase3b/budget_ledger.json",
+      "ledger_runs": 48,
+      "ledger_sum_diff_s": 0.0,
+      "active_run": null,
+      "phase3b_gpu_used_s": 27359.242238283157,
+      "phase3b_gpu_used_h": 7.59978951063421,
+      "stage3_1_planning_line_gpu_h": 9.0,
+      "stage3_1_planning_line_exceeded": false,
+      "project_total_gpu_used_s": 300040.8903313808,
+      "project_total_gpu_used_h": 83.34469175871689,
+      "phase3b_rental_wall_s": 68496.16587924957,
+      "phase3b_rental_wall_h": 19.026712744235994,
+      "hard_rental_cap_enforced": false
+    },
+    "recommended_next_step": "Option A (archive as preregistered negative result, zero additional training GPU, consolidate Phase 0-3B for Jan 28 delivery); optional Option A+ (no-training checkpoint diagnostics) only if externally authorized; strictly no seed=44 or auto-launch."
   }
 }
