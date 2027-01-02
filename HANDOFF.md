@@ -1,27 +1,25 @@
 # ACP 新会话交接
 
-**截至 2027-01-02 12:58（北京时间），Phase 3B（I-R 训练期高程辅助监督单一匹配干预验证：`D'42 / D'43` 完整 `0→2000→4000` 匹配续训 + 10 组正式 `12×32` 评估 + 独立统计裁决与双终审，Orca Run `run_36ec99387dd9`）已全部完成并通过独立双终审：`T5-Audit-D`（[t5_final_audit_d.md](artifacts/phase3b/T5_review/t5_final_audit_d.md)，Codex `gpt-6.3-astra` `medium`，`task_0af4652bb52f` / `ctx_562e360dcdfc`，**0 P0，确认 Rank 3 `SAFETY_VETO_NO_GO`**，4 P1 + 2 P2 已全部合入）与 `T5-Sci-E`（[t5_scientific_review_e.md](artifacts/phase3b/T5_review/t5_scientific_review_e.md)，Antigravity `claude-opus-5-5` `medium`，`task_578b72b4fe36` / `ctx_96704c3f3467`，**`REVISE_REPORT → 归档 GO`**，2 P0 + 9 P1 + 12 W 已全部合入）。终稿见 [docs/phase3b_report.md](docs/phase3b_report.md)（SHA-256 `0ad7fc2c…5e22`）。当前状态 `COMPLETED`，归档时点 GPU 空闲（`116 MiB`, `0%`, 0 计算进程），仅完成安全本地 Git 提交，未 `git push`、未关机、未启动 `seed=44` 或任何下一阶段实验，交外部总控验收与决策。**
+**截至 2027-01-02 15:45（北京时间），Phase 3C（冻结检查点零训练机制诊断与下一步科研路线决策：8 组冻结检查点 `B42-D / B43-D / D'42 / D'43 @ 2000 & 4000` 的 T1 后期梯度诊断 + T2 离线线性岭回归探针 / 成对 `k=1..8` 世界模型有效性 / 归档失败回合轨迹解剖 + T3 严格预注册裁决与双终审，Orca Run `run_a1409e9d19f1`）已全部完成并通过独立双终审：`T4-Audit-D`（[t4_final_audit_d.md](artifacts/phase3c/T4_review/t4_final_audit_d.md)，Codex `gpt-6.3-astra` `medium`，`task_027964999663` / `ctx_34ff5ba5412d`，**0 P0，独立复算全部 27 行裁决/16 份权重/13 条账本/41 项清册确认 `STOP_IR_TUNING_AND_PIVOT_TO_DELIVERABLE`**，5 P1 + 4 P2 已全数合入）与 `T4-Sci-E`（[t4_scientific_review_e.md](artifacts/phase3c/T4_review/t4_scientific_review_e.md)，Antigravity `claude-opus-5-5` 5h 额度触限后依互备政策启用的全新独立 Codex `gpt-6.3-astra` `medium` 会话，`task_194531580386` / `ctx_f832607cd934`，**0 P0，确认 `STOP_IR_TUNING_AND_PIVOT_TO_DELIVERABLE` 获科学支持**，6 P1 + 5 W 已全数合入）。终稿见 [docs/phase3c_report.md](docs/phase3c_report.md)（SHA-256 `a94ec039…29d337`），纯文本源码备份见 [configs/phase3c/README.md](configs/phase3c/README.md)。当前状态 `COMPLETED`，GPU 空闲（0 计算进程），仅完成安全本地 Git 提交，未 `git push`、未关机、未启动任何新训练或 `seed=44`，交外部总控与导师验收决策。**
 
-## Phase 3B 核心结论与证据（历史 Phase 0–3A 详见 [docs/phase3a_report.md](docs/phase3a_report.md) 与 [docs/phase2b_report.md](docs/phase2b_report.md)）
+## Phase 3C 核心结论与证据（历史 Phase 0–3B 详见 [docs/phase3b_report.md](docs/phase3b_report.md)）
 
-所有新产物严格隔离在 `artifacts/phase3b/` 与 `experiments/phase3b/`（Phase 0–3A 及 [artifacts/phase3a/budget_ledger.json](artifacts/phase3a/budget_ledger.json) `b857260d…125f` 只读零变更；`mjlab` 干净 @ `ffdc192`；`InstinctMJ` 基线 `bfe11a7` 仅含 2 处审定 opt-in 改动：`config.py` `0f2243fe…5268c` 与 `runner.py` `9e7d635d…1cd7a`）：
+所有新产物严格隔离在 `artifacts/phase3c/`、`experiments/phase3c/` 与 `configs/phase3c/`（所核查的 Phase 0–3B 历史路径与 [artifacts/phase3b/budget_ledger.json](artifacts/phase3b/budget_ledger.json) `46cc43a5…40e4` 未检出变更；`mjlab` 干净 @ `ffdc192`；`InstinctMJ` 保持 `bfe11a7` + Phase 3B 既有 2 处 opt-in diff 零新增修改）：
 
-1. **T0 实现、CPU 测试与 T1 冒烟（7/7 PASS）**：
-   - `HeightScanAuxHead(64→128→ELU→63)`（`16,447` 参数，`self.ac` 外，隔离 CPU RNG，挂入 `opt_wm` 32 Adam + 2 Muon 与 sidecar，`s0→s1` 无噪 `9×7` `tracker_height_scan` 于 CUDA Graph 捕获外计算并校验有限性，推理 Actor 严格保持 `469-d` 零新增输入）。
-   - 四套 CPU 单元测试（139 项测试定义）与 Role D 5 轮代码审计签发 **`GO_SMOKE`**；T1 冒烟经 v2–v4 严格拦截修复后，v5 全部 **7/7 门禁 `PASS`**（Check 1 诚实记录为 `controlled_parity_pass_with_repeated_raw_physics_split`，同配置重复运行 `aux0_rep2` 亦在第 0 步原始物理子步分叉；Check 4 为 iter-0 / 128-env / seed-42 未训练固定批探针，测得 `enc_grad_aux/recon = 0.2532/0.00254 ≈ 99.7×`，余弦 `-0.0339`）。
-2. **T2 双种子串行训练与 T3 10 组正式评估（`3,840` 回合，0 未完成）**：
-   - `D'42`（`arm_dp42_d`）与 `D'43`（`arm_dp43_d`）完成严格匹配 `0→2000 → eval_2000 (12×8 仅日志) → 同臂续训 2000→4000`，4 组权重（`6,413,365 B`）与 sidecar（`87,283,772–87,283,964 B`）已锁入 [frozen_checkpoints_p3b.json](artifacts/phase3b/T2_train/frozen_checkpoints_p3b.json)，续训 `bins_exact_match=true`（7,973 bins）、Adam 计步 `20,000→40,000`、0 告警。
-   - T3 10 组正式 `eval_4000`（每种子 `robust es42/43/44` + `physics_only_clean es42` + `clean_f0 es42`，`12×32=384` eps/组）全部 0 未完成、`use_metadata_cache=false`、5 阶段 `observed_seed` 一致、`height_head_forward_calls=0`、`xi_restored_from_sidecar=true`（clean 变体），两臂同变体 `s0_states.npz` 逐字节一致。
-3. **T4 预注册 Gate G1 裁决与描述性 NI**：
-   - **Gate G1 正式裁决：`SAFETY_VETO_NO_GO`**（优先级第 3 级，仅由 `S_CF0_42` 触发：`D'42` 在 `clean_f0 es42` `Train-6` 胜 `84/192` vs `B42-D 123/192`，`-39/192 = -20.3125 pp < -5.0 pp`，精确由 `c310` `-32/32` 与 `c62` `-7/32` 构成）。反事实地，即便忽略安全守卫，因双种子均未达 `C_621 ≥ +12/96`（`D'42 +7/96 = +7.29 pp`、`D'43 +8/96 = +8.33 pp`）且 `D'42 Train-6 robust` 为 `-9/576`（`-1.56 pp`）vs `D'43 +43/576`（`+7.47 pp`），亦至多落入第 6 级 `INCONCLUSIVE_STOP`。**`seed=44` 不具备资格，严禁自动启动。**
-   - **独立 NI 核查（`D' − H1024`，`n_train_seeds=2` 描述性点估计，在 `SAFETY_VETO_NO_GO` 下无决策效力）**：3 评估种子均值点估计两臂均满足门槛（`D'42` T6 `-1.56 pp` / T8 `-2.08 pp`；`D'43` T6 `-0.87 pp` / T8 `+0.52 pp`），但种子 42 过关在 I-R 前即已由 `B42-D` 满足且 `D'42 es44 c62 = -31.25 pp` 败于单切片，`Unseen-4` 上 `H1024` 仍双种子领先（`16.41% vs 10.68%`；`8.59% vs 2.34%`）。
-   - **相关工作与 C3 护栏**：已按 [user_addendum_related_work.md](artifacts/phase3b/T0_protocol/user_addendum_related_work.md) 将 *Light-Loco-Parkour* §VI Eq. 13 仅作背景引用，定位 I-R 为 `InstinctMJ`/RWIS MBRL 跟踪器下的严格匹配对照检验，且不复用已证伪的 dim-41 110× 旧解释。
-4. **账本与资源（[artifacts/phase3b/budget_ledger.json](artifacts/phase3b/budget_ledger.json)，48 条 `diff=0.00 s`，`active_run=null`）**：
-   - Phase 3B 实验 GPU：**`27,359.24 秒`（`7.5998 卡时` < `9.0 h` Stage 3-1 规划线）**；项目累计实验 GPU：**`300,040.89 秒`（`83.3447 卡时`）**；服务器租用挂钟单独计为 **`68,496.17 秒`（`19.0267 小时`，至末次记账刷新）**。
-   - 14 项无自哈希清册 [phase3b_artifact_manifest.json](artifacts/phase3b/T4_analysis/phase3b_artifact_manifest.json)（SHA-256 `2306f18f…409d9`）与 5 张 200 DPI 图表经独立复算 100% 匹配。
+1. **T0 冻结锁、架构核清与 3 轮 GPU 前预审（`GO_GPU`）**：
+   - 核实 `depth_enc` 为前馈 `AcpDepthEncoderConv2dCfg`（`178,032` 参数，精确 `nn.ELU(1.0)`，**0 GRU/RNN**，`skip=5`/`offsets=[35,30,25,20,15,10,5,0]` + `delay ∈ {0,1}`，全部 8 张量属 `opt_wm.adam`）；历史归档无回放缓冲/8 帧深度栈/高程扫描，故在隔离命名空间下执行对称双池 Train-8 零更新快照采集 + 重复对照（`repeat_control_nondeterminism.json` 证实原生仿真非逐位确定，`max_abs_diff=611.872`，跨模型评估严格复用同一份落盘张量）。
+   - Role D 3 轮 GPU 前独立审计闭环 1 P0 + 6 P1 + 2 P2 签发 **`GO_GPU`** 并批准 `--metadata-cache verified-lossless`；61 项参数化 CPU 单元测试全部通过；16 份诊断权重文件在 GPU 诊断前后 SHA-256 逐位不变，内存全张量（含 `xi`/`opt_wm`）`max_abs_diff=0.0`，推理契约 `actor 469-d` / `height_head_forward_calls=0`。
+2. **T1 后期梯度与 T2 表征 / 世界模型 / 失败解剖关键发现**：
+   - **T1 后期梯度**：相对 Phase 3B iter-0 单批 128-env 未训练网络（仅 seed 42）的 `99.7×`，iter 2000/4000 原始比收缩约 `14.4–20.3×`（iter 4000 为 `4.913× / 5.478×`，Conv `9.546× / 9.931×`，MLP `3.380× / 4.153×`），Adam 预条件瞬时比跨双种子双池维持 `5.074×–5.785×`。因 `D'42@4000` 合并中位 `R_raw = 4.9134× < 5.0×`（差 `-0.0866×`），**C1 = FAIL**。
+   - **T2 离线线性/岭回归几何探针（C3 = PASS）**：在严格 episode-disjoint（0 重叠）Train-8 留出集上，iter 4000 `D'` 相对 `B-D` 降低总体 MAE `-24.72% / -23.40%`、边缘 MAE `-9.18% / -6.31%`（双池一致胜出，合并留出集胜双基线最低约 `14.94%`），8 折 LOCO 降低总体 `-27.79% / -25.67%`、边缘 `-9.26% / -7.26%`（诚实披露全部视图触及 `α*=1000` 上界且 LOCO 内层为 7 动作分组）。
+   - **T2 成对世界模型 `k=1..8` 有效性（C2 = PASS via W1）**：**唯有 W1 深度重建 `recon_l1` 在双种子双池一致恶化**（`+22.26%` [`+26.26% / +18.53%`] 与 `+24.66%` [`+27.93% / +21.69%`]）；W2 `wm_dynamics_loss`、W3 `contact_bce`、`pelvis_pos_l2` 及模型内归一化 `latent_loss` 均在 `from_B` 与 `from_Dp` 两池间发生符号翻转（强分布依赖）。
+   - **T2 归档失败回合解剖**：`c310 clean_f0` 上 `D'42`（`0/32`, 第 43–45 步 `foot_pos_too_far`）、`B43-D`（`0/32`, 第 43–46 步 `base_xy_too_far`）与 `B42-H1024`（`0/32`, 第 34–37 步 `base_xy_too_far`）呈现相似转向横向漂移与不同触发终止项；`c62 clean_f0` `D'43` 胜 `29/32` 却在 `25/29` 胜场因 `right_wrist_yaw_link |z_err|>0.35 m`（中位相位 `0.585`）失 `strict_success`。
+3. **T3 正式预注册裁决与预算账本**：
+   - **正式裁决：`STOP_IR_TUNING_AND_PIVOT_TO_DELIVERABLE`**（反事实诊断权重 `0.2` / Conv `0.1` 明确标定为 `counterfactual_diagnostic_only_NOT_proposed`）。
+   - **账本（[artifacts/phase3c/budget_ledger.json](artifacts/phase3c/budget_ledger.json)，13 条 `sum_diff_s=0.0`，`active_run=null`）**：Phase 3C 实验 GPU **`1,823.83 秒`（`0.5066 卡时`）**，项目累计实验 GPU **`301,864.72 秒`（`83.8513 卡时`）**；服务器租用挂钟单独计为 **`7,576.52 秒`（`2.1046 小时`，至末次账本写入）**。41 项无自哈希清册 `phase3c_artifact_manifest.json`（SHA-256 `5c09118f…53fc1`）与 5 张 200 DPI 图表经独立复算 100% 匹配。
 
-## 下一步可选方案（距 1 月 16 日训练截止余 14 天 / 距 1 月 28 日交付余 26 天；严禁未经批准启动新实验）
-- **方案 A（推荐默认，零新增训练 GPU）**：接受 `SAFETY_VETO_NO_GO` 预注册阴性结果，将 Phase 0–3B 完整证据链整理为 1 月 28 日最终交付报告。
-- **方案 A+（可选零训练既有权重诊断，低 GPU 成本）**：在现有 `B4x-D`/`D'4x` `model_2000/4000` 上测量训练中后期梯度比、`z→9×7` 线性探针及 iter-4000 潜变量滚动误差，直接检验 H1/H3。
-- **方案 B（须先经 A+ 测量并单独新立预注册与预算审批）**：针对单一重标定权重设计新实验（约 `6 GPU-h`；双权重扫描约 `11–12 GPU-h > 9.0 h` 须多重性控制）。
-- **硬性约束**：不在 `SAFETY_VETO_NO_GO` 下启动 `seed=44`，不事后放宽阈值，不仓促扩至 863 动作或 Stage 2/3，未经指令不 `git push` 或关机。
+## 下一步推荐方案（规划输入：1 月 16 日训练截止 / 1 月 28 日最终交付；严禁自动启动）
+- **路线 1（主推荐默认，规划 `0 GPU-h`）**：停止 I-R 权重调参，基于 Phase 0–3C 完整可复查证据链（Stage 1 复现与诚实范围 → RWIS `12/12` 跨种子正向证据 → 深度/高程因子化归因 → I-R 预注册阴性结果与 Phase 3C 完整机制诊断）整理 1 月 28 日最终交付报告与可视化/视频演示包。
+- **路线 2（可选轻量补强，规划 `0.5–1.5 GPU-h`，须外部批准）**：不改模型、不训练新权重，仅在冻结 `B42/B43-H1024` 与 `B42/B43-D` 上补充可视化演示与鲁棒性边界展示素材。
+- **路线 3（不推荐，规划 `6.0–6.5 GPU-h`，须另行立项新预注册与外部批准）**：单一低权重匹配训练（重跑方差未知且 H3 已表明几何大幅改善仍未闭合 `Unseen-4` 缺口，新增收益高度不确定）。
+- **硬性约束**：严禁启动 `seed=44` 或任何未审批训练，不事后放宽阈值，不执行 `git push` 或关机。

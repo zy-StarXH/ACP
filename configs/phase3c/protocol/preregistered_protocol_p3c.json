@@ -1,0 +1,145 @@
+{
+  "schema_version": "phase3c_preregistered_protocol_v1_2",
+  "phase": "phase3c",
+  "orca_run_id": "run_a1409e9d19f1",
+  "preregistered_at": "2027-01-02T13:18:00+08:00",
+  "pre_gpu_amendment_at": "2027-01-02T14:41:00+08:00",
+  "pre_gpu_amendment_basis": "T0-D R1+R2 pre-GPU audits (P1.2 skip=5, P1.3 probe key/coverage with collector split labeled feasibility-only vs canonical Ridge split, P1.4 exact JSON-Markdown parity on aggregation/iter/denominator/strict-sign rules, P1.5 nvidia-smi wrapper fallback, approved verified-lossless metadata cache); frozen strictly before any GPU execution.",
+  "training_allowed_in_phase3c": false,
+  "archive_lock": {
+    "acp_head_commit": "c78af130b1446966e5a1039edf7f65116cef4d03",
+    "acp_phase3b_report_commit": "4e575a577d56079e58ea4552421075d6f5235653",
+    "instinct_mj_base_commit": "bfe11a7e8c6200d67b936192b1fa52320a105326",
+    "instinct_mj_optin_diffs": {
+      "src/instinct_mj/rl/acp/config.py": "0f2243fe0d547b2c357facfde5e97ffde5698674e7288b40a8d47189f9e5268c",
+      "src/instinct_mj/rl/acp/runner.py": "9e7d635d85774c1ade220a9fee7a36926115121dd3338c4c6ae0515ce7f1cd7a"
+    },
+    "mjlab_commit": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
+    "dataset_clips": 863,
+    "dataset_terrains": 815,
+    "dataset_metadata_sha256": "8397b2b1dd58a6a7e0e967cb2f25d9a39ae4e97cae9799b64b8d9cbbe3ec000d"
+  },
+  "architecture_verification": {
+    "depth_encoder_class": "AcpDepthEncoderConv2dCfg",
+    "has_gru_or_rnn": false,
+    "temporal_context_source": "8-frame depth stack (8,20,30) with history_skip_frames=5, offsets=[35,30,25,20,15,10,5,0], delay in {0,1}, plus a_prev, ep_step, WM rollout state",
+    "trailing_activation": "nn.ELU(1.0) via ParallelLayer",
+    "depth_enc_optimizer": "opt_wm.adam (all 8 parameter tensors; 0 Muon params)",
+    "wm_muon_params": ["net.3.weight", "net.6.weight"],
+    "actor_input_dim": 469
+  },
+  "data_availability_disclosure": {
+    "archived_replay_buffer_available": false,
+    "archived_capture_npz_has_depth_frames": false,
+    "archived_capture_npz_has_height_scans": false,
+    "mitigation": "Generate common fixed train-only evaluation snapshots in experiments/phase3c/ with zero parameter/optimizer/normalizer updates using symmetric collector pools (B4x-D@4000 and D'4x@4000), plus repeat-control for physics nondeterminism; evaluate all 8 frozen checkpoints on identical saved disk tensors."
+  },
+  "frozen_checkpoints_8": [
+    "B42-D_2000",
+    "B42-D_4000",
+    "D'42_2000",
+    "D'42_4000",
+    "B43-D_2000",
+    "B43-D_4000",
+    "D'43_2000",
+    "D'43_4000"
+  ],
+  "snapshot_collection": {
+    "allowed_motion_ids": [636, 310, 621, 812, 45, 831, 846, 62],
+    "forbidden_heldout_motion_ids": [746, 674, 829, 852],
+    "num_envs": 1024,
+    "use_metadata_cache": false,
+    "metadata_cache_mode": "verified-lossless",
+    "metadata_cache_disposition": "APPROVE_VERIFIED_LOSSLESS_BY_T0_D",
+    "metadata_cache_fallback_flag": "--metadata-cache off",
+    "history_skip_frames": 5,
+    "frame_offsets": [35, 30, 25, 20, 15, 10, 5, 0],
+    "wm_batch": 1024,
+    "wm_window": 8,
+    "latent_windows": 512,
+    "latent_recon_images": 512,
+    "batches_per_pool": 4,
+    "batch_sampling_seeds": [1001, 1002, 1003, 1004],
+    "pools": [
+      {"name": "pool_s42_from_B", "seed_group": 42, "collector": "B42-D_4000", "collection_seed": 4201},
+      {"name": "pool_s42_from_Dp", "seed_group": 42, "collector": "D'42_4000", "collection_seed": 4202},
+      {"name": "pool_s43_from_B", "seed_group": 43, "collector": "B43-D_4000", "collection_seed": 4301},
+      {"name": "pool_s43_from_Dp", "seed_group": 43, "collector": "D'43_4000", "collection_seed": 4302}
+    ],
+    "repeat_control": {
+      "name": "pool_s42_from_B_rep2",
+      "collector": "B42-D_4000",
+      "collection_seed": 4201,
+      "purpose": "Quantify native GPU MuJoCo/Warp physics nondeterminism transparently; never claim literal bitwise simulation parity."
+    }
+  },
+  "t1_grad_diagnostics": {
+    "zero_optimizer_step": true,
+    "zero_buffer_mutation": true,
+    "freeze_pol_norm": true,
+    "freeze_wm_norms_and_z_stats": true,
+    "invent_aux_head_on_BD": false,
+    "adam_preconditioning_from_saved_opt_wm": true,
+    "clip_norm_threshold": 1.0
+  },
+  "t2_ridge_probe": {
+    "target_shape": [7, 9],
+    "target_scale_m": 0.25,
+    "edge_threshold_m": 0.05,
+    "dedup_key": ["pool_name", "episode_uid", "ep_step"],
+    "group_key": ["pool_name", "episode_uid"],
+    "canonical_split_owner": "run_p3c_ridge_probe.py (sha256('p3c_split_v1|{pool_name}|{clip_id}|{uid}') + round(0.7*n_eps)); collector coverage check is feasibility-only",
+    "primary_split": "stratified_episode_disjoint_70_30_per_pool_and_clip",
+    "secondary_split": "leave_one_clip_out_8fold_cv",
+    "ridge_alpha_grid": [0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0],
+    "inner_cv": "5fold_group_by_pool_and_episode_uid_on_fit_split_only",
+    "baselines": ["const_zero", "fit_mean"],
+    "include_dp_trained_head_separately": true
+  },
+  "preregistered_decision_criteria": {
+    "branch_a": "PROPOSE_SINGLE_LOWER_WEIGHT_CANDIDATE",
+    "branch_b": "STOP_IR_TUNING_AND_PIVOT_TO_DELIVERABLE",
+    "require_both_seeds": true,
+    "criteria_for_branch_a": {
+      "t1_aggregation": "equal_weight_pooled_median_over_8_batches",
+      "t1_per_pool_aggregation": "equal_weight_median_over_4_batches_per_pool",
+      "t1_persistent_raw_grad_ratio_min": 5.0,
+      "t1_persistent_adam_precond_ratio_min": 2.0,
+      "t1_per_pool_adam_precond_ratio_min": 2.0,
+      "t1_checkpoints_required": [2000, 4000],
+      "t2_wm_checkpoint_iter_required": 4000,
+      "t2_wm_aggregation": "equal_weight_mean_over_8_batches",
+      "t2_wm_relative_formula": "(dp_mean - b_mean) / b_mean",
+      "t2_wm_same_endpoint_both_seeds_or": [
+        {"metric": "recon_l1", "rel_increase_min_pct": 5.0},
+        {"metric": "wm_dynamics_loss", "rel_increase_min_pct": 3.0},
+        {"metric": "contact_bce", "rel_increase_min_pct": 3.0}
+      ],
+      "t2_wm_per_pool_strict_positive_delta": true,
+      "t2_probe_checkpoint_iter_required": 4000,
+      "t2_probe_split_required": "stratified_episode_disjoint_70_30_heldout_pooled",
+      "t2_probe_relative_formula": "(dp_mae - ref_mae) / ref_mae",
+      "t2_probe_heldout_edge_mae_rel_improvement_min_pct": 5.0,
+      "t2_probe_heldout_overall_mae_rel_improvement_min_pct": 5.0,
+      "t2_probe_beat_both_baselines_rel_min_pct": 5.0,
+      "t2_probe_beat_both_baselines_metrics": ["overall_mae_m", "edge_mae_m"],
+      "t2_probe_per_pool_strict_dp_lt_b_metrics": ["overall_mae_m", "edge_mae_m"],
+      "candidate_weight_grid": [0.01, 0.02, 0.05, 0.1, 0.2],
+      "candidate_weight_rule": "nearest_log_grid_tie_lower(1.0 / sqrt(med_R_raw_4000_s42 * med_R_raw_4000_s43))",
+      "zero_denom_threshold": 1e-12,
+      "missing_nonfinite_or_zero_denom_rule": "if any required endpoint is missing, non-finite, or baseline denominator <= 1e-12 then veto_branch_a_select_branch_b",
+      "forbid_selection_by_heldout_success": true
+    },
+    "epistemic_notes": [
+      "H1 and H3 can coexist.",
+      "n_train_seeds=2 and single physics repeat control cannot identify H2 training variance or establish causation.",
+      "Branch A is proposal-only and requires separate external approval before any training."
+    ]
+  },
+  "monitoring_fallback_policy": {
+    "observed_incident_cst": "2027-01-02T14:01:00+08:00",
+    "incident": "/usr/bin/nvidia-smi fails due to missing /usr/local/lib/nvidia-gpu-health/nvsmi_wrapper.py; /dev/nvidia1 and PyTorch CUDA runtime healthy",
+    "do_not_alter_or_bypass_wrapper": true,
+    "fallback_accounting": "torch.cuda.mem_get_info (device-wide start/end) and torch.cuda.max_memory_allocated/max_memory_reserved (process allocator peak), persisted separately from nvidia_smi_status=unavailable and peak_smi_mib=null"
+  }
+}

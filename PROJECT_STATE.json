@@ -1,9 +1,9 @@
 {
   "project": "ACP-MBRL-Depth",
-  "phase": "phase3b",
+  "phase": "phase3c",
   "project_root": "/root/gpufree-data/ACP",
   "conda_prefix": "/root/gpufree-data/ACP/.conda/acp",
-  "run_id": "run_36ec99387dd9",
+  "run_id": "run_a1409e9d19f1",
   "git_commits": {
     "baseline": "e658c47",
     "InstinctMJ": "a79a54086d8f070cd6441607136dd8a237894f19",
@@ -2800,5 +2800,113 @@
       "hard_rental_cap_enforced": false
     },
     "recommended_next_step": "Option A (archive as preregistered negative result, zero additional training GPU, consolidate Phase 0-3B for Jan 28 delivery); optional Option A+ (no-training checkpoint diagnostics) only if externally authorized; strictly no seed=44 or auto-launch."
+  },
+  "phase3c_start": {
+    "orca_run_id": "run_a1409e9d19f1",
+    "base_acp_head": "c78af130b1446966e5a1039edf7f65116cef4d03",
+    "base_phase3b_report_commit": "4e575a577d56079e58ea4552421075d6f5235653",
+    "instinct_mj_base": "bfe11a7e8c6200d67b936192b1fa52320a105326",
+    "mjlab_base": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
+    "start_iso": "2027-01-02T13:13:16+08:00",
+    "start_epoch": 1798866796.181463,
+    "coordinator_model": "gemini-4-neon-high",
+    "scope": "phase3c_frozen_checkpoint_mechanism_diagnosis_no_training"
+  },
+  "phase3c_results": {
+    "status": "COMPLETED",
+    "orca_run_id": "run_a1409e9d19f1",
+    "base_acp_head_at_start": "c78af130b1446966e5a1039edf7f65116cef4d03",
+    "base_phase3b_report_commit": "4e575a577d56079e58ea4552421075d6f5235653",
+    "instinct_mj_base": "bfe11a7e8c6200d67b936192b1fa52320a105326",
+    "instinct_mj_new_diffs_in_phase3c": 0,
+    "mjlab_pin_clean": "ffdc192d23aea45b60a5193e6dd0dad89f280f95",
+    "training_performed": false,
+    "report": "docs/phase3c_report.md",
+    "report_sha256": "a94ec03972987bdd8f81a9dfbba01742f4516f560846bb13b004e7f49b29d337",
+    "preregistered_protocol_md": "artifacts/phase3c/T0_protocol/preregistered_protocol_p3c.md",
+    "preregistered_protocol_json": "artifacts/phase3c/T0_protocol/preregistered_protocol_p3c.json",
+    "protocol_schema": "phase3c_preregistered_protocol_v1_2",
+    "frozen_lock_json": "artifacts/phase3c/T0_protocol/frozen_lock_p3c.json",
+    "frozen_lock_sha256": "f75ec0076f5ed89a9b3eeaeb5aa58deb2a5f440a9415cbc66f171d9d2e59147c",
+    "source_backup_dir": "configs/phase3c",
+    "artifact_manifest": "artifacts/phase3c/T3_analysis/phase3c_artifact_manifest.json",
+    "artifact_manifest_sha256": "5c09118f12350cace12dac6208bb5d8024668ad9fa616bed1fe62aa1fac53fc1",
+    "manifest_entries": 41,
+    "figures_count": 5,
+    "cpu_unit_test_definitions": 61,
+    "pre_gpu_audit_d_r3": "artifacts/phase3c/T0_protocol/t0_d_pre_gpu_reaudit_r3.md",
+    "pre_gpu_audit_verdict": "GO_GPU",
+    "metadata_cache_disposition": "APPROVE_VERIFIED_LOSSLESS",
+    "formal_adjudication": {
+      "verdict": "STOP_IR_TUNING_AND_PIVOT_TO_DELIVERABLE",
+      "branch": "B",
+      "C1_t1_persistent_dominance": false,
+      "C1_miss_detail": "D'42@4000 pooled median R_raw = 4.913394x < 5.0x (margin -0.086606x); R_adam_precond 5.074x-5.785x passed all 8/8 checks",
+      "C2_t2_wm_same_endpoint_degradation": true,
+      "C2_triggered_endpoints": [
+        "W1"
+      ],
+      "C2_W1_recon_l1_delta_pct": {
+        "s42_pooled": 22.259,
+        "s43_pooled": 24.656
+      },
+      "C2_pool_reversal_endpoints": [
+        "W2_wm_dynamics_loss",
+        "W3_contact_bce",
+        "within_model_latent_loss"
+      ],
+      "C3_t2_probe_retained_geometry_gain": true,
+      "C3_heldout_pooled_delta_pct": {
+        "s42_overall": -24.72,
+        "s42_edge": -9.18,
+        "s43_overall": -23.4,
+        "s43_edge": -6.31
+      },
+      "C3_loco_8fold_delta_pct": {
+        "s42_overall": -27.79,
+        "s42_edge": -9.26,
+        "s43_overall": -25.67,
+        "s43_edge": -7.26
+      },
+      "C3_alpha_grid_ceiling_note": "All 24 primary views and 64 LOCO folds selected alpha*=1000 (upper grid bound)",
+      "counterfactual_weight_status": "counterfactual_diagnostic_only_NOT_proposed",
+      "counterfactual_R_geo_raw": 5.187944,
+      "counterfactual_w_grid_raw": 0.2,
+      "counterfactual_w_grid_conv": 0.1
+    },
+    "final_audit_d": {
+      "report": "artifacts/phase3c/T4_review/t4_final_audit_d.md",
+      "task_id": "task_027964999663",
+      "dispatch_id": "ctx_34ff5ba5412d",
+      "model": "codex/gpt-6.3-astra/medium",
+      "p0_count": 0,
+      "verdict": "FIX_REQUIRED_REVISIONS_APPLIED_VERDICT_CONFIRMED",
+      "findings_applied": "5 P1 + 4 P2 (all merged into docs/phase3c_report.md and configs/phase3c/README.md)"
+    },
+    "scientific_review_e": {
+      "report": "artifacts/phase3c/T4_review/t4_scientific_review_e.md",
+      "task_id": "task_194531580386",
+      "dispatch_id": "ctx_f832607cd934",
+      "original_exhausted_dispatch": "ctx_bdb47f3450d1 (antigravity/claude-opus-5-5/medium usageLimitReached 3p-5h)",
+      "model": "codex/gpt-6.3-astra/medium (authorized mutual-backup fresh independent session)",
+      "p0_count": 0,
+      "verdict": "REVISE_REPORT_REVISIONS_APPLIED_STOP_SUPPORTED",
+      "findings_applied": "6 P1 + 5 W (all merged into docs/phase3c_report.md)"
+    },
+    "budget": {
+      "ledger_path": "artifacts/phase3c/budget_ledger.json",
+      "ledger_sha256": "7e8b505a2d53ff49b9d601a840d0273351f2af0bf488b91e0295969d2b50bb84",
+      "ledger_runs": 13,
+      "ledger_sum_diff_s": 0.0,
+      "active_run": null,
+      "phase3c_gpu_used_s": 1823.828397,
+      "phase3c_gpu_used_h": 0.506619,
+      "project_total_gpu_used_s": 301864.718729,
+      "project_total_gpu_used_h": 83.851311,
+      "phase3c_rental_wall_s": 7576.523599,
+      "phase3c_rental_wall_h": 2.10459,
+      "hard_rental_cap_enforced": false
+    },
+    "recommended_next_step": "Route 1 (0 GPU-h default): stop I-R weight tuning and consolidate Phase 0-3C verified evidence + visualization/video demo package for Jan 28 delivery; optional Route 2 (0.5-1.5 GPU-h frozen-checkpoint demo/robustness visuals) only if externally approved; strictly no automatic training, no seed=44, no git push, no shutdown."
   }
 }
